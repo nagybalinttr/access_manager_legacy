@@ -1,4 +1,5 @@
 <?php
+define('RESTRICTED',1);
 //alkalmazás gyökér könyvtára a szerveren
 define('SERVER_ROOT', '/Applications/AMPPS/www/szakdolgozat/application/');
 //URL cím az alkalmazás gyökeréhez

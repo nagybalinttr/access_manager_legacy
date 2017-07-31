@@ -1,4 +1,5 @@
 <?php
+if(!defined('RESTRICTED'))exit('No direct script access allowed!');
 include_once(SERVER_ROOT . 'core/core.php');
 $request = $_SERVER['QUERY_STRING'];
 $params = explode('&', $request);

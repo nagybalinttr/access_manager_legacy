@@ -1,4 +1,5 @@
 <?php
+if(!defined('RESTRICTED'))exit('No direct script access allowed!');
 include_once(SERVER_ROOT . 'core/loader.php');
 class Core extends Loader
 {
