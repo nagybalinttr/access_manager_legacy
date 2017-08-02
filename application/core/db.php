@@ -1,0 +1,142 @@
+<?php
+if(!defined('RESTRICTED'))exit('No direct script access allowed!');
+//TODO read config file
+const DB = 'szakdolgozat2018_v2';
+const HOST = '127.0.0.1';
+const DB = 'szakdolgozat2018_v2';
+const PORT = 3306;
+const USERNAME = 'blinti';
+const PASSWORD = '1234';
+
+class database
+{
+    public function get($table = null)
+    {
+        if ($table) {
+            $db = self::connect();
+            $sql = 'SELECT * FROM `' . $table . '`;';
+            $query = $db->prepare($sql);
+            $query->execute();
+            $result = $query->fetchAll();
+            return $result;
+        }
+        return false;
+    }
+
+    public function findOne($table = null, $name = null, $value = null)
+    {
+        if ($table && $name && $value) {
+            $db = self::connect();
+            $sql = "SELECT * FROM `" . $table . "` WHERE `" . $name . "` LIKE '" . $value . "' LIMIT 1;";
+            $query = $db->prepare($sql);
+            $query->execute();
+            $result = $query->fetchAll();
+            return $result;
+        }
+        return false;
+    }
+
+    public function findMore($table = null, $where = null) // $where = array('column' => 'value', 'column2' => 'value2');
+    {
+        if ($table && $where && is_array($where)) {
+            $db = self::connect();
+            $sql = null;
+            if ($where) {
+                $sql = self::getCondition($table, $where);
+            }
+            if ($sql) {
+                $query = $db->prepare($sql);
+                $query->execute();
+                $result = $query->fetchAll();
+                return $result;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public function delete($table = null, $where = null)
+    {
+        if ($table && $where && is_array($where)) {
+            $db = self::connect();
+            $sql = null;
+            if ($where) {
+                $sql = self::getCondition($table, $where, true);
+            }
+            if ($sql) {
+                $query = $db->prepare($sql);
+                $query->execute();
+                //$query->fetchAll();
+                return true;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public function count($table = null, $where = null) // $where = array('column' => 'value', 'column2' => 'value2');
+    {
+        if ($table) {
+            $db = self::connect();
+            $sql = null;
+            if ($where) {
+                $sql = self::getCondition($table, $where);
+            }
+            if ($sql) {
+                $query = $db->prepare($sql);
+                $query->execute();
+                $count = $query->rowCount();
+                return $count;
+            }
+            return false;
+        }
+        return false;
+    }
+
+    public function customSQL($sql = null)
+    {
+        if ($sql) {
+            $db = self::connect();
+            $query = $db->prepare($sql);
+            $query->execute();
+            $result = $query->fetchAll();
+            return $result;
+        }
+        return false;
+    }
+
+    //UNIVERSAL FUNCTIONS
+    private function connect()
+    {
+        $dsn = 'mysql:dbname=' . DB . ';host=' . HOST . ';port=' . PORT;
+        try {
+            $db = new PDO($dsn, USERNAME, PASSWORD); // also allows an extra parameter of configuration
+            return $db;
+        } catch (PDOExeption $e) {
+            die('Hiba: <hr />' . $e);
+        }
+    }
+
+    private function getCondition($table = null, $where = null, $delete = false) // $where = array('column' => 'value', 'column2' => 'value2');
+    {
+        if ($where && is_array($where)) {
+            $i = 1;
+            $whereLength = count($where);
+            if ($delete) {
+                $sql = 'DELETE FROM `' . $table . '` WHERE ';
+            } else {
+                $sql = 'SELECT * FROM `' . $table . '` WHERE ';
+            }
+            foreach ($where as $key => $value) {
+                $sql .= "`" . $key . "` LIKE '" . $value . "'";
+                if ($i < $whereLength) {
+                    $sql .= " AND ";
+                }
+                $i++;
+            }
+            $sql .= ';';
+            return $sql;
+        }
+        return false;
+    }
+}
