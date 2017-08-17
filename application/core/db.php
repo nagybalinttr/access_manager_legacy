@@ -1,5 +1,7 @@
 <?php
-if(!defined('RESTRICTED'))exit('No direct script access allowed!');
+if (!defined('RESTRICTED')) {
+    exit('No direct script access allowed!');
+}
 //TODO read config file
 const DB = 'szakdolgozat2018_v2';
 const HOST = '127.0.0.1';

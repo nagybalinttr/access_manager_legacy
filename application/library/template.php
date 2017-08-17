@@ -1,9 +1,11 @@
 <?php
-
 /**
  * Nagy Balint
  * 2017. 08. 17.
  */
+ if (!defined('RESTRICTED')) {
+     exit('No direct script access allowed!');
+ }
 class Template
 {
     public function __construct()

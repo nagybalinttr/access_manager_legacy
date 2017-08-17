@@ -2,21 +2,23 @@
 
 class obj
 {
-   // Will hold an instance of class Something
+    // Will hold an instance of class Something
    public $prop;
 
-   public function __construct() {
-      $this->prop = new Something();
-   }
+    public function __construct()
+    {
+        $this->prop = new Something();
+    }
 }
 
 class Something
 {
-   public $inner_property = 1234;
+    public $inner_property = 1234;
 
-   public function method() {
-     echo "I'm the method!";
-   }
+    public function method()
+    {
+        echo "I'm the method!";
+    }
 }
 
 // Access the inner property
@@ -27,6 +29,3 @@ echo $obj->prop->inner_property.'<br />';
 // Call the inner method
 $obj->prop->method();
 // I'm the method!
-
-
-?>

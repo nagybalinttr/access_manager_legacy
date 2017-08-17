@@ -1,10 +1,12 @@
 <?php
-if(!defined('RESTRICTED'))exit('No direct script access allowed!');
+if (!defined('RESTRICTED')) {
+    exit('No direct script access allowed!');
+}
 class Design_Controller extends Core
 {
     public function index($vars)//a router által továbbított paramétereket kapja
     {
-      $templateDatas = array(
+        $templateDatas = array(
         'title' => 'Template class',
         'meta' => array(
           'attribute' => 'value',
@@ -19,9 +21,9 @@ class Design_Controller extends Core
         'js' => array('test1.js', 'test2.js') //source Path
       );
 
-      $data = array(
+        $data = array(
         'text' => 'message'
       );
-      $this->load->view('design', $data, $templateDatas);
+        $this->load->view('design', $data, $templateDatas);
     }
 }
