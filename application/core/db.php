@@ -66,7 +66,6 @@ class database
             if ($sql) {
                 $query = $db->prepare($sql);
                 $query->execute();
-                //$query->fetchAll();
                 return true;
             }
             return false;

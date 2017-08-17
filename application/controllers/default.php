@@ -8,6 +8,6 @@ class Default_Controller extends Core
         'title' => 'cím',
         'text' => 'message'
       );
-      $this->load->view('default', $data);
+      $this->load->view('default', $data, null);
     }
 }

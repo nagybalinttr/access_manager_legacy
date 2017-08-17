@@ -1,5 +1,7 @@
 <?php
-if(!defined('RESTRICTED'))exit('No direct script access allowed!');
+if (!defined('RESTRICTED')) {
+    exit('No direct script access allowed!');
+}
 class Loader
 {
     public function test($string = 'asd')
@@ -26,8 +28,14 @@ class Loader
         }
     }
 
-    public function view($viewFile = null, $data = null)
+    public function view($viewFile = null, $data = null, $templateDatas = null)
     {
+        // template inicializalasa
+        require(SERVER_ROOT . 'library/template.php');
+        $temp = new Template();
+
+        $temp->open($templateDatas);
+
         if (empty($viewFile)) {
             die('Nincs megadott view file');
         } else {
@@ -40,5 +48,7 @@ class Loader
                 }
             }
         }
+
+        $temp->close();
     }
 }

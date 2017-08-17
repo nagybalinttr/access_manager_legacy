@@ -1,0 +1,61 @@
+<?php
+
+/**
+ * Nagy Balint
+ * 2017. 08. 17.
+ */
+class Template
+{
+    public function __construct()
+    {
+    }
+
+    public function open($data = null)
+    {
+        $title = !empty($data['title']) ? $data['title'] : 'Alapertelmezett title';
+        $meta = !empty($data['meta']) && is_array($data['meta']) ? $data['meta'] : null;
+        $css = !empty($data['css']) && is_array($data['css']) ? $data['css'] : null;
+        $js = !empty($data['js']) && is_array($data['js']) ? $data['js'] : null;
+
+        echo '<html>' . "\n" . '<head>' . "\n" . '<title>' . $title . '</title>' . "\n\n";
+        echo '<meta charset="utf-8" />' . "\n";
+        echo '<meta name="viewport" content="width=device-width, initial-scale=1.0">' . "\n\n";
+
+        echo '<!-- meta tags -->' . "\n";
+        if ($meta) {
+            foreach ($meta as $key => $value) {
+                if (!is_array($value)) {
+                    echo '<meta ' . $key . '="' . $value . '" />' . "\n";
+                } else {
+                    echo '<meta';
+                    foreach ($value as $key => $val) {
+                        echo ' ' . $key . '="' . $val . '"';
+                    }
+                    echo ' />' . "\n";
+                }
+            }
+        }
+        echo "\n\n";
+
+        echo '<!-- styles -->' . "\n";
+        if ($css) {
+            foreach ($css as $key => $value) {
+                echo '<link rel="stylesheet" type="text/css" href="' . $value . '">' . "\n"; //TODO add url
+            }
+        }
+        echo "\n";
+
+        echo '<!-- scripts -->' . "\n";
+        if ($js) {
+            foreach ($js as $key => $value) {
+                echo '<script src="' . $value . '"></script>' . "\n"; //TODO add url
+            }
+        }
+        echo '</head>' . "\n\n" . '<body>' . "\n";
+    }
+
+    public function close()
+    {
+        echo '</body>' . "\n" . '</html>' . "\n";
+    }
+}
