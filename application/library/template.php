@@ -14,6 +14,9 @@ class Template
 
     public function open($data = null)
     {
+        include(SERVER_ROOT.'library/basic.php');
+        $urlObj = new Basic();
+
         $title = !empty($data['title']) ? $data['title'] : 'Alapertelmezett title';
         $meta = !empty($data['meta']) && is_array($data['meta']) ? $data['meta'] : null;
         $css = !empty($data['css']) && is_array($data['css']) ? $data['css'] : null;
@@ -42,7 +45,7 @@ class Template
         echo '<!-- styles -->' . "\n";
         if ($css) {
             foreach ($css as $key => $value) {
-                echo '<link rel="stylesheet" type="text/css" href="' . $value . '">' . "\n"; //TODO add url
+                echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url($value) . '">' . "\n";
             }
         }
         echo "\n";
@@ -50,7 +53,7 @@ class Template
         echo '<!-- scripts -->' . "\n";
         if ($js) {
             foreach ($js as $key => $value) {
-                echo '<script src="' . $value . '"></script>' . "\n"; //TODO add url
+                echo '<script src="' . $urlObj->base_url($value) . '"></script>' . "\n";
             }
         }
         echo '</head>' . "\n\n" . '<body>' . "\n";

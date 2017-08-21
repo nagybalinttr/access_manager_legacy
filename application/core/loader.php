@@ -4,14 +4,6 @@ if (!defined('RESTRICTED')) {
 }
 class Loader
 {
-    public function test($string = 'asd')
-    {
-        if (empty($string)) {
-            $string = 'ures';
-        }
-        return $string;
-    }
-
     public function model($fileName = null)
     {
         if ($fileName) {
