@@ -2,7 +2,7 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
-include_once(SERVER_ROOT . 'core/core.php');
+include_once(SITE_ROOT . 'core/core.php');
 $request = $_SERVER['QUERY_STRING'];
 $params = explode('&', $request);
 $page = explode('=', array_shift($params))[1];
@@ -20,7 +20,7 @@ if (empty($page)) {
 //TODO handling missing load page param
 
 //controller file path and loading if isset this file
-$target = SERVER_ROOT . 'controllers/'.$page.'.php';
+$target = SITE_ROOT . 'controllers/'.$page.'.php';
 
 if (file_exists($target)) {
     require($target);

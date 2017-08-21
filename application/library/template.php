@@ -14,7 +14,7 @@ class Template
 
     public function open($data = null)
     {
-        include(SERVER_ROOT.'library/basic.php');
+        include(SITE_ROOT . 'library/basic.php');
         $urlObj = new Basic();
 
         $title = !empty($data['title']) ? $data['title'] : 'Alapertelmezett title';
@@ -43,14 +43,19 @@ class Template
         echo "\n\n";
 
         echo '<!-- styles -->' . "\n";
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap.min.css') . '"  />' . "\n";
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap-grid.min.css') . '"  />' . "\n";
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap-reboot.min.css') . '"  />' . "\n";
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/custom.css') . '"  />' . "\n\n";
         if ($css) {
             foreach ($css as $key => $value) {
-                echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url($value) . '">' . "\n";
+                echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url($value) . '" />' . "\n";
             }
         }
         echo "\n";
 
         echo '<!-- scripts -->' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/bootstrap.min.js') . '"></script>' . "\n";
         if ($js) {
             foreach ($js as $key => $value) {
                 echo '<script src="' . $urlObj->base_url($value) . '"></script>' . "\n";

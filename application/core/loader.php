@@ -7,7 +7,7 @@ class Loader
     public function model($fileName = null)
     {
         if ($fileName) {
-            $path = SERVER_ROOT.'models/'.strtolower($fileName).'.php';
+            $path = SITE_ROOT.'models/'.strtolower($fileName).'.php';
             if (file_exists($path)) {
                 include_once($path);
                 $className = $fileName . '_Model';
@@ -23,7 +23,7 @@ class Loader
     public function view($viewFile = null, $data = null, $templateDatas = null)
     {
         // template inicializalasa
-        require(SERVER_ROOT . 'library/template.php');
+        require(SITE_ROOT . 'library/template.php');
         $temp = new Template();
 
         $temp->open($templateDatas);
@@ -32,7 +32,7 @@ class Loader
             die('Nincs megadott view file');
         } else {
             if ($viewFile) {
-                $file = SERVER_ROOT.'view/'.strtolower($viewFile).'.php';
+                $file = SITE_ROOT.'view/'.strtolower($viewFile).'.php';
                 if (file_exists($file)) {
                     require_once($file);
                 } else {
