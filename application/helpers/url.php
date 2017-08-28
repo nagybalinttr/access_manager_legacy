@@ -6,7 +6,7 @@
  if (!defined('RESTRICTED')) {
      exit('No direct script access allowed!');
  }
-class Basic
+class Url_Helper
 {
     public function __construct()
     {

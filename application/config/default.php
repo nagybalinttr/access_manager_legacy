@@ -2,4 +2,7 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
-$config = array();
+$config['default'] = array(
+  'elso' => 1,
+  'logikai' => true
+);

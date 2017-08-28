@@ -4,6 +4,35 @@ if (!defined('RESTRICTED')) {
 }
 class Loader
 {
+    public function config($fileName = null)
+    {
+        if ($fileName) {
+            $path = SITE_ROOT.'config/'.strtolower($fileName).'.php';
+            if (file_exists($path)) {
+                include_once($path);
+                return $config[$fileName];
+            } else {
+                die("File ' . $file . ' containing class ' . $className . ' not found.");
+            }
+        }
+    }
+
+    public function helper($fileName = null)
+    {
+        if ($fileName) {
+            $path = SITE_ROOT.'helpers/'.strtolower($fileName).'.php';
+            if (file_exists($path)) {
+                include_once($path);
+                $className = $fileName . '_Helper';
+                if (class_exists($className)) {
+                    return new $className;
+                }
+            } else {
+                die("File ' . $file . ' containing class ' . $className . ' not found.");
+            }
+        }
+    }
+
     public function model($fileName = null)
     {
         if ($fileName) {

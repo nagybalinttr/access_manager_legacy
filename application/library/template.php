@@ -14,8 +14,8 @@ class Template
 
     public function open($data = null)
     {
-        include(SITE_ROOT . 'library/basic.php');
-        $urlObj = new Basic();
+        include(SITE_ROOT . 'helpers/url.php');
+        $urlObj = new Url_Helper();
 
         $title = !empty($data['title']) ? $data['title'] : 'Alapertelmezett title';
         $meta = !empty($data['meta']) && is_array($data['meta']) ? $data['meta'] : null;
@@ -44,8 +44,6 @@ class Template
 
         echo '<!-- styles -->' . "\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap.min.css') . '"  />' . "\n";
-        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap-grid.min.css') . '"  />' . "\n";
-        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap-reboot.min.css') . '"  />' . "\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/custom.css') . '"  />' . "\n\n";
         if ($css) {
             foreach ($css as $key => $value) {
