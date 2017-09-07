@@ -53,6 +53,7 @@ class Template
         echo "\n";
 
         echo '<!-- scripts -->' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/jquery-3.2.1.min.js') . '"></script>' . "\n";
         echo '<script src="' . $urlObj->base_url('assets/js/bootstrap.min.js') . '"></script>' . "\n";
         if ($js) {
             foreach ($js as $key => $value) {
