@@ -1,3 +1,5 @@
 $(document).ready(function(){
-    $('[data-toggle="tooltip"]').tooltip();
+    $('.person').tooltip({
+      placement : 'top'
+    });
 });

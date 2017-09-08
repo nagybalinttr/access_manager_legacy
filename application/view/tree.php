@@ -1,71 +1,47 @@
-<div class="tree">
-	<ul>
-		<li>
-			<a data-toggle="tooltip" data-placement="bottom" title="Tooltip on bottom" href="#">Szulo</a>
-			<ul>
-				<li>
-					<div data-toggle="tooltip" data-placement="bottom" title="Tooltip on bottom">
-							<a href="#" data-toggle="popover" title="Popover title" data-content="Popover body content is set in this attribute.">Gyerek</a>
-					</div>
-					<ul>
-						<li>
-							<a href="#">Unoka</a>
-						</li>
-					</ul>
-				</li>
-				<li>
-					<a href="#">Gyerek</a>
-					<ul>
-						<li><a href="#">Unoka</a></li>
-						<li>
-							<a href="#">Unoka</a>
-							<ul>
-								<li>
-									<a href="#">Dédunoka</a>
-								</li>
-								<li>
-									<a href="#">Dédunoka</a>
-								</li>
-								<li>
-									<a href="#">Dédunoka</a>
-								</li>
-							</ul>
-						</li>
-						<li><a href="#">Unoka</a></li>
-					</ul>
-				</li>
-			</ul>
-		</li>
-	</ul>
-</div>
+<?php
+    $peoples = isset($data['tree']) ? $data['tree'] : null;
 
+		function gyerekrajzol($data)
+		{
 
-<!-- Button trigger modal -->
-<button type="button" class="btn btn-primary" data-toggle="modal" data-target="#exampleModalLong">
-  Launch demo modal
-</button>
+			for ($i=0; $i < count($data); $i++) {
+				echo '<li>' . "\n";
+					echo '<a href="#" data-toggle="popover" title="Popover title" data-content="Popover body content is set in this attribute." >' . "\n";
+						echo '<div class="person" title="test">' . "\n";
+							echo $data[$i]['name'] . "\n";
+						echo '</div>' . "\n";
+					echo '</a>' . "\n";
 
-<!-- Modal -->
-<div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-			<div class="modal-body">
-			  <h5>Popover in a modal</h5>
-			  <p>This <a href="#" role="button" class="btn btn-secondary popover-test" data-toggle="popover" title="Popover title" data-content="Popover body content is set in this attribute.">button</a> triggers a popover on click.</p>
-			  <hr>
-			  <h5>Tooltips in a modal</h5>
-			  <p><a href="#" class="tooltip-test" title="Tooltip">This link</a> and <a href="#" class="tooltip-test" title="Tooltip">that link</a> have tooltips on hover.</p>
-			</div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
-      </div>
-    </div>
-  </div>
-</div>
+				if(is_array($data[$i]['childs'])){
+					echo '<ul class="child">' . "\n";
+					gyerekrajzol($data[$i]['childs']);
+					echo '</ul>' . "\n";
+				}
+
+				echo '</li>' . "\n";
+			}
+
+		}
+
+		function kirajzol($data)
+		{
+				$name = isset($data['name']) ? $data['name'] : null;
+				$childs = isset($data['childs']) ? $data['childs'] : null;
+
+					echo '<li><a>'.$name.'</a>' . "\n";
+
+					if (is_array($childs)) {
+						echo '<ul>' . "\n";
+						echo gyerekrajzol($childs);
+						echo '</ul>' . "\n";
+					}
+
+					echo '</li>' . "\n";
+		}
+
+		echo '<div id="#test" class="tree">' . "\n";
+    echo '<ul>' . "\n";
+    kirajzol($peoples);
+    echo '</ul>' . "\n";
+		echo '</div>' . "\n";
+?>

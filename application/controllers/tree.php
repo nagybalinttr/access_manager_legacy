@@ -25,8 +25,6 @@ class Tree_Controller extends Core
           'js' => array('assets/js/tooltips.js', 'assets/js/popover.js') //source Path
         );
 
-        //id, pid, nev
-
         $tree = array(
           array('id' => 1, 'pid' => null, 'name' => 'szulo'),
           array('id' => 2, 'pid' => 1, 'name' => 'gyerek1'),
@@ -40,8 +38,7 @@ class Tree_Controller extends Core
           array('id' => 10, 'pid' => 6, 'name' => 'dedunoka3 (u2)')
         );
 
-//echo json_encode($tree);die;
-$ido = microtime(true);
+        $ido = microtime(true);
         function getChildrens($data, $id)
         {
           $childs = null;
@@ -73,16 +70,13 @@ $ido = microtime(true);
           return $fa;
         }
 
-        echo json_encode(makeTree($tree, 0));
-
         $time = microtime(true) - $_SERVER["REQUEST_TIME_FLOAT"];
 
-        echo "<br />Did nothing in $time seconds\n";
-die;
+        //echo "<br />Did nothing in $time seconds\n";die;
 
         $data = array(
           'text' => 'message',
-          'tree' => $tree
+          'tree' => makeTree($tree, 0)
         );
         $this->load->view('tree', $data, $templateDatas);
     }
