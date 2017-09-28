@@ -54,8 +54,8 @@ class Loader
         // template inicializalasa
         require(SITE_ROOT . 'library/template.php');
         $temp = new Template();
-
         $temp->open($templateDatas);
+        $temp->navigation();
 
         if (empty($viewFile)) {
             die('Nincs megadott view file');
@@ -70,6 +70,7 @@ class Loader
             }
         }
 
+        $temp->footer();
         $temp->close();
     }
 }

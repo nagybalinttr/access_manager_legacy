@@ -63,6 +63,18 @@ class Template
         echo '</head>' . "\n\n" . '<body>' . "\n";
     }
 
+    public function navigation()
+    {
+      include(SITE_ROOT . 'view/navigation/navigation.php');
+    }
+
+    public function footer()
+    {
+      echo '<footer>' . "\n";
+      include(SITE_ROOT . 'view/footer.php');
+      echo '</footer>' . "\n";
+    }
+
     public function close()
     {
         echo '</body>' . "\n" . '</html>' . "\n";
