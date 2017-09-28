@@ -1,3 +1,11 @@
+html {
+    line-height: 1.15;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue",Arial,sans-serif;
+}
+
 nav.navbar {
   margin: 0;
 }
@@ -12,12 +20,24 @@ main{
   background-color: #2c3e50;
 }
 
+.dark-green-background {
+  background-color: #127514;
+}
+
 .green-background {
   background-color: #18bc9c;
 }
 
+.brown-background {
+  background-color: #8b4513;
+}
+
 .white {
   color: #fff !important;
+}
+
+.gray {
+  color: #777777;
 }
 
 /* custom sytle */
@@ -34,19 +54,20 @@ main{
 
 .navbar-default .navbar-nav>.open>a, .navbar-default .navbar-nav>.open>a:focus, .navbar-default .navbar-nav>.open>a:hover,
 .navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>a:focus, .navbar-default .navbar-nav>.active>a:hover {
-  background-color: #5e84aa;
+  background-color: #006400;
 }
 
 .navbar-default .navbar-nav>li>a {
   color: #fff;
 }
 
-.navbar-default .navbar-nav>li>a:hover {
+.navbar-default .navbar-nav>li>a:hover,
+footer ul.social li:hover {
   color: #9d9d9d;
 }
 
 .dropdown-menu li:hover a {
-  background-color: #5e84aa;
+  background-color: #006400;
 }
 
 .login-button {
@@ -54,15 +75,102 @@ main{
   margin-right: 10px;
 }
 
-
-
 .container-full-width {
   width: 100%;
 }
 
+main.home .first-section .man {
+  padding: 20px 0 0 0;
+}
+
+main.home .first-section .title {
+  padding: 20px 0;
+  text-transform: uppercase;
+}
+
+main.home .first-section hr.tree {
+  max-width: 250px;
+  margin: 25px auto 30px;
+  padding: 0;
+  text-align: center;
+  border: none;
+  border-top: solid 5px;
+  color: #fff;
+}
+
+main.home .first-section hr.tree:after {
+    font-family: FontAwesome;
+    font-size: 2em;
+    position: relative;
+    top: -.8em;
+    display: inline-block;
+    padding: 0 .25em;
+    content: "\f1bb";
+    background-color: #8b4513;
+}
+
+main.home .second-section {
+  padding: 20px 0;
+}
+
+main.home .second-section hr.screen {
+  max-width: 250px;
+  margin: 25px auto 30px;
+  padding: 0;
+  text-align: center;
+  border: none;
+  border-top: solid 5px;
+}
+
+main.home .second-section hr.screen:after {
+    font-family: FontAwesome;
+    font-size: 2em;
+    position: relative;
+    top: -.8em;
+    display: inline-block;
+    padding: 0 .25em;
+    content: "\f26c";
+    background-color: #fff;
+}
+
+main.home .second-section .screen-shot {
+  padding: 10px;
+}
+
 footer {
-  position: absolute;
-  bottom: 0;
+  /*position: absolute;*/
+  /*bottom: -241px; /* TODO */
   width: 100%;
   text-align: center;
+}
+
+footer h3.description {
+  text-align: left;
+}
+
+footer ul.description {
+  list-style-type: none;
+  padding: 0;
+}
+
+footer ul.description li {
+  text-align: left;
+}
+
+footer ul.social {
+  list-style-type: none;
+  padding: 0;
+}
+
+footer ul.social li {
+  display: inline-block;
+    border: 5px solid;
+    width: 70px;
+    height: 70px;
+    border-radius: 35px;
+    margin: auto auto;
+}
+
+footer ul.social li i {
+  margin-top: 10px;
 }

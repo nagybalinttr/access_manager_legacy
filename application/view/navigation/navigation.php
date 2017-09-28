@@ -3,9 +3,11 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 ?>
-<nav class="navbar-default blue-background">
+<nav class="navbar-default dark-green-background">
     <div class="navbar-header">
-        <a href="#" class="navbar-brand">NB Tree</a>
+        <a href="#" class="navbar-brand">
+          <i class="fa fa-tree" aria-hidden="true"></i>
+        </a>
     </div>
 
     <div id="navbarCollapse" class="collapse navbar-collapse">
@@ -14,7 +16,7 @@ if (!defined('RESTRICTED')) {
             <li><a href="#">Profile</a></li>
             <li class="dropdown">
                 <a data-toggle="dropdown" class="dropdown-toggle" href="#">Messages <b class="caret"></b></a>
-                <ul class="dropdown-menu blue-background white">
+                <ul class="dropdown-menu dark-green-background white">
                     <li><a href="#" class="white">Inbox</a></li>
                     <li><a href="#" class="white">Drafts</a></li>
                     <li><a href="#" class="white">Sent Items</a></li>

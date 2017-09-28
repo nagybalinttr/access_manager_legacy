@@ -3,16 +3,51 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 ?>
-<div class="container-full-width blue-background">
+<div class="container-full-width dark-green-background">
     <div class="container white">
         <div class="row align-items-start">
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">1</div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">2</div>
-            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">3</div>
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">
+              <h3 class="description">Program adatai</h3>
+              <ul class="description">
+                <li>Készítette: Nagy Bálint</li>
+                <li>Készült: 2017</li>
+                <li>Sirius Szakgimnázium</li>
+                <li>Debrecen</li>
+              </ul>
+            </div>
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">
+              <h3>Közösségi oldalak</h3>
+              <ul class="social">
+                <li>
+                  <i class="fa fa-facebook fa-3x" aria-hidden="true"></i>
+                </li>
+                <li>
+                  <i class="fa fa-twitter fa-3x" aria-hidden="true"></i>
+                </li>
+                <li>
+                  <i class="fa fa-youtube fa-3x" aria-hidden="true"></i>
+                </li>
+                <li>
+                  <i class="fa fa-stack-overflow fa-3x" aria-hidden="true"></i>
+                </li>
+              </ul>
+            </div>
+            <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4">
+              <h3 class="description">Használt technológiák</h3>
+              <ul class="description">
+                <li>HTML5</li>
+                <li>CSS</li>
+                <li>jQuery</li>
+                <li>PHP</li>
+                <li>MySQL</li>
+                <li>Bootstrap</li>
+                <li>Font Awesome</li>
+              </ul>
+            </div>
         </div>
         <div class="row align-items-start">
             <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
-                Copyrigth © Nagy Bálint 2017
+                <h5>Copyrigth © Nagy Bálint 2017</h5>
             </div>
         </div>
     </div>
