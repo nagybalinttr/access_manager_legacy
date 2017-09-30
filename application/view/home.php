@@ -2,7 +2,7 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
-
+echo $data;
 ?>
 <main class="home">
     <div class="container-full-width brown-background">

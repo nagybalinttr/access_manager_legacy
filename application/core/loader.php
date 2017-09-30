@@ -49,7 +49,7 @@ class Loader
         }
     }
 
-    public function view($viewFile = null, $data = null, $templateDatas = null)
+    public function view($viewFile = null, $templateDatas = null, $data = null)
     {
         // template inicializalasa
         require(SITE_ROOT . 'library/template.php');

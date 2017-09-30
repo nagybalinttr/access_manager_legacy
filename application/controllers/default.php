@@ -6,10 +6,11 @@ class Default_Controller extends Core
 {
     public function index($vars)//a router által továbbított paramétereket kapja
     {
-        $data = array(
+        $TemplateData = array(
         'title' => 'cím',
-        'text' => 'message'
+        'js' => 'asd.js',
+        'css' => 'asd.css'
       );
-        $this->load->view('default', $data, null);
+        $this->load->view('default', $TemplateData, null);
     }
 }

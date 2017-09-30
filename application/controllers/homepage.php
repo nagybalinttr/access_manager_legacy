@@ -4,12 +4,27 @@ if (!defined('RESTRICTED')) {
 }
 class Homepage_Controller extends Core
 {
+    public function __construct()
+    {
+        parent::__construct();
+    }
     public function index($vars)//a router által továbbított paramétereket kapja
     {
-        $data = array(
+        /**
+        * $TemplateData = array(
+        *    'title' => 'Kezdőlap',
+        *    'js' => array('path/file1', 'path/file2'),
+        *    'css' => array('path/file1', 'path/file2')
+        * );
+        */
+        $TemplateData = array(
             'title' => 'Kezdőlap',
-            'text' => 'Kezdőlap'
+            'js' => array('asd.js', 'asd2.js'),
+            'css' => array('asd.css', 'asd2.css')
         );
-        $this->load->view('home', $data, null);
+
+        $data = 'egy sztring';
+
+        $this->load->view('home', $TemplateData, $data);
     }
 }
