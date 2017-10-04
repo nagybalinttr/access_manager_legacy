@@ -6,16 +6,16 @@
  if (!defined('RESTRICTED')) {
      exit('No direct script access allowed!');
  }
-class Template
+class Template extends Loader
 {
     public function __construct()
     {
+        $this->load = new Loader;
     }
 
     public function open($data = null)
     {
-        include(SITE_ROOT . 'helpers/url.php');
-        $urlObj = new Url_Helper();
+        $urlObj = $this->load->helper('url');
 
         $title = !empty($data['title']) ? $data['title'] : 'Alapertelmezett title';
         $meta = !empty($data['meta']) && is_array($data['meta']) ? $data['meta'] : null;
@@ -48,7 +48,7 @@ class Template
 
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.css') . '"  />' . "\n\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.min.css') . '"  />' . "\n\n";
-        
+
         if ($css) {
             foreach ($css as $key => $value) {
                 echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url($value) . '" />' . "\n";

@@ -49,6 +49,25 @@ class Loader
         }
     }
 
+    public function append_modal($fileName = null)
+    {
+        if ($fileName) {
+            $path = SITE_ROOT.'view/modals/'.strtolower($fileName).'.php';
+            if (file_exists($path)) {
+                $_SESSION['template']['modal'][] = $path;
+            } else {
+                die("A megadott modal nem létezik. (".$path.")");
+            }
+        }
+    }
+
+    public function append_js($fileName = null)
+    {
+        if ($fileName) {
+            $_SESSION['template']['js'][] = 'assets/js/'.$fileName;
+        }
+    }
+
     public function view($viewFile = null, $templateDatas = null, $data = null)
     {
         // template inicializalasa
@@ -71,6 +90,19 @@ class Loader
         }
 
         $temp->footer();
+        echo "<!-- modals -->";
+        if (!empty($_SESSION['template']['modal'])) {
+            foreach ($_SESSION['template']['modal'] as $modal) {
+                include($modal);
+            }
+        }
+        echo "<!-- js -->";
+        if (!empty($_SESSION['template']['js'])) {
+            foreach ($_SESSION['template']['js'] as $js) {
+              echo "<script src='".$js."'></script>";
+            }
+        }
+        unset($_SESSION['template']);
         $temp->close();
     }
 }
