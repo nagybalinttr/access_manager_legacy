@@ -1,0 +1,31 @@
+<!-- Modal -->
+<div class="modal fade" id="login" tabindex="-1" role="dialog" aria-labelledby="login" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 class="modal-title text-center">Belépés</h3>
+        <button type="button" class="login-modal close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="form-group">
+            <label for="username">Felhasználó név</label>
+            <input type="text" class="form-control" id="username" placeholder="Felhasználó név">
+          </div>
+          <div class="form-group">
+            <label for="password">Jelszó</label>
+            <input type="password" class="form-control" id="password" placeholder="Jelszó">
+          </div>
+          <div class="text-center align-middle">
+            <button type="submit" class="btn btn-primary btn-success text-center">Belépés</button>
+          </div>
+          <div class="text-center">
+            <button href="#" class="btn btn-success login-button" data-dismiss="modal" data-toggle="modal" data-target="#registration">Nincs még fiókom</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>

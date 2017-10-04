@@ -3,7 +3,7 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 ?>
-<nav class="navbar-default dark-green-background">
+<nav class="navbar-default dark-dark-green-background">
     <div class="navbar-header">
         <a href="#" class="navbar-brand">
           <i class="fa fa-tree" aria-hidden="true"></i>
@@ -26,7 +26,16 @@ if (!defined('RESTRICTED')) {
             </li>
         </ul>
         <ul class="nav navbar-nav navbar-right align-items-center">
-            <li><button href="#" class="btn btn-success login-button">Belépés</button></li>
+            <li>
+              <button href="#" class="btn btn-success login-button" data-toggle="modal" data-target="#login">
+                Belépés
+              </button>
+            </li>
+            <li>
+              <button href="#" class="btn btn-success login-button" data-toggle="modal" data-target="#registration">
+                Regisztrálok
+              </button>
+            </li>
         </ul>
     </div>
 </nav>

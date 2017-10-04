@@ -2,7 +2,9 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
-echo $data;
+var_dump($data);
+echo '<hr>'.$data['url']->base_url();
+
 ?>
 <main class="home">
     <div class="container-full-width brown-background">

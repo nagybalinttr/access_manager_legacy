@@ -45,6 +45,10 @@ if (!defined('RESTRICTED')) {
               </ul>
             </div>
         </div>
+    </div>
+</div>
+<div class="container-full-width dark-dark-green-background">
+    <div class="container white">
         <div class="row align-items-start">
             <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
                 <h5>Copyrigth © Nagy Bálint 2017</h5>

@@ -24,6 +24,10 @@ main{
   background-color: #127514;
 }
 
+.dark-dark-green-background {
+  background-color: #0c4a0d;
+}
+
 .green-background {
   background-color: #18bc9c;
 }
@@ -79,6 +83,17 @@ footer ul.social li:hover {
   width: 100%;
 }
 
+/* modals */
+/* --login */
+#login .login-modal, #registration .login-modal {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  padding-top: 20px;
+  padding-right: 20px;
+}
+
+/* pages */
 main.home .first-section .man {
   padding: 20px 0 0 0;
 }
