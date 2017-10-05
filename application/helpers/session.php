@@ -10,18 +10,19 @@ class Session_Helper
 {
     public function __construct()
     {
+        session_start();
     }
 
     public function set_flashdata($name = null, $value = null)
     {
         if ($name && $value) {
+          /**
+          * A userdata és a template session kulcsok a dedikált kulcsok a keretszerndszerhez
+          */
             if (!isset($_SESSION[$name]) && $name !== 'userdata' && $name !== 'template') {
-/**
-* A userdata és a template session kulcsok a dedikált kulcsok a keretszerndszerhez
-*/
                 $_SESSION[$name] = $value;
             } else {
-                die('Ez a session név már foglalt ('.$name.')');
+                die('Ez a session index már foglalt ('.$name.')');
             }
         }
     }
@@ -48,16 +49,19 @@ class Session_Helper
     {
         if ($name && $value) {
             if (empty($_SESSION['userdata'])) {
+                $_SESSION['userdata']['session_start'] = time();
                 $_SESSION['userdata'] = array(
                   $name => $value
                 );
                 return true;
             } else {
+                $_SESSION['userdata']['session_start'] = time();
                 if (!array_key_exists($name, $_SESSION['userdata'])) {
                     $_SESSION['userdata'] = array_merge($_SESSION['userdata'], array($name => $value));
                     return true;
                 } else {
-                    die('A megadott $name foglalt('.$name.')');
+                    $_SESSION['userdata'][$name] = $value;
+                    return true;
                 }
             }
         }
@@ -66,7 +70,7 @@ class Session_Helper
 
     public function get_userdata($name = null)
     {
-        if (isset($_SESSION['userdata']) && $name && array_key_exists($name, $_SESSION['userdata'])) {
+        if ($name && isset($_SESSION['userdata'][$name])) {
             return $_SESSION['userdata'][$name];
         } elseif (isset($_SESSION['userdata']) && !$name) {
             return $_SESSION['userdata'];
@@ -78,10 +82,15 @@ class Session_Helper
     public function unset_userdata($name = null)
     {
         if ($_SESSION['userdata'] && $name) {
-            $temp = $_SESSION['userdata'];
-            unset($temp[$name]);
-            $_SESSION['userdata'] = $temp;
+            unset($_SESSION['userdata'][$name]);
+            return true;
         }
         die('A $name megadása kötelező');
+    }
+
+    public function destroy_all_userdata()
+    {
+        unset($_SESSION['userdata']);
+        return true;
     }
 }

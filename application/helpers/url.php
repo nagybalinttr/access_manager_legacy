@@ -25,4 +25,9 @@ class Url_Helper
         $url .= '://' . $_SERVER['SERVER_NAME'] . '/' . getenv('subdir') . ($string != null ? '/' : '') . $string;
         return $url;
     }
+
+    public function redirect($url = null)
+    {
+        Header('Location: ' . self::base_url($url));
+    }
 }
