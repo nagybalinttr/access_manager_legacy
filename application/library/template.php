@@ -10,6 +10,7 @@ class Template extends Loader
 {
     public function __construct()
     {
+        parent::__construct();
         $this->load = new Loader;
     }
 
@@ -69,18 +70,23 @@ class Template extends Loader
 
     public function navigation()
     {
-      include(SITE_ROOT . 'view/navigation/navigation.php');
+        $obj = $this->load->helper('global');
+        $loggedin = $obj->LoggedIn();
+        include(SITE_ROOT . 'view/navigation/navigation.php');
+        return null;
     }
 
     public function footer()
     {
-      echo '<footer>' . "\n";
-      include(SITE_ROOT . 'view/footer.php');
-      echo '</footer>' . "\n";
+        echo '<footer>' . "\n";
+        include(SITE_ROOT . 'view/footer.php');
+        echo '</footer>' . "\n";
+        return null;
     }
 
     public function close()
     {
         echo '</body>' . "\n" . '</html>' . "\n";
+        return null;
     }
 }

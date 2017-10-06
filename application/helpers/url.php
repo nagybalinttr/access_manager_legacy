@@ -29,5 +29,6 @@ class Url_Helper
     public function redirect($url = null)
     {
         Header('Location: ' . self::base_url($url));
+        return true;
     }
 }

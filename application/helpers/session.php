@@ -16,13 +16,14 @@ class Session_Helper
     public function set_flashdata($name = null, $value = null)
     {
         if ($name && $value) {
-          /**
-          * A userdata és a template session kulcsok a dedikált kulcsok a keretszerndszerhez
-          */
+            /**
+            * A userdata és a template session kulcsok a dedikált kulcsok a keretszerndszerhez
+            */
             if (!isset($_SESSION[$name]) && $name !== 'userdata' && $name !== 'template') {
                 $_SESSION[$name] = $value;
+                return true;
             } else {
-                die('Ez a session index már foglalt ('.$name.')');
+                die('Session_Helper::set_flashdata -> Ez a session index már foglalt ('.$name.')');
             }
         }
     }
@@ -33,7 +34,7 @@ class Session_Helper
             $value = $_SESSION[$name];
             return $value;
         }
-        die('A $name megadása kötelező');
+        die('Session_Helper::flashdata -> A $name megadása kötelező');
     }
 
     public function unset_flashdata($name = null)
@@ -42,7 +43,7 @@ class Session_Helper
             unset($_SESSION[$name]);
             return true;
         }
-        die('A $name megadása kötelező');
+        die('Session_Helper::unset_flashdata -> A $name megadása kötelező');
     }
 
     public function set_userdata($name = null, $value = null)
@@ -65,7 +66,7 @@ class Session_Helper
                 }
             }
         }
-        die('Hibás bemenet: $name = '.$name.' $value='.$value);
+        die('Session_Helper::set_userdata -> Hibás bemenet: $name = '.$name.' $value='.$value);
     }
 
     public function get_userdata($name = null)
@@ -74,8 +75,10 @@ class Session_Helper
             return $_SESSION['userdata'][$name];
         } elseif (isset($_SESSION['userdata']) && !$name) {
             return $_SESSION['userdata'];
+        } elseif (!isset($_SESSION['userdata'])) {
+            return false;
         } else {
-            die('Hibás bemenet: $name='.$name);
+            die('Session_Helper::get_userdata -> Hibás bemenet: $name='.$name);
         }
     }
 
@@ -85,7 +88,7 @@ class Session_Helper
             unset($_SESSION['userdata'][$name]);
             return true;
         }
-        die('A $name megadása kötelező');
+        die('Session_Helper::unset_userdata -> A $name megadása kötelező');
     }
 
     public function destroy_all_userdata()
