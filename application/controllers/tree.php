@@ -4,6 +4,11 @@ if (!defined('RESTRICTED')) {
 }
 class Tree_Controller extends Core
 {
+    public function __construct()
+    {
+        parent::__construct();
+        $this->global->checkLoggedIn();
+    }
     public function index($vars)//a router által továbbított paramétereket kapja
     {
         $config = $this->load->config('default');
@@ -41,33 +46,32 @@ class Tree_Controller extends Core
         $ido = microtime(true);
         function getChildrens($data, $id)
         {
-          $childs = null;
-          if($id && array_search($id, array_column($data, 'pid'))) {
-            foreach ($data as $row) {
-                if ($id == $row['pid']) {
-                  $childs[] = array(
+            $childs = null;
+            if ($id && array_search($id, array_column($data, 'pid'))) {
+                foreach ($data as $row) {
+                    if ($id == $row['pid']) {
+                        $childs[] = array(
                     'id' => $row['id'],
                     'pid' => $row['pid'],
                     'name' => $row['name'],
                     'childs' => getChildrens($data, $row['id'])
                   );
+                    }
                 }
-
-              }
             }
 
-          return $childs;
+            return $childs;
         }
 
         function makeTree($data, $root)
         {
-          $fa = array(
+            $fa = array(
             'id' => $data[$root]['id'],
             'pid' => $data[$root]['pid'],
             'name' => $data[$root]['name'],
             'childs' => getChildrens($data, $data[$root]['id'])
           );
-          return $fa;
+            return $fa;
         }
 
         $time = microtime(true) - $_SERVER["REQUEST_TIME_FLOAT"];

@@ -7,6 +7,7 @@ class Homepage_Controller extends Core
     public function __construct()
     {
         parent::__construct();
+        //$this->global->checkLoggedIn();
     }
     public function index($vars)//a router által továbbított paramétereket kapja
     {
@@ -28,13 +29,19 @@ class Homepage_Controller extends Core
           'url' => $this->load->helper('url')
         );
 
+        //$obj = $this->load->helper('session');
+        //$obj->destroy_all_userdata();
         /*
-        $obj = $this->load->helper('session');
-        $obj->set_userdata('elso', 1);
+        $obj->set_userdata('elso', 12);
         $obj->set_userdata('masodik', array(0,1,2,3,4));
         $obj->set_userdata('harmadik', array(5,6,7,8,9));
-        $asd = $obj->get_userdata();
-        print_r($asd);
+        print_r($obj->get_userdata());
+        $obj->set_userdata('elso', 1);
+        echo '<hr />';
+        print_r($obj->get_userdata());
+        echo '<hr />';
+        echo $obj->get_userdata('elso');
+
         $obj->unset_userdata('masodik');
         print_r($obj->userdata());
         die;
