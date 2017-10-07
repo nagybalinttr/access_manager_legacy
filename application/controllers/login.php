@@ -22,7 +22,7 @@ class Login_Controller extends Core
                     $SessObj->set_userdata('username', $un);
                     $SessObj->set_userdata('rank', $rank);
                     $SessObj->set_userdata('loggedin', true);
-                    $UrlObj->redirect('?page=design');
+                    $UrlObj->redirect('?page=categories');
                     return null;
                 } else {
                     throw new Exception("A megadott felhasználónév jelszó páros nem megfelelő!", 5);

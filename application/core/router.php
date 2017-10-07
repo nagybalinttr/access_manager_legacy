@@ -14,7 +14,7 @@ foreach ($params as $p) {
 }
 
 if (empty($page)) {
-    $page = 'homepage';
+    $page = 'categories';
 }
 
 //TODO handling missing load page param

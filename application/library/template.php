@@ -68,7 +68,7 @@ class Template extends Loader
         echo '</head>' . "\n\n" . '<body>' . "\n";
     }
 
-    public function navigation()
+    public function navigation($page = null)
     {
         $obj = $this->load->helper('global');
         $loggedin = $obj->LoggedIn();

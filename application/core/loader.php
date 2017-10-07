@@ -84,11 +84,11 @@ class Loader
 
     public function view($viewFile = null, $templateDatas = null, $data = null)
     {
-        // template inicializalasa
+        $page = isset($_GET['page']) && $_GET['page'] ? $_GET['page'] : 'homepage';
         require(SITE_ROOT . 'library/template.php');
         $temp = new Template();
         $temp->open($templateDatas);
-        $temp->navigation();
+        $temp->navigation($page);
 
         if (empty($viewFile)) {
             die("Loader::view -> Nincs megadott view file");
