@@ -26,11 +26,11 @@ class Global_Helper extends Loader
     public function LoggedIn()
     {
         $SessObj = $this->load->helper('session');
-        $UserData = $SessObj->get_userdata();
-        $loggedin = $UserData['loggedin'];
-        if (!$loggedin) {
-            return false;
+        $LoggedIn = $SessObj->get_userdata('loggedin');
+        $SessionStart = $SessObj->get_userdata('session_start');
+        if ($LoggedIn && ($SessionStart + 7200) > time()) {
+            return true;
         }
-        return true;
+        return false;
     }
 }
