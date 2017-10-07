@@ -85,7 +85,10 @@ footer ul.social li:hover {
 
 /* modals */
 /* --login */
-#login .login-modal, #registration .login-modal {
+#login .login-modal,
+#registration .login-modal,
+#regError .login-modal,
+#regSuccess .login-modal{
   position: absolute;
   top: 0px;
   right: 0px;

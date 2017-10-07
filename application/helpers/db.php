@@ -3,15 +3,43 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 //TODO read config file
-const DB = 'szakdolgozat2018_v2';
 const HOST = '127.0.0.1';
-const DB = 'szakdolgozat2018_v2';
+const DB = 'szakdolgozat2018_v3';
 const PORT = 3306;
 const USERNAME = 'blinti';
 const PASSWORD = '1234';
 
-class database
+class Db_Helper
 {
+    public function insert($table = null, $data = null)
+    {
+        if ($table && $data) {
+            $statment = null;
+            $fieldsName = null;
+            $exFiledsName = null;
+            $exArr = array();
+            $db = self::connect();
+
+            $i = 0;
+            foreach ($data as $key => $value) {
+                $fieldsName .= $key;
+                $exFiledsName .= ":".$key;
+                $exArr[":".$key] = $value;
+
+                if ($i < (count($data)-1)) {
+                    $fieldsName .= ", ";
+                    $exFiledsName .= ", ";
+                }
+                $i++;
+            }
+
+            $sql = "INSERT INTO `" . $table . "` (" . $fieldsName . ") VALUES (" . $exFiledsName . ")";
+            $statment = $db->prepare($sql);
+            return $statment->execute($exArr);
+        }
+        die("Db_Helper::insert -> Hibás bemeneti adat(ok)");
+    }
+
     public function get($table = null)
     {
         if ($table) {

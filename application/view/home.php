@@ -2,9 +2,24 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
-var_dump($data);
-echo '<hr>'.$data['url']->base_url();
 
+$regSuccess = $data['session']->flashdata('regSuccess');
+$data['session']->unset_flashdata('regSuccess');
+if ($regSuccess) {
+    include(SITE_ROOT . $regSuccess['file']);
+    echo "<script>";
+    echo "$('#regSuccess').modal('show');";
+    echo "</script>";
+}
+
+$regError = $data['session']->flashdata('regError');
+$data['session']->unset_flashdata('regError');
+if ($regError) {
+    include(SITE_ROOT . $regError['file']);
+    echo "<script>";
+    echo "$('#regError').modal('show');";
+    echo "</script>";
+}
 ?>
 <main class="home">
     <div class="container-full-width brown-background">

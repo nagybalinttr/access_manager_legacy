@@ -15,7 +15,7 @@ class Global_Helper extends Loader
 
     public function checkLoggedIn()
     {
-        if (self::LoggedIn()) {
+        if (!self::LoggedIn()) {
             $UrlObj = $this->load->helper('url');
             $UrlObj->redirect('?page=notlogedin');
             return null;

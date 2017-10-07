@@ -1,4 +1,8 @@
-<!-- Modal -->
+<?php
+  if (!defined('RESTRICTED')) {
+      exit('No direct script access allowed!');
+  }
+?>
 <div class="modal fade" id="login" tabindex="-1" role="dialog" aria-labelledby="login" aria-hidden="true">
   <div class="modal-dialog" role="document">
     <div class="modal-content">
