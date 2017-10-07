@@ -57,11 +57,20 @@ class Db_Helper
     {
         if ($table && $name && $value) {
             $db = self::connect();
-            $sql = "SELECT * FROM `" . $table . "` WHERE `" . $name . "` LIKE '" . $value . "' LIMIT 1;";
+            $sql = "SELECT * FROM " . $table . " WHERE " . $name . " = '" . $value . "' LIMIT 1;";
             $query = $db->prepare($sql);
             $query->execute();
             $result = $query->fetchAll();
-            return $result;
+            if (!empty($result)) {
+                foreach ($result[0] as $key => $value) {
+                    if (is_int($key)) {
+                        unset($result[0][$key]);
+                    }
+                }
+                return $result;
+            } else {
+                return false;
+            }
         }
         return false;
     }

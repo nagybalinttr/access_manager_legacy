@@ -3,6 +3,15 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 
+$loginError = $data['session']->flashdata('loginError');
+$data['session']->unset_flashdata('loginError');
+if ($loginError) {
+    include(SITE_ROOT . $loginError['file']);
+    echo "<script>";
+    echo "$('#loginError').modal('show');";
+    echo "</script>";
+}
+
 $regSuccess = $data['session']->flashdata('regSuccess');
 $data['session']->unset_flashdata('regSuccess');
 if ($regSuccess) {

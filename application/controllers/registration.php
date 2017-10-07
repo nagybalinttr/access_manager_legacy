@@ -11,15 +11,16 @@ class Registration_Controller extends Core
     public function index($vars)
     {
         try {
-            if (isset($_POST['username']) && isset($_POST['password']) && isset($_POST['password2'])) {
+            if (isset($_POST['username']) && isset($_POST['password']) && isset($_POST['password2']) && $_POST['username'] && $_POST['password'] && $_POST['password2']) {
                 $un = strtolower($_POST['username']);
                 $RawPW = $_POST['password'];
                 $RawPW2 = $_POST['password2'];
                 if (self::CheckUN($un) && self::CheckPW($RawPW, $RawPW2)) {
-                    $pw = hash_hmac('sha512', $pw, $un);
+                    $pw = hash_hmac('sha512', $RawPW, $un);
                     $data = array(
                       'username' => $un,
                       'password' => $pw,
+                      'rank' => 1,
                       'reg_date' => date('Y-m-d H:i:s')
                     );
                     $cUser = self::CreateUser($data);
@@ -36,18 +37,18 @@ class Registration_Controller extends Core
                         $UrlObj->redirect('?page=homepage');
                         return null;
                     } else {
-                        throw new Exception("Ez a felhasználó név már foglalt", 1);
+                        throw new Exception("Ez a felhasználó név már foglalt!", 1);
                     }
                 } else {
                     if (!self::CheckUN($un)) {
-                        throw new Exception("Nem megfelelő a felhasználó név", 2);
+                        throw new Exception("Nem megfelelő a felhasználó név.", 2);
                     }
                     if (!self::CheckPW($pw, $pw2)) {
-                        throw new Exception("Nem megfelelő a jelszó", 3);
+                        throw new Exception("Nem megfelelő a jelszó.", 3);
                     }
                 }
             } else {
-                throw new Exception("Az összes mező kitöltése kötelező", 0);
+                throw new Exception("Az összes mező kitöltése kötelező!", 0);
             }
         } catch (Exception $e) {
             $data = array(
