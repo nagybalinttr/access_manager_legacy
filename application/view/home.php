@@ -3,51 +3,30 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 
-$loginError = $data['session']->flashdata('loginError');
-$data['session']->unset_flashdata('loginError');
-if ($loginError) {
-    include(SITE_ROOT . $loginError['file']);
-    echo "<script>";
-    echo "$('#loginError').modal('show');";
-    echo "</script>";
-}
-
-$regSuccess = $data['session']->flashdata('regSuccess');
-$data['session']->unset_flashdata('regSuccess');
-if ($regSuccess) {
-    include(SITE_ROOT . $regSuccess['file']);
-    echo "<script>";
-    echo "$('#regSuccess').modal('show');";
-    echo "</script>";
-}
-
-$regError = $data['session']->flashdata('regError');
-$data['session']->unset_flashdata('regError');
-if ($regError) {
-    include(SITE_ROOT . $regError['file']);
-    echo "<script>";
-    echo "$('#regError').modal('show');";
-    echo "</script>";
+$notification = $data['session']->flashdata('notification');
+$data['session']->unset_flashdata('notification');
+if ($notification && $notification['file']) {
+    include(SITE_ROOT . $notification['file']);
 }
 ?>
 <main class="home">
     <div class="container-full-width brown-background">
-        <div class="container first-section">
-            <div class="text-center man">
-              <img src="/szakdolgozat/assets/img/man.png" />
+        <div id="fist" class="container first-section">
+            <div class="text-center lock white">
+              <i class="fa fa-lock fa-4x" aria-hidden="true"></i>
             </div>
             <div class="text-center title">
-              <h1 class="white">Családfa</h1>
+              <h1 class="white">Jelszó menedzser</h1>
             </div>
-            <hr class="tree">
+            <hr />
             <div class="text-center white">
-              <h2>Online Családfa - Bárhol - Bármikor</h2>
+              <h2>Hozzáférések - Bárhol - Bármikor - Biztonságosan</h2>
             </div>
         </div>
     </div>
 
     <div class="container-full-width">
-        <div class="container second-section">
+        <div id="second" class="container second-section">
             <div class="text-center title">
               <h1>Képernyő képek</h1>
             </div>
@@ -81,7 +60,7 @@ if ($regError) {
     </div>
 
     <div class="container-full-width brown-background">
-        <div class="container">
+        <div id="third" class="container third-section">
             Container
         </div>
     </div>

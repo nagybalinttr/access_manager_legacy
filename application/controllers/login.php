@@ -33,12 +33,14 @@ class Login_Controller extends Core
             }
         } catch (Exception $e) {
             $data = array(
-              'file' => '/view/modals/loginerror.php',
+              'file' => '/view/modals/notification.php',
+              'title' => 'Sikertelen belépés!',
               'msg' => $e->getMessage(),
-              'code' => $e->getCode()
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
             );
             $SessObj = $this->load->helper('session');
-            $SessObj->set_flashdata('loginError', $data);
+            $SessObj->set_flashdata('notification', $data);
             $UrlObj->redirect('?page=homepage');
             return null;
         }

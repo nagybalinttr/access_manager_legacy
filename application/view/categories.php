@@ -5,40 +5,10 @@ if (!defined('RESTRICTED')) {
 
 $categories = isset($data['categories']) ? $data['categories'] : null;
 
-$successSave = $data['session']->flashdata('successSave');
-$data['session']->unset_flashdata('successSave');
-if ($successSave) {
-    include(SITE_ROOT . $successSave['file']);
-    echo "<script>";
-    echo "$('#successSave').modal('show');";
-    echo "</script>";
-}
-
-$CategorySaveError = $data['session']->flashdata('categorySaveError');
-$data['session']->unset_flashdata('categorySaveError');
-if ($CategorySaveError) {
-    include(SITE_ROOT . $CategorySaveError['file']);
-    echo "<script>";
-    echo "$('#categorySaveError').modal('show');";
-    echo "</script>";
-}
-
-$CategoryDeleteError = $data['session']->flashdata('categoryDeleteError');
-$data['session']->unset_flashdata('categoryDeleteError');
-if ($CategoryDeleteError) {
-    include(SITE_ROOT . $CategoryDeleteError['file']);
-    echo "<script>";
-    echo "$('#categoryDeleteError').modal('show');";
-    echo "</script>";
-}
-
-$CategoryDeleteSuccess = $data['session']->flashdata('categoryDeleteSuccess');
-$data['session']->unset_flashdata('categoryDeleteSuccess');
-if ($CategoryDeleteSuccess) {
-    include(SITE_ROOT . $CategoryDeleteSuccess['file']);
-    echo "<script>";
-    echo "$('#categoryDeleteSuccess').modal('show');";
-    echo "</script>";
+$notification = $data['session']->flashdata('notification');
+$data['session']->unset_flashdata('notification');
+if ($notification && $notification['file']) {
+    include(SITE_ROOT . $notification['file']);
 }
 
 ?>

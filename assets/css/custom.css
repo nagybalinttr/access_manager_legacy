@@ -6,13 +6,20 @@ body {
   font-family: "Segoe UI", Roboto, "Helvetica Neue",Arial,sans-serif;
 }
 
+nav {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
 nav.navbar {
   margin: 0;
 }
 
 main{
-  padding: 0;
+  padding: 50px 0 0 0;
   margin: 0;
+  min-height: calc(100% - 50px);
 }
 
 /* colors */
@@ -87,13 +94,7 @@ footer ul.social li:hover {
 /* --login */
 #login .login-modal,
 #registration .login-modal,
-#regError .login-modal,
-#regSuccess .login-modal,
-#loginError .login-modal,
-#successSave .login-modal,
-#categorySaveError .login-modal,
-#categoryDeleteSuccess .login-modal,
-#categoryDeleteError .login-modal {
+#notification .login-modal {
   position: absolute;
   top: 0px;
   right: 0px;
@@ -102,7 +103,7 @@ footer ul.social li:hover {
 }
 
 /* pages */
-main.home .first-section .man {
+main.home .first-section .lock {
   padding: 20px 0 0 0;
 }
 
@@ -111,25 +112,14 @@ main.home .first-section .title {
   text-transform: uppercase;
 }
 
-main.home .first-section hr.tree {
+main.home .first-section hr {
   max-width: 250px;
-  margin: 25px auto 30px;
+  margin: 0 auto 30px;
   padding: 0;
   text-align: center;
   border: none;
   border-top: solid 5px;
   color: #fff;
-}
-
-main.home .first-section hr.tree:after {
-    font-family: FontAwesome;
-    font-size: 2em;
-    position: relative;
-    top: -.8em;
-    display: inline-block;
-    padding: 0 .25em;
-    content: "\f1bb";
-    background-color: #8b4513;
 }
 
 main.home .second-section {
@@ -161,8 +151,8 @@ main.home .second-section .screen-shot {
 }
 
 footer {
-  /*position: absolute;*/
-  /*bottom: -241px; /* TODO */
+  position: absolute;
+  /*bottom: 0;*/
   width: 100%;
   text-align: center;
 }

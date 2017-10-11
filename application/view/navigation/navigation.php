@@ -6,7 +6,7 @@ if (!defined('RESTRICTED')) {
 <nav class="navbar-default dark-dark-green-background">
     <div class="navbar-header">
         <a class="navbar-brand">
-          <i class="fa fa-key" aria-hidden="true"></i>
+          <i class="fa fa-lock" aria-hidden="true"></i>
         </a>
     </div>
 
@@ -18,8 +18,9 @@ if (!defined('RESTRICTED')) {
                 echo '<li class="'. ($page == "categories" ? "active" : null) .'"><a href="?page=categories"><i class="fa fa-tags fa-lg" aria-hidden="true"></i>&nbsp;Kategóriák</a></li>' . "\n";
               } else {
                 echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a href="?page=homepage">Kezdőlap</a></li>' . "\n";
-                echo '<li class="'. ($page == "#" ? "active" : null) .'"><a href="#">Valami</a></li>' . "\n";
-                echo '<li class="'. ($page == "#" ? "active" : null) .'"><a href="#">Valami2</a></li>' . "\n";
+                echo '<li class="'. ($page == "#" ? "active" : null) .'"><a href="#fist">Valami</a></li>' . "\n";
+                echo '<li class="'. ($page == "#" ? "active" : null) .'"><a href="#second">Valami2</a></li>' . "\n";
+                echo '<li class="'. ($page == "#" ? "active" : null) .'"><a href="#third">Valami3</a></li>' . "\n";
               }
             ?>
         </ul>

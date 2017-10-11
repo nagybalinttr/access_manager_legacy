@@ -87,15 +87,17 @@ class Categories_Controller extends Core
                       'name' => $catName,
                       'slug' => $slug
                     );
-                    //var_dump($data);die;
+
                     $insert = $DbObj->insert('categories', $data);
 
                     $data = array(
-                      'file' => '/view/modals/successsave.php',
-                      'msg' => '"' . $catName . '" kategória sikeresen létrehozva!'
+                      'file' => '/view/modals/notification.php',
+                      'title' => 'Sikeres kategória létrehozás',
+                      'msg' => $catName . ' kategória sikeresen létrehozva!',
+                      'alertClass' => 'success',
                     );
 
-                    $SessObj->set_flashdata('successSave', $data);
+                    $SessObj->set_flashdata('notification', $data);
 
                     $UrlObj->redirect('?page=categories');
                     return null;
@@ -111,15 +113,16 @@ class Categories_Controller extends Core
                 throw new Exception("A kategória név megadása kötelező!", 101);
             }
         } catch (Exception $e) {
-            //hibák lekapása , kezelése
             $data = array(
-              'file' => '/view/modals/categorysaveerror.php',
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a ketgória mentése közben!',
               'msg' => $e->getMessage(),
-              'code' => $e->getCode()
+              'code' => $e->getCode(),
+              'alertClass' => 'danger',
             );
 
             $SessObj = $this->load->helper('session');
-            $SessObj->set_flashdata('categorySaveError', $data);
+            $SessObj->set_flashdata('notification', $data);
             $UrlObj->redirect('?page=categories');
 
             return null;
@@ -152,24 +155,25 @@ class Categories_Controller extends Core
                 throw new Exception("Hiba a kategória törlése közben", 201);
             }
         } catch (Exception $e) {
-            //hibák lekapása , kezelése
-
-            //TODO
             $SessObj = $this->load->helper('session');
             $data = array();
             if ($e->getCode() === 203) {
               $data = array(
-                'file' => '/view/modals/categorydeletesuccess.php',
-                'msg' => $e->getMessage()
+                'file' => '/view/modals/notification.php',
+                'title' => 'Sikeres törlés!',
+                'msg' => $e->getMessage(),
+                'alertClass' => 'danger'
               );
-              $SessObj->set_flashdata('categoryDeleteSuccess', $data);
+              $SessObj->set_flashdata('notification', $data);
             } else {
               $data = array(
-                'file' => '/view/modals/categorydeleteerror.php',
+                'file' => '/view/modals/notification.php',
+                'title' => 'Hiba a katgória törlése közben!',
                 'msg' => $e->getMessage(),
-                'code' => $e->getCode()
+                'code' => $e->getCode(),
+                'alertClass' => 'danger'
               );
-              $SessObj->set_flashdata('categoryDeleteError', $data);
+              $SessObj->set_flashdata('notification', $data);
             }
 
             $UrlObj->redirect('?page=categories');

@@ -26,12 +26,13 @@ class Registration_Controller extends Core
                     $cUser = self::CreateUser($data);
                     if ($cUser) {
                         $data = array(
-                          'file' => '/view/modals/regsuccess.php',
-                          'msg' => 'Bejelentkezhetsz a megadott felhasználónévvel és jelszóval.',
-                          'code' => null
+                          'file' => '/view/modals/notification.php',
+                          'title' => 'Sikeres regisztráció!',
+                          'msg' => 'Sikeresen regisztráltál!<br />Most már bejelentkezhetszt a megadott felhasználónévvel és jelszóval!',
+                          'alertClass' => 'success'
                         );
                         $SessObj = $this->load->helper('session');
-                        $SessObj->set_flashdata('regSuccess', $data);
+                        $SessObj->set_flashdata('notification', $data);
 
                         $UrlObj = $this->load->helper('url');
                         $UrlObj->redirect('?page=homepage');
@@ -52,12 +53,15 @@ class Registration_Controller extends Core
             }
         } catch (Exception $e) {
             $data = array(
-              'file' => '/view/modals/regerror.php',
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a regisztráció közben!',
               'msg' => $e->getMessage(),
-              'code' => $e->getCode()
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
             );
+
             $SessObj = $this->load->helper('session');
-            $SessObj->set_flashdata('regError', $data);
+            $SessObj->set_flashdata('notification', $data);
 
             $UrlObj = $this->load->helper('url');
             $UrlObj->redirect('?page=homepage');
