@@ -49,22 +49,8 @@ class Session_Helper
     public function set_userdata($name = null, $value = null)
     {
         if ($name && $value) {
-            if (empty($_SESSION['userdata'])) {
-                $_SESSION['userdata']['session_start'] = time();
-                $_SESSION['userdata'] = array(
-                  $name => $value
-                );
-                return true;
-            } else {
-                $_SESSION['userdata']['session_start'] = time();
-                if (!array_key_exists($name, $_SESSION['userdata'])) {
-                    $_SESSION['userdata'] = array_merge($_SESSION['userdata'], array($name => $value));
-                    return true;
-                } else {
-                    $_SESSION['userdata'][$name] = $value;
-                    return true;
-                }
-            }
+            $_SESSION['userdata'][$name] = $value;
+            return true;
         }
         die('Session_Helper::set_userdata -> Hibás bemenet: $name = '.$name.' $value='.$value);
     }

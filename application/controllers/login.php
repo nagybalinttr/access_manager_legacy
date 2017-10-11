@@ -22,6 +22,7 @@ class Login_Controller extends Core
                     $SessObj->set_userdata('username', $un);
                     $SessObj->set_userdata('rank', $rank);
                     $SessObj->set_userdata('loggedin', true);
+                    $SessObj->set_userdata('session_start', time());
                     $UrlObj->redirect('?page=categories');
                     return null;
                 } else {
@@ -32,10 +33,10 @@ class Login_Controller extends Core
             }
         } catch (Exception $e) {
             $data = array(
-            'file' => '/view/modals/loginerror.php',
-            'msg' => $e->getMessage(),
-            'code' => $e->getCode()
-          );
+              'file' => '/view/modals/loginerror.php',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode()
+            );
             $SessObj = $this->load->helper('session');
             $SessObj->set_flashdata('loginError', $data);
             $UrlObj->redirect('?page=homepage');

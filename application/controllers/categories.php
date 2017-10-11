@@ -11,6 +11,23 @@ class Categories_Controller extends Core
     }
     public function index($vars)
     {
+        //var_dump($vars);
+        if (isset($_GET['method']) && $_GET['method']) {
+            switch ($_GET['method']) {
+              case 'newcategories': self::newcategories(); break;
+              case 'savecategory': self::savecategory(); break;
+              case 'deletecategory': self::deletecategory(); break;
+              case 'modifycategory': self::modifycategory(); break;
+
+              default: self::listCategories(); break;
+            }
+        } else {
+            self::listCategories();
+        }
+    }
+
+    private function listCategories()
+    {
         /**
         * $TemplateData = array(
         *    'title' => 'Kezdőlap',
@@ -19,16 +36,145 @@ class Categories_Controller extends Core
         * );
         */
         $TemplateData = array(
-            'title' => 'Kezdőlap',
-            'js' => array('asd.js', 'asd2.js'),
-            'css' => array('asd.css', 'asd2.css')
+            'title' => 'Kategóriák'
         );
 
+        $SessObj = $this->load->helper('session');
+        $un = $SessObj->get_userdata('username');
+
+        $DbObj = $this->load->helper('db');
+        $user = $DbObj->findOne('users', 'username', $un);
+        $categories = $DbObj->findMore('categories', array('uid' => $user[0]['id']));
+
         $data = array(
-          'string' => 'valami',
-          'url' => $this->load->helper('url'),
-          'session' => $this->load->helper('session')
+            'categories' => $categories,
+            'session' => $this->load->helper('session')
         );
         $this->load->view('categories', $TemplateData, $data);
+    }
+
+    private function newcategories()
+    {
+        $TemplateData = array(
+            'title' => 'Új kategória létrehozás'
+        );
+
+        $data = array();
+
+        $this->load->view('categories/newcategory', $TemplateData, $data);
+    }
+
+    private function savecategory()
+    {
+        $UrlObj = $this->load->helper('url');
+        try {
+            $catName = null;
+            if (!empty($_POST['catname'])) {
+                $catName = $_POST['catname'];
+                $DbObj = $this->load->helper('db');
+                $query = $DbObj->findOne('categories', 'name', $catName);
+                if (!$query) {
+                    //létrehozás
+                    $SessObj = $this->load->helper('session');
+                    $un = $SessObj->get_userdata('username');
+                    $user = $DbObj->findOne('users', 'username', $un);
+
+                    $TextObj = $this->load->helper('text');
+                    $slug = $TextObj->slug($catName);
+
+                    $data = array(
+                      'uid' => $user[0]['id'],
+                      'name' => $catName,
+                      'slug' => $slug
+                    );
+                    //var_dump($data);die;
+                    $insert = $DbObj->insert('categories', $data);
+
+                    $data = array(
+                      'file' => '/view/modals/successsave.php',
+                      'msg' => '"' . $catName . '" kategória sikeresen létrehozva!'
+                    );
+
+                    $SessObj->set_flashdata('successSave', $data);
+
+                    $UrlObj->redirect('?page=categories');
+                    return null;
+
+                    if ($insert) {
+                    } else {
+                        throw new Exception("Hiba a mentés közben", 103);
+                    }
+                } else {
+                    throw new Exception("A megadott kategória év már létezik!", 102);
+                }
+            } else {
+                throw new Exception("A kategória név megadása kötelező!", 101);
+            }
+        } catch (Exception $e) {
+            //hibák lekapása , kezelése
+            $data = array(
+              'file' => '/view/modals/categorysaveerror.php',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode()
+            );
+
+            $SessObj = $this->load->helper('session');
+            $SessObj->set_flashdata('categorySaveError', $data);
+            $UrlObj->redirect('?page=categories');
+
+            return null;
+        }
+    }
+
+    private function deletecategory()
+    {
+        $UrlObj = $this->load->helper('url');
+        try {
+            if (!empty($_GET['cid'])) {
+                $cid = $_GET['cid'];
+
+                $DbObj = $this->load->helper('db');
+
+                $issetCatID = $DbObj->findOne('categories', 'id', $cid);
+
+                if ($issetCatID) {
+                    $queryPw = $DbObj->delete('passwords', array('cid' => $cid));
+                    if ($queryPw) {
+                        $queryCat = $DbObj->delete('categories', array('id' => $cid));
+                        if ($queryCat) {
+                            throw new Exception("Sikeresen törölte a katagóriát!", 203);
+                        }
+                    }
+                } else {
+                    throw new Exception("Hiba a kategória törlése közben", 202);
+                }
+            } else {
+                throw new Exception("Hiba a kategória törlése közben", 201);
+            }
+        } catch (Exception $e) {
+            //hibák lekapása , kezelése
+
+            //TODO
+            $SessObj = $this->load->helper('session');
+            $data = array();
+            if ($e->getCode() === 203) {
+              $data = array(
+                'file' => '/view/modals/categorydeletesuccess.php',
+                'msg' => $e->getMessage()
+              );
+              $SessObj->set_flashdata('categoryDeleteSuccess', $data);
+            } else {
+              $data = array(
+                'file' => '/view/modals/categorydeleteerror.php',
+                'msg' => $e->getMessage(),
+                'code' => $e->getCode()
+              );
+              $SessObj->set_flashdata('categoryDeleteError', $data);
+            }
+
+            $UrlObj->redirect('?page=categories');
+
+            return null;
+        }
     }
 }
