@@ -16,11 +16,11 @@
         <form action="?page=login" method="post">
           <div class="form-group">
             <label for="username">Felhasználó név</label>
-            <input type="text" class="form-control" id="username" name="username" placeholder="Felhasználó név">
+            <input type="text" class="form-control" id="username" name="username" placeholder="Felhasználó név" required>
           </div>
           <div class="form-group">
             <label for="password">Jelszó</label>
-            <input type="password" class="form-control" id="password" name="password" placeholder="Jelszó">
+            <input type="password" class="form-control" id="password" name="password" placeholder="Jelszó" required>
           </div>
           <div class="text-center align-middle">
             <button type="submit" class="btn btn-primary btn-success text-center">Belépés</button>

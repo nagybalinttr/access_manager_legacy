@@ -18,6 +18,7 @@ class Categories_Controller extends Core
               case 'savecategory': self::savecategory(); break;
               case 'deletecategory': self::deletecategory(); break;
               case 'modifycategory': self::modifycategory(); break;
+              case 'savemodifycategory': self::savemodifycategory(); break;
 
               default: self::listCategories(); break;
             }
@@ -158,27 +159,122 @@ class Categories_Controller extends Core
             $SessObj = $this->load->helper('session');
             $data = array();
             if ($e->getCode() === 203) {
-              $data = array(
+                $data = array(
                 'file' => '/view/modals/notification.php',
                 'title' => 'Sikeres törlés!',
                 'msg' => $e->getMessage(),
                 'alertClass' => 'danger'
               );
-              $SessObj->set_flashdata('notification', $data);
+                $SessObj->set_flashdata('notification', $data);
             } else {
-              $data = array(
+                $data = array(
                 'file' => '/view/modals/notification.php',
                 'title' => 'Hiba a katgória törlése közben!',
                 'msg' => $e->getMessage(),
                 'code' => $e->getCode(),
                 'alertClass' => 'danger'
               );
-              $SessObj->set_flashdata('notification', $data);
+                $SessObj->set_flashdata('notification', $data);
             }
 
             $UrlObj->redirect('?page=categories');
 
             return null;
+        }
+    }
+
+    private function modifycategory()
+    {
+        $UrlObj = $this->load->helper('url');
+        $SessObj = $this->load->helper('session');
+        try {
+            if (!empty($_GET['cid'])) {
+                $cid = $_GET['cid'];
+                $DbObj = $this->load->helper('db');
+                $cat = $DbObj->findOne('categories', 'id', $cid);
+
+                if ($cat) {
+                    /**
+                    * $TemplateData = array(
+                    *    'title' => 'Kezdőlap',
+                    *    'js' => array('path/file1', 'path/file2'),
+                    *    'css' => array('path/file1', 'path/file2')
+                    * );
+                    */
+                    $TemplateData = array(
+                        'title' => 'Kategória módosítás'
+                    );
+
+                    $data = array(
+                        'category' => $cat
+                    );
+                    $SessObj->unset_flashdata('cid');
+                    $SessObj->set_flashdata('cid', $cid);
+                    $this->load->view('categories/newcategory', $TemplateData, $data);
+                } else {
+                    throw new Exception("A keresett kategória nem található.", 302);
+                }
+            } else {
+                throw new Exception("Hiba lépett fel a kategória betöltése közben.", 301);
+            }
+        } catch (Exception $e) {
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a katgória törlése közben!',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
+            );
+            $SessObj->set_flashdata('notification', $data);
+            $UrlObj->redirect('?page=categories');
+        }
+    }
+
+    private function savemodifycategory()
+    {
+        $UrlObj = $this->load->helper('url');
+        $SessObj = $this->load->helper('session');
+        try {
+            $cid = $SessObj->flashdata('cid');
+            $SessObj->unset_flashdata('cid');
+            if (!empty($_POST['catname']) && $cid) {
+                $catName = $_POST['catname'];
+                $DbObj = $this->load->helper('db');
+                $issetCatName = $DbObj->findOne('categories', 'name', $catName);
+                if (!$issetCatName) {
+                    $where = array('id' => $cid);
+                    $data = array('name' => $catName);
+                    $query = $DbObj->modify('categories', $where, $data);
+                    if ($query) {
+                        $data = array(
+                          'file' => '/view/modals/notification.php',
+                          'title' => 'Sikeres módosítás!',
+                          'msg' => 'Sikeresen módosítottad a kategóriát!<br />Az új név: "'.$catName.'"',
+                          'alertClass' => 'success'
+                        );
+                        $SessObj->set_flashdata('notification', $data);
+                        $UrlObj->redirect('?page=categories');
+                    } else {
+                        throw new Exception("Hiba a kategória módosítása közben.", 404);
+                    }
+                } else {
+                    throw new Exception("A megadott kategória név már foglalt!", 403);
+                }
+            } elseif (empty($_POST['catname'])) {
+                throw new Exception("Nem adtál meg kategória nevet.", 402);
+            } else {
+                throw new Exception("Hiba a kategória módosítása közben.", 401);
+            }
+        } catch (Exception $e) {
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a katgória módosítása közben!',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
+            );
+            $SessObj->set_flashdata('notification', $data);
+            $UrlObj->redirect('?page=categories');
         }
     }
 }

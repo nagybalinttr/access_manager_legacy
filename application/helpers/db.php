@@ -40,6 +40,26 @@ class Db_Helper
         die("Db_Helper::insert -> Hibás bemeneti adat(ok)");
     }
 
+    public function modify($table = null, $where = null, $data = null)
+    {
+        if ($table && is_array($where) && is_array($data)) {
+            $sql = "UPDATE ".$table." SET";
+            foreach ($data as $key => $value) {
+                $sql .= " ".$key." = '".$value."'";
+            }
+            $sql .= " WHERE";
+            foreach ($where as $key => $value) {
+                $sql .= " ".$key." = '".$value."'";
+            }
+            $sql .= ";";
+
+            $db = self::connect();
+            $statment = $db->prepare($sql);
+            return $statment->execute();
+        }
+        die("Db_Helper::modify -> Hibás bemeneti adat(ok).");
+    }
+
     public function get($table = null)
     {
         if ($table) {
@@ -48,7 +68,7 @@ class Db_Helper
             $query = $db->prepare($sql);
             $query->execute();
             $result = $query->fetchAll();
-            return $result;
+            return self::removeNumericKey($result);
         }
         return false;
     }
@@ -61,23 +81,14 @@ class Db_Helper
             $query = $db->prepare($sql);
             $query->execute();
             $result = $query->fetchAll();
-            if (!empty($result)) {
-                foreach ($result[0] as $key => $value) {
-                    if (is_int($key)) {
-                        unset($result[0][$key]);
-                    }
-                }
-                return $result;
-            } else {
-                return false;
-            }
+            return self::removeNumericKey($result);
         }
         return false;
     }
 
     public function findMore($table = null, $where = null) // $where = array('column' => 'value', 'column2' => 'value2');
     {
-        if ($table && $where && is_array($where)) {
+        if ($table && is_array($where)) {
             $db = self::connect();
             $sql = null;
             if ($where) {
@@ -87,7 +98,7 @@ class Db_Helper
                 $query = $db->prepare($sql);
                 $query->execute();
                 $result = $query->fetchAll();
-                return $result;
+                return self::removeNumericKey($result);
             }
             return false;
         }
@@ -96,7 +107,7 @@ class Db_Helper
 
     public function delete($table = null, $where = null)
     {
-        if ($table && $where && is_array($where)) {
+        if ($table && is_array($where)) {
             $db = self::connect();
             $sql = null;
             if ($where) {
@@ -176,5 +187,19 @@ class Db_Helper
             return $sql;
         }
         return false;
+    }
+
+    private function removeNumericKey($result = null)
+    {
+        if (!empty($result) && is_array($result)) {
+            foreach ($result[0] as $key => $value) {
+                if (is_int($key)) {
+                    unset($result[0][$key]);
+                }
+            }
+            return $result;
+        } else {
+            return false;
+        }
     }
 }

@@ -51,6 +51,10 @@ if ($notification && $notification['file']) {
 
               echo '<div class="col-sm-12 col-md-2" >' . "\n";
                 echo '<div style="float: right;">' . "\n";
+                  echo '<a href="?page=password&method=add&cid='.$category['id'].'">' . "\n";
+                    echo '<i class="fa fa-plus-square fa-2x" aria-hidden="true"></i>' . "\n";
+                  echo '</a>' . "\n";
+
                   echo '<a href="?page=categories&method=modifycategory&cid='.$category['id'].'">' . "\n";
                     echo '<i class="fa fa-pencil fa-2x" aria-hidden="true"></i>' . "\n";
                   echo '</a>' . "\n";
