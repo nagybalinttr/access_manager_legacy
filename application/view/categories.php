@@ -70,7 +70,15 @@ if ($notification && $notification['file']) {
               echo '<div class="col">' . "\n";
                 echo '<div class="collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
                   echo '<div class="card card-body">' . "\n";
-                    echo 'ide jonnek a jelszavak' . "\n"; //TODO
+                    if (!empty($category['password'])) {
+                      foreach ($category['password'] as $password) {
+                        echo base64_decode($password['fields']);
+                        echo "<br />";
+                        echo base64_decode($password['value']);
+                      }
+                    } else {
+                      echo 'Üres kategória';
+                    }
                   echo '</div>' . "\n";
                 echo '</div>' . "\n";
               echo '</div>' . "\n";

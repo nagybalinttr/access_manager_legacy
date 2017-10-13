@@ -47,10 +47,16 @@ class Categories_Controller extends Core
         $user = $DbObj->findOne('users', 'username', $un);
         $categories = $DbObj->findMore('categories', array('uid' => $user[0]['id']));
 
+        for ($i=0; $i < count($categories); $i++) {
+          $password = $DbObj->findMore('passwords', array('cid' => $categories[$i]['id']));
+          $categories[$i]['password'] = $password;
+        }
+
         $data = array(
             'categories' => $categories,
             'session' => $this->load->helper('session')
         );
+        //print_r($data);die;
         $this->load->view('categories', $TemplateData, $data);
     }
 
