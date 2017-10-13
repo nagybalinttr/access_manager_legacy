@@ -48,15 +48,40 @@ class Categories_Controller extends Core
         $categories = $DbObj->findMore('categories', array('uid' => $user[0]['id']));
 
         for ($i=0; $i < count($categories); $i++) {
-          $password = $DbObj->findMore('passwords', array('cid' => $categories[$i]['id']));
-          $categories[$i]['password'] = $password;
+            $passwords = $DbObj->findMore('passwords', array('cid' => $categories[$i]['id']));
+            $decoded = array();
+
+            if ($passwords) {
+                foreach ($passwords as $password) {
+                    $values = array();
+                    $fieldsName = unserialize(base64_decode($password['fields']));
+                    $fieldsValue = array_reverse(unserialize(base64_decode($password['value'])));
+
+                    for ($j = 0; $j < count($fieldsName); $j++) {
+                        $values[] = array(
+                            'name' => base64_decode($fieldsName[$j]),
+                            'type' => unserialize(base64_decode($fieldsValue[$j]))['type'],
+                            'value' => unserialize(base64_decode($fieldsValue[$j]))['value']
+                        );
+                    }
+
+                    $decoded[] = array(
+                        'id' => $password['id'],
+                        'name' => $password['name'],
+                        'values' => $values,
+                        'comment' => $password['comment']
+                    );
+                }
+            }
+
+            $categories[$i]['SavedDatas'] = $decoded;
         }
 
         $data = array(
             'categories' => $categories,
             'session' => $this->load->helper('session')
         );
-        //print_r($data);die;
+
         $this->load->view('categories', $TemplateData, $data);
     }
 

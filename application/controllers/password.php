@@ -80,7 +80,7 @@ class Password_Controller extends Core
             $values = array();
             foreach ($data as $d) {
               $fields[] = base64_encode($d['name']);
-              $values[] = base64_encode($d['value']);
+              $values[] = base64_encode(serialize(array('type' => $d['type'], 'value' => $d['value'])));
             }
             $values = array_reverse($values);
             unset($data);
@@ -94,7 +94,7 @@ class Password_Controller extends Core
               'fields' => $serializedFields,
               'value' => $serializedValues
             );
-            var_dump($exData);
+
             $DbObj = $this->load->helper('db');
             $query = $DbObj->insert('passwords', $exData);
             if ($query) {

@@ -70,11 +70,10 @@ if ($notification && $notification['file']) {
               echo '<div class="col">' . "\n";
                 echo '<div class="collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
                   echo '<div class="card card-body">' . "\n";
-                    if (!empty($category['password'])) {
-                      foreach ($category['password'] as $password) {
-                        echo base64_decode($password['fields']);
+                    if (!empty($category['SavedDatas'])) {
+                      foreach ($category['SavedDatas'] as $SavedData) {
+                        var_dump($SavedData);
                         echo "<br />";
-                        echo base64_decode($password['value']);
                       }
                     } else {
                       echo 'Üres kategória';
