@@ -98,7 +98,8 @@ class Loader
                 if (file_exists($file)) {
                     require_once($file);
                 } else {
-                    die("Loader::view -> File '$file' not found.");
+                    echo "<div style='padding: 50px;'>Loader::view -> File '$file' not found.</div>";
+                    die();
                 }
             }
         }
