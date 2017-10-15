@@ -67,7 +67,7 @@ class Categories_Controller extends Core
 
                     $decoded[] = array(
                         'id' => $password['id'],
-                        'name' => $password['name'],
+                        'title' => $password['title'],
                         'values' => $values,
                         'comment' => $password['comment']
                     );

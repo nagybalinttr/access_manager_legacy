@@ -40,7 +40,7 @@ if ($notification && $notification['file']) {
       $targets = null;
       foreach ($categories as $category) {
         echo '<div class="row">' . "\n";
-          echo '<div class="col" style="border: 1px solid black;">' . "\n";
+          echo '<div class="col-sm-12" style="border: 1px solid black;">' . "\n";
             //kategória nev kiirasa
             echo '<div class="row justify-content-between">' . "\n";
               echo '<div class="col-sm-12 col-md-10">' . "\n";
@@ -67,13 +67,19 @@ if ($notification && $notification['file']) {
             echo '</div>' . "\n";
             //kategorian belul levo jelszavak
             echo '<div class="row">' . "\n";
-              echo '<div class="col">' . "\n";
+              echo '<div class="col-sm-12">' . "\n";
                 echo '<div class="collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
                   echo '<div class="card card-body">' . "\n";
                     if (!empty($category['SavedDatas'])) {
                       foreach ($category['SavedDatas'] as $SavedData) {
-                        var_dump($SavedData);
-                        echo "<br />";
+                        echo $SavedData['title'] . "<hr />";
+                        foreach ($SavedData['values'] as $row) {
+                          foreach ($row as $key => $value) {
+                            echo " ".$key.": ".$value;
+                          }
+                          echo "<br />";
+                        }
+                        echo "Komment:<br />".$SavedData['comment'] . "<hr /><hr />";
                       }
                     } else {
                       echo 'Üres kategória';

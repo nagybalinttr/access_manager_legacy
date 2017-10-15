@@ -65,34 +65,58 @@ class Password_Controller extends Core
         try {
           if ($_GET['cid']) {
             $cid = $_GET['cid'];
+            $temp = array();
             $data = array();
-            $i = 0;
-            while (!empty($_POST['field_'.$i.'_name']) && !empty($_POST['field_'.$i.'_type']) && !empty($_POST['field_'.$i.'_value'])) {
-                $data[] = array(
-                  'name' => $_POST['field_'.$i.'_name'],
-                  'type' => $_POST['field_'.$i.'_type'],
-                  'value' => $_POST['field_'.$i.'_value']
+            if (isset($_POST) && !empty($_POST)) {
+                $temp = array(
+                  'name' => $_POST['field_name'],
+                  'type' => $_POST['field_type'],
+                  'value' => $_POST['field_value']
                 );
-                $i++;
             }
+
+            if (!empty($_POST['title'])) {
+              $data['title'] = $_POST['title'];
+            } else {
+              $data['title'] = null;
+            }
+
+            if (!empty($_POST['comment'])) {
+              $data['comment'] = $_POST['comment'];
+            } else {
+              $data['comment'] = null;
+            }
+
+            for ($i=0; $i < count($temp['name']); $i++) {
+              $data['values'][] = array(
+                'name' => $temp['name'][$i],
+                'type' => $temp['type'][$i],
+                'value' => $temp['value'][$i]
+              );
+            }
+
+            unset($temp);
 
             $fields = array();
             $values = array();
-            foreach ($data as $d) {
+            foreach ($data['values'] as $d) {
               $fields[] = base64_encode($d['name']);
               $values[] = base64_encode(serialize(array('type' => $d['type'], 'value' => $d['value'])));
             }
             $values = array_reverse($values);
-            unset($data);
+
             $serializedFields = base64_encode(serialize($fields));
             $serializedValues = base64_encode(serialize($values));
+
             unset($fields);
             unset($values);
 
             $exData = array(
               'cid' => $cid,
+              'title' => $data['title'],
               'fields' => $serializedFields,
-              'value' => $serializedValues
+              'value' => $serializedValues,
+              'comment' => $data['comment']
             );
 
             $DbObj = $this->load->helper('db');

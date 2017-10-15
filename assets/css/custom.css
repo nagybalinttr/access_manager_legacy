@@ -150,6 +150,10 @@ main.home .second-section .screen-shot {
   padding: 10px;
 }
 
+main.password .dinamicrow {
+  padding-top: 15px;
+}
+
 footer {
   position: absolute;
   /*bottom: 0;*/

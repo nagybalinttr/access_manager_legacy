@@ -26,10 +26,16 @@ $cid = isset($data['cid']) ? $data['cid'] : null;
     </div>
   </div>
 
-  <form id="newrow" method="post" action="?page=password&method=savenewpassword&cid=<?php echo $cid; ?>">
+  <form id="newrow" method="post" action="?page=password&method=savenewpassword&cid=<?php echo $cid; ?>" style="display: none;">
     <div class="form-row">
       <div class="form-group col-md-12">
-
+        <label for="title">Add meg a tárolt adatok nevét!</label>
+        <input class="form-control" name="title" id="title" type="text" />
+      </div>
+      <div class="form-group col-md-12" id="dinamicform"></div>
+      <div class="form-group col-md-12">
+        <label for="">Komment</label>
+        <textarea class="form-control col-md-12" name="comment"></textarea>
       </div>
     </div>
     <div class="form-row col-md-12 text-center">
