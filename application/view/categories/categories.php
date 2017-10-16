@@ -38,6 +38,7 @@ if ($notification && $notification['file']) {
 
     <?php
       $targets = null;
+      $i = 0;
       if ($categories) {
           foreach ($categories as $category) {
             echo '<div class="row">' . "\n";
@@ -73,14 +74,22 @@ if ($notification && $notification['file']) {
                       echo '<div class="card card-body">' . "\n";
                         if (!empty($category['SavedDatas'])) {
                           foreach ($category['SavedDatas'] as $SavedData) {
-                            echo $SavedData['title'] . "<hr />";
+                            echo $SavedData['title'];
                             foreach ($SavedData['values'] as $row) {
-                              foreach ($row as $key => $value) {
-                                echo " ".$key.": ".$value;
-                              }
-                              echo "<br />";
+                              echo '<div id="container_item_'.$i.'">';
+                              echo '<label for="item_'.$i.'">'.$row['value'].'</label>';
+                                if ($row['type'] == 'password') {
+                                  echo '<div class="input-group mb-2 mb-sm-0">';
+                                  echo '<div class="input-group-addon" onclick="visiblePw(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
+                                  echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
+                                  echo '</div>';
+                                } else {
+                                echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
+                                }
+                              echo '</div>';
+                              $i++;
                             }
-                            echo "Komment:<br />".$SavedData['comment'] . "<hr /><hr />";
+                            echo "Komment:<br />".$SavedData['comment'];
                           }
                         } else {
                           echo 'Üres kategória';

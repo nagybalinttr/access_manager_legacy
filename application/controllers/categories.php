@@ -28,11 +28,11 @@ class Categories_Controller extends Core
 
     private function listCategories()
     {
+        $TemplateData = array(
+            'title' => 'Kategóriák',
+            'js' => array('assets/js/viewpasswords.js')
+        );
         try {
-            $TemplateData = array(
-                'title' => 'Kategóriák'
-            );
-
             $CatModel = $this->load->model('categories');
             $categories = $CatModel->get();
 
@@ -43,8 +43,8 @@ class Categories_Controller extends Core
                 'categories' => $DecodedCategories,
                 'session' => $this->load->helper('session')
             );
-            
-            $this->load->view('categories', $TemplateData, $data);
+
+            $this->load->view('categories/categories', $TemplateData, $data);
         } catch (Exception $e) {
             $data = array(
               'file' => '/view/modals/notification.php',
@@ -61,7 +61,7 @@ class Categories_Controller extends Core
                 'session' => $this->load->helper('session')
             );
 
-            $this->load->view('categories', $TemplateData, $data);
+            $this->load->view('categories/categories', $TemplateData, $data);
         }
     }
 
