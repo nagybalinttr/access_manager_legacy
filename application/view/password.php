@@ -22,7 +22,11 @@ $cid = isset($data['cid']) ? $data['cid'] : null;
       </select>
     </div>
     <div class="form-group col-md-2">
-      <button onclick="getdata();" class="btn btn-primary">Hozzáadás</button>
+      <!--
+        jQuery
+        <button onclick="getDatajQuery();" class="btn btn-primary">Hozzáadás</button>
+      -->
+      <button onclick="getDataJS();" class="btn btn-primary">Hozzáadás</button>
     </div>
   </div>
 

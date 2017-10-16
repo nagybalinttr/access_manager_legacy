@@ -80,7 +80,8 @@ if ($notification && $notification['file']) {
                               echo '<label for="item_'.$i.'">'.$row['value'].'</label>';
                                 if ($row['type'] == 'password') {
                                   echo '<div class="input-group mb-2 mb-sm-0">';
-                                  echo '<div class="input-group-addon" onclick="visiblePw(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
+                                  //echo '<div class="input-group-addon" onclick="visiblePwjQuery(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
+                                  echo '<div class="input-group-addon" onclick="visiblePwJS(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
                                   echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
                                   echo '</div>';
                                 } else {
