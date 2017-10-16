@@ -63,74 +63,23 @@ class Password_Controller extends Core
     {
         $UrlObj = $this->load->helper('url');
         try {
-          if ($_GET['cid']) {
-            $cid = $_GET['cid'];
-            $temp = array();
-            $data = array();
-            if (isset($_POST) && !empty($_POST)) {
-                $temp = array(
-                  'name' => $_POST['field_name'],
-                  'type' => $_POST['field_type'],
-                  'value' => $_POST['field_value']
-                );
-            }
+            if ($_GET['cid']) {
+                $cid = $_GET['cid'];
 
-            if (!empty($_POST['title'])) {
-              $data['title'] = $_POST['title'];
+                $PwModel = $this->load->model('password');
+                $query = $PwModel->save($cid);
+
+                if ($query) {
+                    //TODO sikeres üzenet feldobása
+                    $UrlObj->redirect('?page=categories');
+                } else {
+                    throw new Exception("Hiba az adatok mentése közben!", 612);
+                }
             } else {
-              $data['title'] = null;
+                throw new Exception("Hiányzó adat!", 611);
             }
-
-            if (!empty($_POST['comment'])) {
-              $data['comment'] = $_POST['comment'];
-            } else {
-              $data['comment'] = null;
-            }
-
-            for ($i=0; $i < count($temp['name']); $i++) {
-              $data['values'][] = array(
-                'name' => $temp['name'][$i],
-                'type' => $temp['type'][$i],
-                'value' => $temp['value'][$i]
-              );
-            }
-
-            unset($temp);
-
-            $fields = array();
-            $values = array();
-            foreach ($data['values'] as $d) {
-              $fields[] = base64_encode($d['name']);
-              $values[] = base64_encode(serialize(array('type' => $d['type'], 'value' => $d['value'])));
-            }
-            $values = array_reverse($values);
-
-            $serializedFields = base64_encode(serialize($fields));
-            $serializedValues = base64_encode(serialize($values));
-
-            unset($fields);
-            unset($values);
-
-            $exData = array(
-              'cid' => $cid,
-              'title' => $data['title'],
-              'fields' => $serializedFields,
-              'value' => $serializedValues,
-              'comment' => $data['comment']
-            );
-
-            $DbObj = $this->load->helper('db');
-            $query = $DbObj->insert('passwords', $exData);
-            if ($query) {
-              $UrlObj->redirect('?page=categories');
-            } else {
-              throw new Exception("Hiba az adatok mentése közben!", 612);
-            }
-          } else {
-            throw new Exception("Hiányzó adat!", 611);
-          }
         } catch (Exception $e) {
-          //TODO elkapni az Exception-t s összerakni a hiba oldalt.
+            //TODO elkapni az Exception-t s összerakni a hiba oldalt.
         }
     }
 

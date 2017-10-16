@@ -33,4 +33,14 @@ class Global_Helper extends Loader
         }
         return false;
     }
+
+    public function getUID()
+    {
+        $SessObj = $this->load->helper('session');
+        $DbObj = $this->load->helper('db');
+        $un = $SessObj->get_userdata('username');
+        $user = $DbObj->findOne('users', 'username', $un);
+
+        return $user[0]['id'];
+    }
 }

@@ -11,7 +11,6 @@ class Categories_Controller extends Core
     }
     public function index($vars)
     {
-        //var_dump($vars);
         if (isset($_GET['method']) && $_GET['method']) {
             switch ($_GET['method']) {
               case 'newcategories': self::newcategories(); break;
@@ -29,60 +28,41 @@ class Categories_Controller extends Core
 
     private function listCategories()
     {
-        /**
-        * $TemplateData = array(
-        *    'title' => 'Kezdőlap',
-        *    'js' => array('path/file1', 'path/file2'),
-        *    'css' => array('path/file1', 'path/file2')
-        * );
-        */
-        $TemplateData = array(
-            'title' => 'Kategóriák'
-        );
+        try {
+            $TemplateData = array(
+                'title' => 'Kategóriák'
+            );
 
-        $SessObj = $this->load->helper('session');
-        $un = $SessObj->get_userdata('username');
+            $CatModel = $this->load->model('categories');
+            $categories = $CatModel->get();
 
-        $DbObj = $this->load->helper('db');
-        $user = $DbObj->findOne('users', 'username', $un);
-        $categories = $DbObj->findMore('categories', array('uid' => $user[0]['id']));
+            $PwModel = $this->load->model('password');
+            $DecodedCategories = $PwModel->read($categories);
 
-        for ($i=0; $i < count($categories); $i++) {
-            $passwords = $DbObj->findMore('passwords', array('cid' => $categories[$i]['id']));
-            $decoded = array();
+            $data = array(
+                'categories' => $DecodedCategories,
+                'session' => $this->load->helper('session')
+            );
+            
+            $this->load->view('categories', $TemplateData, $data);
+        } catch (Exception $e) {
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode(),
+              'alertClass' => 'danger',
+            );
 
-            if ($passwords) {
-                foreach ($passwords as $password) {
-                    $values = array();
-                    $fieldsName = unserialize(base64_decode($password['fields']));
-                    $fieldsValue = array_reverse(unserialize(base64_decode($password['value'])));
+            $SessObj = $this->load->helper('session');
+            $SessObj->set_flashdata('notification', $data);
 
-                    for ($j = 0; $j < count($fieldsName); $j++) {
-                        $values[] = array(
-                            'name' => base64_decode($fieldsName[$j]),
-                            'type' => unserialize(base64_decode($fieldsValue[$j]))['type'],
-                            'value' => unserialize(base64_decode($fieldsValue[$j]))['value']
-                        );
-                    }
+            $data = array(
+                'session' => $this->load->helper('session')
+            );
 
-                    $decoded[] = array(
-                        'id' => $password['id'],
-                        'title' => $password['title'],
-                        'values' => $values,
-                        'comment' => $password['comment']
-                    );
-                }
-            }
-
-            $categories[$i]['SavedDatas'] = $decoded;
+            $this->load->view('categories', $TemplateData, $data);
         }
-
-        $data = array(
-            'categories' => $categories,
-            'session' => $this->load->helper('session')
-        );
-
-        $this->load->view('categories', $TemplateData, $data);
     }
 
     private function newcategories()
@@ -99,47 +79,30 @@ class Categories_Controller extends Core
     private function savecategory()
     {
         $UrlObj = $this->load->helper('url');
+        $SessObj = $this->load->helper('session');
         try {
             $catName = null;
             if (!empty($_POST['catname'])) {
                 $catName = $_POST['catname'];
                 $DbObj = $this->load->helper('db');
-                $query = $DbObj->findOne('categories', 'name', $catName);
+                $uid = $this->global->getUID();
+
+                $query = $DbObj->findMore('categories', array('uid' => $uid, 'name' => $catName));
                 if (!$query) {
-                    //létrehozás
-                    $SessObj = $this->load->helper('session');
-                    $un = $SessObj->get_userdata('username');
-                    $user = $DbObj->findOne('users', 'username', $un);
-
-                    $TextObj = $this->load->helper('text');
-                    $slug = $TextObj->slug($catName);
-
-                    $data = array(
-                      'uid' => $user[0]['id'],
-                      'name' => $catName,
-                      'slug' => $slug
-                    );
-
-                    $insert = $DbObj->insert('categories', $data);
-
-                    $data = array(
-                      'file' => '/view/modals/notification.php',
-                      'title' => 'Sikeres kategória létrehozás',
-                      'msg' => $catName . ' kategória sikeresen létrehozva!',
-                      'alertClass' => 'success',
-                    );
-
-                    $SessObj->set_flashdata('notification', $data);
-
-                    $UrlObj->redirect('?page=categories');
-                    return null;
-
+                    $CatModel = $this->load->model('categories');
+                    $insert = $CatModel->save($catName);
                     if ($insert) {
-                    } else {
-                        throw new Exception("Hiba a mentés közben", 103);
+                        $data = array(
+                        'file' => '/view/modals/notification.php',
+                        'title' => 'Sikeres kategória létrehozás',
+                        'msg' => $catName . ' kategória sikeresen létrehozva!',
+                        'alertClass' => 'success',
+                      );
+                        $SessObj->set_flashdata('notification', $data);
+                        $UrlObj->redirect('?page=categories');
                     }
                 } else {
-                    throw new Exception("A megadott kategória év már létezik!", 102);
+                    throw new Exception("A megadott kategória név már létezik!", 102);
                 }
             } else {
                 throw new Exception("A kategória név megadása kötelező!", 101);
@@ -167,11 +130,8 @@ class Categories_Controller extends Core
         try {
             if (!empty($_GET['cid'])) {
                 $cid = $_GET['cid'];
-
                 $DbObj = $this->load->helper('db');
-
                 $issetCatID = $DbObj->findOne('categories', 'id', $cid);
-
                 if ($issetCatID) {
                     $queryPw = $DbObj->delete('passwords', array('cid' => $cid));
                     if ($queryPw) {
@@ -270,26 +230,20 @@ class Categories_Controller extends Core
             $SessObj->unset_flashdata('cid');
             if (!empty($_POST['catname']) && $cid) {
                 $catName = $_POST['catname'];
-                $DbObj = $this->load->helper('db');
-                $issetCatName = $DbObj->findOne('categories', 'name', $catName);
-                if (!$issetCatName) {
-                    $where = array('id' => $cid);
-                    $data = array('name' => $catName);
-                    $query = $DbObj->modify('categories', $where, $data);
-                    if ($query) {
-                        $data = array(
-                          'file' => '/view/modals/notification.php',
-                          'title' => 'Sikeres módosítás!',
-                          'msg' => 'Sikeresen módosítottad a kategóriát!<br />Az új név: "'.$catName.'"',
-                          'alertClass' => 'success'
-                        );
-                        $SessObj->set_flashdata('notification', $data);
-                        $UrlObj->redirect('?page=categories');
-                    } else {
-                        throw new Exception("Hiba a kategória módosítása közben.", 404);
-                    }
+                $CatModel = $this->load->model('categories');
+                $query = $CatModel->modify($cid, $catName);
+
+                if ($query) {
+                    $data = array(
+                      'file' => '/view/modals/notification.php',
+                      'title' => 'Sikeres módosítás!',
+                      'msg' => 'Sikeresen módosítottad a kategóriát!<br />Az új név: "'.$catName.'"',
+                      'alertClass' => 'success'
+                    );
+                    $SessObj->set_flashdata('notification', $data);
+                    $UrlObj->redirect('?page=categories');
                 } else {
-                    throw new Exception("A megadott kategória név már foglalt!", 403);
+                    throw new Exception("Hiba a kategória módosítása közben.", 404);
                 }
             } elseif (empty($_POST['catname'])) {
                 throw new Exception("Nem adtál meg kategória nevet.", 402);

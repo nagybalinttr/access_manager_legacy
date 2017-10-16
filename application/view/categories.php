@@ -38,59 +38,63 @@ if ($notification && $notification['file']) {
 
     <?php
       $targets = null;
-      foreach ($categories as $category) {
-        echo '<div class="row">' . "\n";
-          echo '<div class="col-sm-12" style="border: 1px solid black;">' . "\n";
-            //kategória nev kiirasa
-            echo '<div class="row justify-content-between">' . "\n";
-              echo '<div class="col-sm-12 col-md-10">' . "\n";
-                echo '<div data-toggle="collapse" data-target="#'.$category['slug'].'">' . "\n";
-                  echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . $category['name'] . "\n";
-                echo '</div>' . "\n";
-              echo '</div>' . "\n";
-
-              echo '<div class="col-sm-12 col-md-2" >' . "\n";
-                echo '<div style="float: right;">' . "\n";
-                  echo '<a href="?page=password&method=add&cid='.$category['id'].'">' . "\n";
-                    echo '<i class="fa fa-plus-square fa-2x" aria-hidden="true"></i>' . "\n";
-                  echo '</a>' . "\n";
-
-                  echo '<a href="?page=categories&method=modifycategory&cid='.$category['id'].'">' . "\n";
-                    echo '<i class="fa fa-pencil fa-2x" aria-hidden="true"></i>' . "\n";
-                  echo '</a>' . "\n";
-
-                  echo '<a href="?page=categories&method=deletecategory&cid='.$category['id'].'" onclick="return confirm(\'Biztosan törölni akarja ezt a kategóriát?\');">' . "\n";
-                    echo '<i class="fa fa-trash fa-2x" aria-hidden="true"></i>' . "\n";
-                  echo '</a>' . "\n";
-                echo '</div>' . "\n";
-              echo '</div>' . "\n";
-            echo '</div>' . "\n";
-            //kategorian belul levo jelszavak
+      if ($categories) {
+          foreach ($categories as $category) {
             echo '<div class="row">' . "\n";
-              echo '<div class="col-sm-12">' . "\n";
-                echo '<div class="collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
-                  echo '<div class="card card-body">' . "\n";
-                    if (!empty($category['SavedDatas'])) {
-                      foreach ($category['SavedDatas'] as $SavedData) {
-                        echo $SavedData['title'] . "<hr />";
-                        foreach ($SavedData['values'] as $row) {
-                          foreach ($row as $key => $value) {
-                            echo " ".$key.": ".$value;
+              echo '<div class="col-sm-12" style="border: 1px solid black;">' . "\n";
+                //kategória nev kiirasa
+                echo '<div class="row justify-content-between">' . "\n";
+                  echo '<div class="col-xs-8 col-md-10">' . "\n";
+                    echo '<div data-toggle="collapse" data-target="#'.$category['slug'].'">' . "\n";
+                      echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . $category['name'] . "\n";
+                    echo '</div>' . "\n";
+                  echo '</div>' . "\n";
+
+                  echo '<div class="col-xs-4 col-md-2" >' . "\n";
+                    echo '<div style="float: right;">' . "\n";
+                      echo '<a href="?page=password&method=add&cid='.$category['id'].'">' . "\n";
+                        echo '<i class="fa fa-plus-square fa-2x" aria-hidden="true"></i>' . "\n";
+                      echo '</a>' . "\n";
+
+                      echo '<a href="?page=categories&method=modifycategory&cid='.$category['id'].'">' . "\n";
+                        echo '<i class="fa fa-pencil fa-2x" aria-hidden="true"></i>' . "\n";
+                      echo '</a>' . "\n";
+
+                      echo '<a href="?page=categories&method=deletecategory&cid='.$category['id'].'" onclick="return confirm(\'Biztosan törölni akarja ezt a kategóriát?\');">' . "\n";
+                        echo '<i class="fa fa-trash fa-2x" aria-hidden="true"></i>' . "\n";
+                      echo '</a>' . "\n";
+                    echo '</div>' . "\n";
+                  echo '</div>' . "\n";
+                echo '</div>' . "\n";
+                //kategorian belul levo jelszavak
+                echo '<div class="row">' . "\n";
+                  echo '<div class="col-sm-12">' . "\n";
+                    echo '<div class="collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
+                      echo '<div class="card card-body">' . "\n";
+                        if (!empty($category['SavedDatas'])) {
+                          foreach ($category['SavedDatas'] as $SavedData) {
+                            echo $SavedData['title'] . "<hr />";
+                            foreach ($SavedData['values'] as $row) {
+                              foreach ($row as $key => $value) {
+                                echo " ".$key.": ".$value;
+                              }
+                              echo "<br />";
+                            }
+                            echo "Komment:<br />".$SavedData['comment'] . "<hr /><hr />";
                           }
-                          echo "<br />";
+                        } else {
+                          echo 'Üres kategória';
                         }
-                        echo "Komment:<br />".$SavedData['comment'] . "<hr /><hr />";
-                      }
-                    } else {
-                      echo 'Üres kategória';
-                    }
+                      echo '</div>' . "\n";
+                    echo '</div>' . "\n";
                   echo '</div>' . "\n";
                 echo '</div>' . "\n";
               echo '</div>' . "\n";
             echo '</div>' . "\n";
-          echo '</div>' . "\n";
-        echo '</div>' . "\n";
-        $targets .= $category['slug'] . ' ';
+            $targets .= $category['slug'] . ' ';
+          }
+      } else {
+        echo '<div class="text-center"><h4>Még nincs tárolt kategóriád!</h4></div>';
       }
     ?>
   </div>
