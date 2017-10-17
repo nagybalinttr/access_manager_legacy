@@ -12,10 +12,11 @@ class Login_Controller extends Core
     {
         $UrlObj = $this->load->helper('url');
         try {
-            if (isset($_POST['username']) && isset($_POST['password']) && $_POST['username'] && $_POST['password']) {
+            if (!empty($_POST['username']) && !empty($_POST['password'])) {
+                $UserModel = $this->load->model('user');
                 $un = strtolower($_POST['username']);
                 $pw = $_POST['password'];
-                $user = self::CheckUser($un, $pw);
+                $user = $UserModel->ExistskUser($un, $pw);
                 if ($user) {
                     $rank = $user['rank'];
                     $SessObj = $this->load->helper('session');
@@ -44,22 +45,5 @@ class Login_Controller extends Core
             $UrlObj->redirect('?page=homepage');
             return null;
         }
-    }
-
-    private function CheckUser($un = null, $pw = null)
-    {
-        if ($un && $pw) {
-            $db = $this->load->helper('db');
-            $query = $db->findOne('users', 'username', $un);
-            if ($query) {
-                $dbUn = $query[0]['username'];
-                $dbPw = $query[0]['password'];
-                $pw = hash_hmac('sha512', $pw, $un);
-                if ($un === $dbUn && $pw === $dbPw) {
-                    return $query[0];
-                }
-            }
-        }
-        return false;
     }
 }
