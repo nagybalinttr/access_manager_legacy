@@ -20,6 +20,7 @@ main{
   padding: 50px 0 0 0;
   margin: 0;
   min-height: calc(100% - 50px);
+  width: 100%;
 }
 
 /* colors */
@@ -52,33 +53,87 @@ main{
 }
 
 /* custom sytle */
+.row {
+  margin: 0;
+}
+
+body.modal-open {
+  position: fixed;
+}
+
 .navbar,
 .navbar-default {
+  padding: 0 5px;
   border: none !important;
+  height: 50px;
 }
 
-.navbar-default .navbar-nav>.open>a, .navbar-default .navbar-nav>.open>a:focus, .navbar-default .navbar-nav>.open>a:hover,
-.navbar-default .navbar-brand,
-.navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>a:focus, .navbar-default .navbar-nav>.active>a:hover {
-  color: #fff !important;
+nav.navbar-default ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  height: 50px;
+  float: left;
 }
 
-.navbar-default .navbar-nav>.open>a, .navbar-default .navbar-nav>.open>a:focus, .navbar-default .navbar-nav>.open>a:hover,
-.navbar-default .navbar-nav>.active>a, .navbar-default .navbar-nav>.active>a:focus, .navbar-default .navbar-nav>.active>a:hover {
-  background-color: #006400;
-}
-
-.navbar-default .navbar-nav>li>a {
+nav.navbar-default ul li,
+nav.navbar-default ul li a {
+  display: inline;
+  height: 50px;
+  line-height: 50px;
   color: #fff;
 }
 
-.navbar-default .navbar-nav>li>a:hover,
-footer ul.social li:hover {
-  color: #9d9d9d;
+nav.navbar-default ul li.active,
+nav.navbar-default ul li a:hover {
+  background-color: #006400;
+  text-decoration: none;
 }
 
-.dropdown-menu li:hover a {
-  background-color: #006400;
+nav.navbar-default ul i {
+  color: #fff;
+}
+
+nav.navbar-mobile {
+  height: 50px;
+  text-align: center;
+}
+
+nav.navbar-mobile button {
+  padding: 0;
+  margin: 0;
+}
+
+nav.navbar-mobile i {
+  color: #fff;
+}
+
+.mobileMenu {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 50px;
+    padding-bottom: 0;
+    background-color: #127514;
+    margin-bottom: -50px;
+}
+
+.mobileMenu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobileMenu ul li {
+  text-align: center;
+}
+
+.mobileMenu ul li .login-button {
+  margin: 5px 0;
+}
+
+.mobileMenu ul li.active a.btn {
+  background-color: #295a29;
+  border: 2px solid #8b4613;
 }
 
 .login-button {

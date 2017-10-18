@@ -63,7 +63,8 @@ class User_Model extends Core
             } else {
               return false;
             }
+        } else {
+          return false;
         }
-        die("User_Model::ExistskUser => Nincs bemeneti ertek");
     }
 }
