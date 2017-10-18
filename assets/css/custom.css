@@ -59,6 +59,7 @@ main{
 
 body.modal-open {
   position: fixed;
+  width: 100%;
 }
 
 .navbar,
@@ -68,12 +69,30 @@ body.modal-open {
   height: 50px;
 }
 
+nav.navbar-default .brand {
+  display: inline;
+  height: 50px;
+  position: relative;
+  padding-left: 3px;
+  padding-right: 25px;
+}
+
+nav.navbar-default .brand i {
+  position: absolute;
+  top: -5px;
+  color: #fff;
+}
+
 nav.navbar-default ul {
   list-style: none;
+  display: inline;
   margin: 0;
   padding: 0;
   height: 50px;
-  float: left;
+}
+
+nav.navbar-default ul.navbar-default-right {
+  float: right;
 }
 
 nav.navbar-default ul li,
@@ -84,7 +103,8 @@ nav.navbar-default ul li a {
   color: #fff;
 }
 
-nav.navbar-default ul li.active,
+nav.navbar-default ul li.active a.btn,
+nav.navbar-default ul li:hover button,
 nav.navbar-default ul li a:hover {
   background-color: #006400;
   text-decoration: none;
@@ -138,7 +158,8 @@ nav.navbar-mobile i {
 
 .login-button {
   margin-top: 8px;
-  margin-right: 10px;
+  margin-left: 5px;
+  margin-right: 5px;
 }
 
 .container-full-width {
