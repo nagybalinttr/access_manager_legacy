@@ -5,7 +5,7 @@ if (!defined('RESTRICTED')) {
 ?>
 <div class="container-full-width dark-green-background">
     <div class="container white">
-        <div class="row align-items-start">
+        <div class="row align-items-start references">
             <!-- desktop -->
             <div class="col-12 col-sm-12 col-md-4 col-lg-4 col-xl-4 hidden-sm-down">
               <h3 class="description">Program adatai</h3>
