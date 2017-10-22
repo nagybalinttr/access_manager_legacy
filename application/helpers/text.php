@@ -92,7 +92,20 @@ class Text_Helper
 
             return strtolower($slug);
         } else {
-            die('Session_Helper::slug -> Nem adtál meg bemenetiparamétert.');
+            die('Text_Helper::slug -> Nem adtál meg bemenetiparamétert.');
+        }
+    }
+
+    public function shortWrite($string = null, $length = null)
+    {
+        if ($string && $length) {
+            $shorten = substr($string, 0, $length).'...';
+            return $shorten;
+        } elseif ($string && !$length) {
+            $shorten = substr($string, 0, 10).'...';
+            return $shorten;
+        } else {
+            die("Text_Helper::shortWrite -> Nincs input adat.");
         }
     }
 }

@@ -41,7 +41,8 @@ class Categories_Controller extends Core
 
             $data = array(
                 'categories' => $DecodedCategories,
-                'session' => $this->load->helper('session')
+                'session' => $this->load->helper('session'),
+                'text' => $this->load->helper('text')
             );
 
             $this->load->view('categories/categories', $TemplateData, $data);

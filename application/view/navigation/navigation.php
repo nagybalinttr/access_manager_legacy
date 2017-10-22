@@ -23,7 +23,7 @@ if (!defined('RESTRICTED')) {
     <ul class="navbar-default-right">
         <?php
           if ($loggedin) {
-              echo '<li><a href="?page=logout" class="white"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';
+              echo '<li><a href="?page=logout" class="btn btn-success login-button"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';
           } else {
             echo '<li><a href="#" class="btn btn-success login-button" data-toggle="modal" data-target="#login">Belépés</a></li>' . "\n";
             echo '<li><a href="#" class="btn btn-success login-button" data-toggle="modal" data-target="#registration">Regisztrálok</a></li>' . "\n";

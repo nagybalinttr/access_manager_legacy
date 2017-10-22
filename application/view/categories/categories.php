@@ -63,7 +63,7 @@ if ($notification && $notification['file']) {
                 echo '<div class="row justify-content-between">' . "\n";
                   echo '<div class="col-xs-12 col-md-12">' . "\n";
                     echo '<button type="button" class="category-name" data-toggle="collapse" data-target="#'.$category['slug'].'">' . "\n";
-                      echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . $category['name'] . "\n";
+                      echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . $data['text']->shortWrite($category['name']) . "\n";
                     echo '</button>' . "\n";
                     echo '<div class="category-buttons">' . "\n";
                       echo '<a href="?page=password&method=add&cid='.$category['id'].'">' . "\n";
@@ -85,17 +85,20 @@ if ($notification && $notification['file']) {
                 echo '<div class="row">' . "\n";
                   echo '<div class="col-sm-12">' . "\n";
                     echo '<div class="pw-group-container collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
+                      echo '<div class="text-center">' . "\n";
+                        echo '<h3>'.$category['name'].'</h3>';
+                      echo '</div>' . "\n";
                       if (!empty($category['SavedDatas'])) {
                         $datasLength = count($category['SavedDatas']);
                         $j = 0;
                         foreach ($category['SavedDatas'] as $SavedData) {
                           echo '<div class="pw-group-body">' . "\n";
                           echo '<div class="text-center">' . "\n";
-                            echo '<h4>'.$SavedData['title'].'</h4>' . "\n";
+                            echo '<h5>'.$SavedData['title'].'</h5>' . "\n";
                           echo '</div>' . "\n";
                           foreach ($SavedData['values'] as $row) {
                             echo '<div id="container_item_'.$i.'">';
-                            echo '<label class="itemFieldName" for="item_'.$i.'"><h5>'.$row['value'].'</h5></label>';
+                            echo '<label class="itemFieldName" for="item_'.$i.'"><h6>'.$row['value'].'</h6></label>';
                               if ($row['type'] == 'password') {
                                 echo '<div class="input-group mb-2 mb-sm-0">';
                                 //echo '<div class="input-group-addon" onclick="visiblePwjQuery(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
