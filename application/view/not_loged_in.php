@@ -2,6 +2,7 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
+
 ?>
 <main class="notlogedin">
     <div class="container-full-width brown-background">
