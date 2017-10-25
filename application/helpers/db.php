@@ -2,16 +2,14 @@
 if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
-//TODO read config file
-const HOST = '127.0.0.1';
-const DB = 'szakdolgozat2018_v3';
-const PORT = 3306;
-const USERNAME = 'blinti';
-const PASSWORD = '1234';
-const CHARSET = 'utf8';
 
-class Db_Helper
+class Db_Helper extends Core
 {
+    public function __construct()
+    {
+        parent::__construct();
+    }
+
     public function insert($table = null, $data = null)
     {
         if ($table && $data) {
@@ -155,12 +153,12 @@ class Db_Helper
         return false;
     }
 
-    //UNIVERSAL FUNCTIONS
     private function connect()
     {
-        $dsn = 'mysql:dbname=' . DB . ';host=' . HOST . ';port=' . PORT . ';charset=' . CHARSET;
+        $config = $this->load->config('database');
+        $dsn = 'mysql:dbname=' . $config['db'] . ';host=' . $config['host'] . ';port=' . $config['port'] . ';charset=' . $config['charset'];
         try {
-            $db = new PDO($dsn, USERNAME, PASSWORD); // also allows an extra parameter of configuration
+            $db = new PDO($dsn, $config['username'], $config['password']);
             return $db;
         } catch (PDOExeption $e) {
             die('Hiba: <hr />' . $e);

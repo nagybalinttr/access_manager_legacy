@@ -14,7 +14,7 @@ class Loader
         if ($fileName) {
             $path = SITE_ROOT.'config/'.strtolower($fileName).'.php';
             if (file_exists($path)) {
-                include_once($path);
+                include($path);
                 return $config[$fileName];
             } else {
                 die("Loader::config -> File ' . $file . ' containing class ' . $className . ' not found.");
