@@ -8,6 +8,7 @@ const DB = 'szakdolgozat2018_v3';
 const PORT = 3306;
 const USERNAME = 'blinti';
 const PASSWORD = '1234';
+const CHARSET = 'utf8';
 
 class Db_Helper
 {
@@ -157,7 +158,7 @@ class Db_Helper
     //UNIVERSAL FUNCTIONS
     private function connect()
     {
-        $dsn = 'mysql:dbname=' . DB . ';host=' . HOST . ';port=' . PORT;
+        $dsn = 'mysql:dbname=' . DB . ';host=' . HOST . ';port=' . PORT . ';charset=' . CHARSET;
         try {
             $db = new PDO($dsn, USERNAME, PASSWORD); // also allows an extra parameter of configuration
             return $db;

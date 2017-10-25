@@ -16,9 +16,18 @@ class Global_Helper extends Loader
     public function checkLoggedIn()
     {
         if (!self::LoggedIn()) {
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Nem vagy bejelentkezve!',
+              'msg' => 'Ennek a menüpontnak az eléréséhez be kell jelentkezned!',
+              'code' => 1,
+              'alertClass' => 'danger'
+            );
+            $SessObj = $this->load->helper('session');
+            $SessObj->unset_flashdata('notification');
+            $SessObj->set_flashdata('notification', $data);
             $UrlObj = $this->load->helper('url');
-            $UrlObj->redirect('?page=notlogedin');
-            return null;
+            $UrlObj->redirect('?page=homepage');
         }
         return true;
     }

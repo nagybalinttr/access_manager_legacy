@@ -46,23 +46,23 @@ class Password_Model extends Core
           $fields = array();
           $values = array();
           foreach ($data['values'] as $d) {
-              $fields[] = base64_encode(htmlentities($d['name']));
-              $values[] = base64_encode(serialize(array('type' => htmlentities($d['type']), 'value' => htmlentities($d['value']))));
+              $fields[] = htmlentities($d['name'], ENT_QUOTES);
+              $values[] = array('type' => htmlentities($d['type'], ENT_QUOTES), 'value' => htmlentities($d['value'], ENT_QUOTES));
           }
           $values = array_reverse($values);
 
-          $serializedFields = base64_encode(serialize($fields));
-          $serializedValues = base64_encode(serialize($values));
+          $serializedFields = base64_encode(json_encode($fields));
+          $serializedValues = base64_encode(json_encode($values));
 
           unset($fields);
           unset($values);
 
           $exData = array(
             'cid' => $cid,
-            'title' => htmlentities($data['title']),
+            'title' => htmlentities($data['title'], ENT_QUOTES),
             'fields' => $serializedFields,
             'value' => $serializedValues,
-            'comment' => htmlentities($data['comment'])
+            'comment' => htmlentities($data['comment'], ENT_QUOTES)
           );
 
           $DbObj = $this->load->helper('db');
@@ -90,29 +90,31 @@ class Password_Model extends Core
 
             if ($passwords) {
                 foreach ($passwords as $password) {
+
                     $values = array();
-                    $fieldsName = unserialize(base64_decode($password['fields']));
-                    $fieldsValue = array_reverse(unserialize(base64_decode($password['value'])));
+                    $fieldsName = json_decode(base64_decode($password['fields']), true);
+                    $fieldsValue = array_reverse(json_decode(base64_decode($password['value'])), true);
 
                     for ($j = 0; $j < count($fieldsName); $j++) {
                         $values[] = array(
-                            'name' => html_entity_decode(base64_decode($fieldsName[$j])),
-                            'type' => html_entity_decode(unserialize(base64_decode($fieldsValue[$j]))['type']),
-                            'value' => html_entity_decode(unserialize(base64_decode($fieldsValue[$j]))['value'])
+                            'name' => html_entity_decode($fieldsName[$j], ENT_QUOTES),
+                            'type' => html_entity_decode($fieldsValue[$j]->type, ENT_QUOTES),
+                            'value' => html_entity_decode($fieldsValue[$j]->value, ENT_QUOTES)
                         );
                     }
 
                     $decoded[] = array(
                         'id' => $password['id'],
-                        'title' => html_entity_decode($password['title']),
-                        'values' => $values,
-                        'comment' => html_entity_decode($password['comment'])
+                        'title' => html_entity_decode($password['title'], ENT_QUOTES),
+                        'values' => array_reverse($values),
+                        'comment' => html_entity_decode($password['comment'], ENT_QUOTES)
                     );
                 }
             }
 
             $categories[$i]['SavedDatas'] = $decoded;
         }
+
         return $categories;
     }
 }
