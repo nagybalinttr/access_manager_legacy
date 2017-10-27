@@ -61,8 +61,8 @@ if ($notification && $notification['file']) {
               echo '<div class="pw-group col-sm-12">' . "\n";
                 //kategória nev kiirasa
                 echo '<div class="row justify-content-between">' . "\n";
-                  echo '<div class="col-xs-12 col-md-12">' . "\n";
-                    echo '<button type="button" class="category-name" data-toggle="collapse" data-target="#'.$category['slug'].'">' . "\n";
+                  echo '<div class="col-xs-12 col-md-12 category-row-container">' . "\n";
+                    echo '<button type="button" class="category-name" data-target="#'.$category['slug'].'">' . "\n";
                       echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . $data['text']->shortWrite($category['name']) . "\n";
                     echo '</button>' . "\n";
                     echo '<div class="category-buttons">' . "\n";

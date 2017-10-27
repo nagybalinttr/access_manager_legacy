@@ -219,7 +219,7 @@ main.home .second-section hr.screen:after {
     display: inline-block;
     padding: 0 .25em;
     content: "\f26c";
-    background-color: #fff;
+    background-color: #fffaf0;
 }
 
 main.home .second-section .screen-shot {
@@ -329,7 +329,7 @@ footer ul.social li {
     width: 70px;
     height: 70px;
     border-radius: 35px;
-    margin: auto auto;
+    margin: 5px auto 0 auto;
 }
 
 footer ul.social li i {

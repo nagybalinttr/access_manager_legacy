@@ -30,7 +30,7 @@ class Categories_Controller extends Core
     {
         $TemplateData = array(
             'title' => 'Kategóriák',
-            'js' => array('assets/js/viewpasswords.js')
+            'js' => array('assets/js/viewpasswords.js', 'assets/js/categoriescollapse.js')
         );
         try {
             $CatModel = $this->load->model('categories');
