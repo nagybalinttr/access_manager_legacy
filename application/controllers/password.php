@@ -17,8 +17,10 @@ class Password_Controller extends Core
                 switch ($_GET['method']) {
                   case 'add': self::add($_GET['cid']); break;
                   case 'savenewpassword': self::savenewpassword(); break;
-                  case 'modify': self::modify($_GET['pwid']); break;
-                  case 'delete': self::delete($_GET['pwid']); break;
+
+                  case 'modify': self::modify(); break;
+                  case 'savemodifygroup': self::savemodifygroup(); break;
+                  case 'delete': self::delete(); break;
 
                   default:
                     throw new Exception("Valamilyen hiba", 501);
@@ -67,11 +69,17 @@ class Password_Controller extends Core
                 $cid = $_GET['cid'];
 
                 $PwModel = $this->load->model('password');
-                $query = $PwModel->save($cid);
+                $insert = $PwModel->save($cid);
 
-                if ($query) {
-                    //TODO sikeres üzenet feldobása
-                    $UrlObj->redirect('?page=categories');
+                if ($insert) {
+                    $DbObj = $this->load->helper('db');
+                    $query = $DbObj->insert('passwords', $insert);
+                    if ($query) {
+                        //TODO sikeres üzenet feldobása
+                        $UrlObj->redirect('?page=categories');
+                    } else {
+                        throw new Exception("Hiba lépett fel a mentés közben", 1);
+                    }
                 } else {
                     throw new Exception("Hiba az adatok mentése közben!", 612);
                 }
@@ -83,27 +91,123 @@ class Password_Controller extends Core
         }
     }
 
-    private function modify($pwid = null)
+    private function modify()
     {
+        $UrlObj = $this->load->helper('url');
+        $SessObj = $this->load->helper('session');
         try {
-            if ($pwid) {
+            if (!empty($_GET['id'])) {
+                $DbObj = $this->load->helper('db');
+                $PwModel = $this->load->model('password');
+                $CodedDataPack = $DbObj->findOne('passwords', 'id', $_GET['id']);
+                $dataPack = $PwModel->read($CodedDataPack, 'id');
+
+                /**
+                * $TemplateData = array(
+                *    'title' => 'Kezdőlap',
+                *    'js' => array('path/file1', 'path/file2'),
+                *    'css' => array('path/file1', 'path/file2')
+                * );
+                */
+                $TemplateData = array(
+                    'title' => 'Hozzáférés módosítás'
+                );
+
+                $data = array(
+                    'DataPack' => $dataPack
+                );
+                $this->load->view('categories/modifygroup', $TemplateData, $data);
             } else {
-                throw new Exception("Error Processing Request", 701);
+                throw new Exception("A módosítandó hozzáférés nem található!", 1);
             }
         } catch (Exception $e) {
-            //TODO Exception lekezelése
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a hozzáférés módosítása közben!',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
+            );
+            $SessObj->set_flashdata('notification', $data);
+            $UrlObj->redirect('?page=categories');
         }
     }
 
-    private function delete($pwid = null)
+    private function savemodifygroup()
     {
+        $UrlObj = $this->load->helper('url');
+        $SessObj = $this->load->helper('session');
         try {
-            if ($pwid) {
+          if (!empty($_POST['cid']) && !empty($_POST['id'])) {
+            $cid = $_POST['cid'];
+            $id = $_POST['id'];
+            $PwModel = $this->load->model('password');
+            $data = $PwModel->save($cid);
+            if ($data) {
+              $DbObj = $this->load->helper('db');
+              $modify = $DbObj->modify('passwords', array('id' => $id), $data);
+              if ($modify) {
+                $data = array(
+                  'file' => '/view/modals/notification.php',
+                  'title' => 'Sikeres módosítás!',
+                  'msg' => 'Sikeresen módosítottad a hozzáférést!',
+                  'alertClass' => 'success'
+                );
+                $SessObj->set_flashdata('notification', $data);
+                $UrlObj->redirect('?page=categories');
+              } else {
+                throw new Exception("Hiba mentés közben", 1111); //TODO
+              }
             } else {
-                throw new Exception("Error Processing Request", 801);
+              throw new Exception("Hiba mentés közben", 11112); //TODO
+            }
+          } else {
+            throw new Exception("Hiba mentés közben", 11114); //TODO
+          }
+        } catch (Exception $e) {
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a hozzáférés mentése közben!',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
+            );
+            $SessObj->set_flashdata('notification', $data);
+            $UrlObj->redirect('?page=categories');
+        }
+    }
+
+    private function delete()
+    {
+        $UrlObj = $this->load->helper('url');
+        $SessObj = $this->load->helper('session');
+        try {
+            if (!empty($_GET['id'])) {
+                $PwModel = $this->load->model('password');
+                $del = $PwModel->delete($_GET['id']);
+                if ($del) {
+                    $data = array(
+                      'file' => '/view/modals/notification.php',
+                      'title' => 'Sikeres törlés!',
+                      'msg' => 'Sikeresen törölted a hozzáférést!',
+                      'alertClass' => 'success'
+                    );
+                    $SessObj->set_flashdata('notification', $data);
+                    $UrlObj->redirect('?page=categories');
+                }
+            } else {
+                throw new Exception("A törölni kívánt hozzáférés nem található!", 1);
             }
         } catch (Exception $e) {
-            //TODO Exception lekezelése
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Hiba a hozzáférés törlése közben!',
+              'msg' => $e->getMessage(),
+              'code' => $e->getCode(),
+              'alertClass' => 'danger'
+            );
+            $SessObj->set_flashdata('notification', $data);
+            $UrlObj->redirect('?page=categories');
         }
     }
 }

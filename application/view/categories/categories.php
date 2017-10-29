@@ -85,16 +85,28 @@ if ($notification && $notification['file']) {
                 echo '<div class="row">' . "\n";
                   echo '<div class="col-sm-12">' . "\n";
                     echo '<div class="pw-group-container collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
-                      echo '<div class="text-center">' . "\n";
-                        echo '<h3>'.$category['name'].'</h3>';
+                      echo '<div class="row">' . "\n";
+                        echo '<div class="col-sm-12 text-center">' . "\n";
+                          echo '<h3>'.$category['name'].'</h3>';
+                        echo '</div>' . "\n";
                       echo '</div>' . "\n";
                       if (!empty($category['SavedDatas'])) {
                         $datasLength = count($category['SavedDatas']);
                         $j = 0;
                         foreach ($category['SavedDatas'] as $SavedData) {
                           echo '<div class="pw-group-body">' . "\n";
-                          echo '<div class="text-center">' . "\n";
-                            echo '<h5>'.$SavedData['title'].'</h5>' . "\n";
+                          echo '<div class="row">' . "\n";
+                            echo '<div class="col-sm-10 pw-group-subtitle-row text-left">' . "\n";
+                              echo '<h5>'.$SavedData['title'].'</h5>' . "\n";
+                            echo '</div>' . "\n";
+                            echo '<div class="col-sm-2 pw-group-subtitle-row text-right">' . "\n";
+                              echo '<a href="?page=password&method=modify&id='.$SavedData['id'].'">' . "\n";
+                                echo '<i class="fa fa-pencil fa-2x" aria-hidden="true"></i>';
+                              echo '</a>' . "\n";
+                              echo '<a href="?page=password&method=delete&id='.$SavedData['id'].'" onclick="return confirm(\'Biztosan törölni akarja ezt a hozzáférést?\');">' . "\n";
+                                echo '<i class="fa fa-trash fa-2x" aria-hidden="true"></i>';
+                              echo '</a>' . "\n";
+                            echo '</div>' . "\n";
                           echo '</div>' . "\n";
                           foreach ($SavedData['values'] as $row) {
                             echo '<div id="container_item_'.$i.'">';

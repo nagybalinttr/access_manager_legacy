@@ -66,10 +66,6 @@ class Password_Model extends Core
         return $categories;
     }
 
-    public function modify($id = null)
-    {
-    }
-
     public function delete($id = null)
     {
         if ($id) {
