@@ -43,8 +43,13 @@ class Db_Helper extends Core
     {
         if ($table && is_array($where) && is_array($data)) {
             $sql = "UPDATE ".$table." SET";
+            $i = 0;
             foreach ($data as $key => $value) {
                 $sql .= " ".$key." = '".$value."'";
+                if ($i < count($data)-1) {
+                  $sql .= ", ";
+                }
+                $i++;
             }
             $sql .= " WHERE";
             foreach ($where as $key => $value) {
