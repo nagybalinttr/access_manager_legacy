@@ -94,11 +94,11 @@ class Categories_Controller extends Core
                     $insert = $CatModel->save($catName);
                     if ($insert) {
                         $data = array(
-                        'file' => '/view/modals/notification.php',
-                        'title' => 'Sikeres kategória létrehozás',
-                        'msg' => $catName . ' kategória sikeresen létrehozva!',
-                        'alertClass' => 'success',
-                      );
+                          'file' => '/view/modals/notification.php',
+                          'title' => 'Sikeres kategória létrehozás',
+                          'msg' => $catName . ' kategória sikeresen létrehozva!',
+                          'alertClass' => 'success',
+                        );
                         $SessObj->set_flashdata('notification', $data);
                         $UrlObj->redirect('?page=categories');
                     }
@@ -152,20 +152,20 @@ class Categories_Controller extends Core
             $data = array();
             if ($e->getCode() === 203) {
                 $data = array(
-                'file' => '/view/modals/notification.php',
-                'title' => 'Sikeres törlés!',
-                'msg' => $e->getMessage(),
-                'alertClass' => 'danger'
-              );
+                  'file' => '/view/modals/notification.php',
+                  'title' => 'Sikeres törlés!',
+                  'msg' => $e->getMessage(),
+                  'alertClass' => 'danger'
+                );
                 $SessObj->set_flashdata('notification', $data);
             } else {
                 $data = array(
-                'file' => '/view/modals/notification.php',
-                'title' => 'Hiba a katgória törlése közben!',
-                'msg' => $e->getMessage(),
-                'code' => $e->getCode(),
-                'alertClass' => 'danger'
-              );
+                  'file' => '/view/modals/notification.php',
+                  'title' => 'Hiba a katgória törlése közben!',
+                  'msg' => $e->getMessage(),
+                  'code' => $e->getCode(),
+                  'alertClass' => 'danger'
+                );
                 $SessObj->set_flashdata('notification', $data);
             }
 
