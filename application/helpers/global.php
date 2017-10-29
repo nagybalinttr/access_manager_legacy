@@ -28,6 +28,7 @@ class Global_Helper extends Loader
             $SessObj->set_flashdata('notification', $data);
             $UrlObj = $this->load->helper('url');
             $UrlObj->redirect('?page=homepage');
+            return true;
         }
         return true;
     }
@@ -39,8 +40,10 @@ class Global_Helper extends Loader
         $SessionStart = $SessObj->get_userdata('session_start');
         if ($LoggedIn && ($SessionStart + 7200) > time()) {
             return true;
+        } else {
+            $SessObj->unset_userdata();
+            return false;
         }
-        return false;
     }
 
     public function getUID()

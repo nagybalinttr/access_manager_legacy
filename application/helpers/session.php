@@ -73,8 +73,10 @@ class Session_Helper
         if ($_SESSION['userdata'] && $name) {
             unset($_SESSION['userdata'][$name]);
             return true;
+        } else {
+          unset($_SESSION['userdata']);
+          return true;
         }
-        die('Session_Helper::unset_userdata -> A $name megadása kötelező');
     }
 
     public function destroy_all_userdata()

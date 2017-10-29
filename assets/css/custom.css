@@ -283,6 +283,10 @@ main.categories .pw-group-body {
   padding: 5px;
 }
 
+main.categories .pw-group-subtitle-row {
+  padding: 0 !important;
+}
+
 main.categories label.itemFieldName {
   margin-top: .5rem;
   margin-bottom: 0;

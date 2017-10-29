@@ -46,7 +46,7 @@ class Template extends Loader
         echo '<!-- styles -->' . "\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap.min.css') . '"  />' . "\n";
 
-        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/custom.css') . '"  />' . "\n\n";
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/custom.css?ver='.time()) . '"  />' . "\n\n"; //TODO remove timestamp
 
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.css') . '"  />' . "\n\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.min.css') . '"  />' . "\n\n";

@@ -4,93 +4,41 @@ if (!defined('RESTRICTED')) {
 }
 class Password_Model extends Core
 {
-  public function __construct()
-  {
-      parent::__construct();
-  }
+    public function __construct()
+    {
+        parent::__construct();
+    }
     public function save($cid = null)
     {
         if ($cid) {
-          $temp = array();
-          $data = array();
-          if (isset($_POST) && !empty($_POST)) {
-              $temp = array(
-                'name' => $_POST['field_name'],
-                'type' => $_POST['field_type'],
-                'value' => $_POST['field_value']
-              );
-          }
+            $data = self::wrapData();
+            $cryptData = self::crypt($data);
 
-          if (!empty($_POST['title'])) {
-              $data['title'] = $_POST['title'];
-          } else {
-              $data['title'] = null;
-          }
+            $exData = array(
+              'cid' => $cid,
+              'title' => htmlentities($data['title'], ENT_QUOTES),
+              'fields' => $cryptData['serializedFields'],
+              'value' => $cryptData['serializedValues'],
+              'comment' => htmlentities($data['comment'], ENT_QUOTES)
+            );
 
-          if (!empty($_POST['comment'])) {
-              $data['comment'] = $_POST['comment'];
-          } else {
-              $data['comment'] = null;
-          }
-
-          for ($i=0; $i < count($temp['name']); $i++) {
-              $data['values'][] = array(
-                'name' => $temp['name'][$i],
-                'type' => $temp['type'][$i],
-                'value' => $temp['value'][$i]
-              );
-          }
-
-          unset($temp);
-
-          $fields = array();
-          $values = array();
-          foreach ($data['values'] as $d) {
-              $fields[] = htmlentities($d['name'], ENT_QUOTES);
-              $values[] = array('type' => htmlentities($d['type'], ENT_QUOTES), 'value' => htmlentities($d['value'], ENT_QUOTES));
-          }
-          $values = array_reverse($values);
-
-          $serializedFields = base64_encode(json_encode($fields));
-          $serializedValues = base64_encode(json_encode($values));
-
-          unset($fields);
-          unset($values);
-
-          $exData = array(
-            'cid' => $cid,
-            'title' => htmlentities($data['title'], ENT_QUOTES),
-            'fields' => $serializedFields,
-            'value' => $serializedValues,
-            'comment' => htmlentities($data['comment'], ENT_QUOTES)
-          );
-
-          $DbObj = $this->load->helper('db');
-          $query = $DbObj->insert('passwords', $exData);
-
-          return $query;
+            return $exData;
         } else {
-          throw new Exception("Hiányzó bemeneti adat!", 613);
-          return false;
+            throw new Exception("Hiányzó bemeneti adat!", 613);
+            return false;
         }
     }
 
-    public function modify()
-    {
-
-    }
-
-    public function read($categories = null)
+    public function read($categories = null, $type = 'cid')
     {
         $DbObj = $this->load->helper('db');
         $catLength = count($categories);
         for ($i=0; $i < $catLength; $i++) {
-            $passwords = $DbObj->findMore('passwords', array('cid' => $categories[$i]['id']));
+            $passwords = $DbObj->findMore('passwords', array($type => $categories[$i]['id']));
             $decoded = array();
 
             if ($passwords) {
                 foreach ($passwords as $password) {
-
                     $values = array();
                     $fieldsName = json_decode(base64_decode($password['fields']), true);
                     $fieldsValue = array_reverse(json_decode(base64_decode($password['value'])), true);
@@ -116,5 +64,79 @@ class Password_Model extends Core
         }
 
         return $categories;
+    }
+
+    public function modify($id = null)
+    {
+    }
+
+    public function delete($id = null)
+    {
+        if ($id) {
+            $DbObj = $this->load->helper('db');
+            $query = $DbObj->delete('passwords', array('id' => $id));
+            if ($query) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        return false;
+    }
+
+    private function wrapData()
+    {
+      $temp = array();
+      $data = array();
+
+      if (!empty($_POST['title'])) {
+          $data['title'] = $_POST['title'];
+      } else {
+          $data['title'] = null;
+      }
+
+      if (isset($_POST) && !empty($_POST)) {
+          $temp = array(
+            'name' => $_POST['field_name'],
+            'type' => $_POST['field_type'],
+            'value' => $_POST['field_value']
+          );
+      }
+
+      if (!empty($_POST['comment'])) {
+          $data['comment'] = $_POST['comment'];
+      } else {
+          $data['comment'] = null;
+      }
+
+      for ($i=0; $i < count($temp['name']); $i++) {
+          $data['values'][] = array(
+            'name' => $temp['name'][$i],
+            'type' => $temp['type'][$i],
+            'value' => $temp['value'][$i]
+          );
+      }
+      unset($temp);
+
+      return $data;
+    }
+
+    private function crypt($data = null)
+    {
+      $fields = array();
+      $values = array();
+      foreach ($data['values'] as $d) {
+          $fields[] = htmlentities($d['name'], ENT_QUOTES);
+          $values[] = array('type' => htmlentities($d['type'], ENT_QUOTES), 'value' => htmlentities($d['value'], ENT_QUOTES));
+      }
+      $values = array_reverse($values);
+
+      $cryptData['serializedFields'] = base64_encode(json_encode($fields));
+      $cryptData['serializedValues'] = base64_encode(json_encode($values));
+
+      unset($fields);
+      unset($values);
+
+      return $cryptData;
     }
 }
