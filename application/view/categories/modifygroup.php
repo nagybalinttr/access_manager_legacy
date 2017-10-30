@@ -33,11 +33,10 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
           echo '</label>' . "\n";
           echo '<input type="text" name="field_type[]" value="'.$rowType.'" required readonly>' . "\n";
           echo '<input type="text" class="form-control" name="field_name[]" value="'.$rowName.'" placeholder="Mező neve" required>' . "\n";
-          echo '<select class="form-control">' . "\n";
-            echo '<option>Szöveg</option>' . "\n";
-            echo '<option>Jelszó</option>' . "\n";
-          echo '</select>' . "\n";
-          echo '<input type="'.$rowType.'" class="form-control" id="catname" name="field_value[]" value="'.$rowValue.'" aria-describedby="catname" placeholder="'.$rowName.'" required>' . "\n";
+            echo '<div class="row">' . "\n";
+              echo '<input type="'.$rowType.'" class="form-control col-sm-10" id="catname" name="field_value[]" value="'.$rowValue.'" aria-describedby="catname" placeholder="'.$rowName.'" required>' . "\n";
+              echo '<input type="checkbox" data-style="col-sm-2" data-toggle="toggle" data-on="<i class=\'fa fa-lock\' /></i> Jelszó" data-off="<i class=\'fa fa-pencil\' /></i> Szöveg" data-onstyle="success" data-offstyle="danger">' . "\n";
+            echo '</div>' . "\n";
           echo '</div>' . "\n";
         }
       ?>

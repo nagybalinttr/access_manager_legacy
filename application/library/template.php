@@ -50,6 +50,7 @@ class Template extends Loader
 
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.css') . '"  />' . "\n\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.min.css') . '"  />' . "\n\n";
+        echo '<link href="' . $urlObj->base_url('assets/css/bootstrap-toggle.min.css') . '" rel="stylesheet">' . "\n";
 
         if ($css) {
             foreach ($css as $key => $value) {
@@ -61,7 +62,8 @@ class Template extends Loader
         echo '<!-- scripts -->' . "\n";
         echo '<script src="' . $urlObj->base_url('assets/js/jquery-3.2.1.min.js') . '"></script>' . "\n";
         echo '<script src="' . $urlObj->base_url('assets/js/bootstrap.min.js') . '"></script>' . "\n";
-        echo '<script src="' . $urlObj->base_url('assets/js/tether.min.js') . '"></script>' . "\n";
+        //echo '<script src="' . $urlObj->base_url('assets/js/tether.min.js') . '"></script>' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/bootstrap-toggle.min.js') . '"></script>' . "\n";
         if ($js) {
             foreach ($js as $key => $value) {
                 echo '<script src="' . $urlObj->base_url($value) . '"></script>' . "\n";
