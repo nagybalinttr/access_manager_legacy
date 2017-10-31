@@ -14,31 +14,38 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
   <div class="container">
     <h1>Hozzáférés módosítása</h1>
     <form method="post" action="?page=password&method=savemodifygroup" id="needs-validation">
-      cid:
-      <input name="cid" value="<?php echo $cid; ?>" readonly /><br>
-      id:
-      <input name="id" value="<?php echo $id; ?>" readonly />
+      <input name="cid" value="<?php echo $cid; ?>" readonly hidden />
+      <input name="id" value="<?php echo $id; ?>" readonly hidden />
       <div class="form-group">
         <label for="title">Cím</label>
         <input type="text" class="form-control" id="title" name="title" value="<?php echo $title; ?>" aria-describedby="title" placeholder="Cím" required>
       </div>
       <?php
-        foreach ($SavedDatas[0]['values'] as $SavedData) {
+        $i = 0;
+        foreach ($SavedDatas[0]['values'] as $SavedData):
           $rowType = $SavedData['type'];
+          $buttonStatus = $rowType == 'password' ? 'checked' : '';
           $rowName = $SavedData['name'];
           $rowValue = $SavedData['value'];
-          echo '<div class="form-group">' . "\n";
-          echo '<label for="catname">' . "\n";
-            echo $rowName . "\n";
-          echo '</label>' . "\n";
-          echo '<input type="text" name="field_type[]" value="'.$rowType.'" required readonly>' . "\n";
-          echo '<input type="text" class="form-control" name="field_name[]" value="'.$rowName.'" placeholder="Mező neve" required>' . "\n";
-            echo '<div class="row">' . "\n";
-              echo '<input type="'.$rowType.'" class="form-control col-sm-10" id="catname" name="field_value[]" value="'.$rowValue.'" aria-describedby="catname" placeholder="'.$rowName.'" required>' . "\n";
-              echo '<input type="checkbox" data-style="col-sm-2" data-toggle="toggle" data-on="<i class=\'fa fa-lock\' /></i> Jelszó" data-off="<i class=\'fa fa-pencil\' /></i> Szöveg" data-onstyle="success" data-offstyle="danger">' . "\n";
-            echo '</div>' . "\n";
-          echo '</div>' . "\n";
-        }
+      ?>
+          <div class="datagroup" data-inputid="#fieldname-<?php echo $i; ?>">
+            <div class="form-group">
+              <label for="fieldname-<?php echo $i; ?>">Tárolt mező neve:</label>
+              <input class="fieldtype" type="text" id="fieldname-<?php echo $i; ?>" name="field_type[]" value="<?php echo $rowType; ?>" required readonly hidden>
+              <input type="text" class="form-control" name="field_name[]" value="<?php echo $rowName; ?>" placeholder="Mező neve" required />
+            </div>
+            <div class="form-group">
+              <label for="fieldvalue-<?php echo $i; ?>">Tárolt mező értéke:</label>
+              <div class="row">
+                <input type="text" class="form-control col-sm-9" id="fieldvalue-<?php echo $i; ?>" name="field_value[]" value="<?php echo $rowValue; ?>" placeholder="Tárolandó érték" />
+                <div class="col-sm-1"></div>
+                <input type="checkbox" data-style="col-sm-2 form-control" data-toggle="toggle" data-on="<i class='fa fa-lock' /></i> Jelszó" data-off="<i class='fa fa-pencil' /></i> Szöveg" data-onstyle="success" data-offstyle="danger" <?php echo $buttonStatus; ?> />
+              </div>
+            </div>
+          </div>
+      <?php
+        $i++;
+        endforeach;
       ?>
       <div class="form-group">
         <label for="comment">Komment</label>

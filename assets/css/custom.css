@@ -304,6 +304,17 @@ main.password .dinamicrow {
   padding-top: 15px;
 }
 
+main.group .datagroup {
+  background: gainsboro;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+main.group .datagroup:nth-child(2n+0) {
+  background: slategrey;
+}
+
 footer {
   position: absolute;
   /*bottom: 0;*/

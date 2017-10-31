@@ -110,7 +110,8 @@ class Password_Controller extends Core
                 * );
                 */
                 $TemplateData = array(
-                    'title' => 'Hozzáférés módosítás'
+                    'title' => 'Hozzáférés módosítás',
+                    'js' => array('assets/js/modifygroup.js?ver='.time()) //TODO remove timestamp
                 );
 
                 $data = array(
