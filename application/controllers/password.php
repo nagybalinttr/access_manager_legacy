@@ -47,7 +47,7 @@ class Password_Controller extends Core
                 */
                 $TemplateData = array(
                     'title' => 'Kategóriák',
-                    'js' => array('assets/js/dinamicform.js')
+                    'js' => array('assets/js/dinamicform.js?ver='.time()) //TODO
                 );
 
                 $data = array('cid' => $cid);

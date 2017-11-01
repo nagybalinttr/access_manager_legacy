@@ -1,7 +1,13 @@
 function getDatajQuery() {
   var fieldName = $('#fieldname').val();
-  var fieldType = $('#fieldtype').val();
+  var fieldType = '';
   var notisset = true;
+
+  if ($('.toggle').hasClass('off')) {
+    fieldType = 'text';
+  } else {
+    fieldType = 'password';
+  }
 
   if (fieldName != '' && fieldType != null) {
     $('#newrow > div > div > div > input[data-type=fieldname]').each(function() {
@@ -27,10 +33,19 @@ function getDatajQuery() {
 
 function getDataJS() {
   var fieldName = document.getElementById("fieldname").value;
-  var fieldType = document.getElementById("fieldtype").value;
+  var fieldType = '';
   var notisset = true;
   var form = document.getElementById("newrow");
   var dfc = document.getElementById("dinamicform");
+  var typeButton = document.getElementsByClassName("toggle off");
+
+  if (typeButton.length == 1) {
+    fieldType = 'text';
+  } else if (typeButton.length == 0) {
+    fieldType = 'password';
+  } else {
+    alert('Hiba lépett fel!');
+  }
 
   if (fieldName && fieldType) {
     var rows = document.querySelectorAll('[data-type]');
