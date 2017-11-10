@@ -257,6 +257,7 @@ main.categories button.category-name {
   padding: 0;
   font-size: 20px;
   font-weight: bold;
+  cursor: pointer;
 }
 
 main.categories button:focus {
@@ -266,6 +267,10 @@ main.categories button:focus {
 main.categories .category-buttons {
   float: right;
   margin-right: 15px;
+}
+
+main.categories .category-buttons a {
+    text-decoration: none;
 }
 
 main.categories .pw-group {
@@ -300,8 +305,39 @@ main.categories label.itemFieldName {
   margin-right: 0;
 }
 
+main.password .field-controller {
+  background-color: darkgrey;
+  padding: 5px 15px;
+  border-radius: 5px;
+}
+
+main.password .field-controller button.add {
+  position: absolute;
+  bottom: 0;
+}
+
+main.password form#newrow {
+  background: slategrey;
+  border-radius: 5px;
+  margin-top: 15px;
+  padding: 10px 0;
+}
+
 main.password .dinamicrow {
   padding-top: 15px;
+  background: gainsboro;
+  border-radius: 5px;
+  padding: 5px;
+  margin-top: 15px;
+}
+
+main.password .dinamicrow i {
+  color: slategrey;
+}
+
+main.password .dinamicrow i:hover {
+  color: gray;
+  cursor: pointer;
 }
 
 main.group .datagroup {

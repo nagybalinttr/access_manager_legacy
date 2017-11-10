@@ -8,10 +8,8 @@ $cid = isset($data['cid']) ? $data['cid'] : null;
 
 <main class="password">
   <div class="container">
-    <h1>Password nézet</h1>
-    <div class="row" style="background-color: darkgrey;
-    padding: 5px 15px;
-    border-radius: 5px;">
+    <h1>Hozzáférés létrehozás</h1>
+    <div class="row field-controller">
       <div class="form-group col-md-10">
         <label for="fieldname" class="col-form-label">Mező neve</label>
         <div class="row">
@@ -25,20 +23,24 @@ $cid = isset($data['cid']) ? $data['cid'] : null;
           jQuery
           <button onclick="getDatajQuery();" class="btn btn-primary">Hozzáadás</button>
         -->
-        <button onclick="getDataJS();" class="btn btn-primary" style="position: absolute; bottom: 0;">Hozzáadás</button>
+        <button onclick="getDataJS();" class="btn btn-primary add">Hozzáadás</button>
       </div>
     </div>
 
     <form id="newrow" method="post" action="?page=password&method=savenewpassword&cid=<?php echo $cid; ?>" style="display: none;">
       <div class="form-row">
         <div class="form-group col-md-12">
-          <label for="title">Add meg a tárolt adatok nevét!</label>
-          <input class="form-control" name="title" id="title" type="text" />
+          <div class="dinamicrow">
+            <label for="title">Add meg a tárolt adatok nevét!</label>
+            <input class="form-control" name="title" id="title" type="text" />
+          </div>
         </div>
         <div class="form-group col-md-12" id="dinamicform"></div>
         <div class="form-group col-md-12">
-          <label for="">Komment</label>
-          <textarea class="form-control col-md-12" name="comment"></textarea>
+          <div class="dinamicrow">
+            <label for="">Komment</label>
+            <textarea class="form-control col-md-12" name="comment"></textarea>
+          </div>
         </div>
       </div>
       <div class="form-row col-md-12 text-center">

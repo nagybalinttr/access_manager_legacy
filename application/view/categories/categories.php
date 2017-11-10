@@ -110,22 +110,26 @@ if ($notification && $notification['file']) {
                           echo '</div>' . "\n";
                           foreach ($SavedData['values'] as $row) {
                             echo '<div id="container_item_'.$i.'">';
-                            echo '<label class="itemFieldName" for="item_'.$i.'"><h6>'.$row['value'].'</h6></label>';
+                              echo '<label class="itemFieldName" for="item_'.$i.'"><h6>'.$row['name'].'</h6></label>';
+                              echo '<div class="input-group mb-2 mb-sm-0">';
+                              echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
                               if ($row['type'] == 'password') {
-                                echo '<div class="input-group mb-2 mb-sm-0">';
                                 //echo '<div class="input-group-addon" onclick="visiblePwjQuery(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
-                                echo '<div class="input-group-addon" onclick="visiblePwJS(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
-                                echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
-                                echo '</div>';
-                              } else {
-                                echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
+                                echo '<div class="input-group-addon" onclick="visiblePwJS(\'item_'.$i.'\');"><i class="fa fa-eye" aria-hidden="true"></i></div>';
                               }
+                              echo '<div class="input-group-addon" id="button_'.$i.'" onclick="copy(\'item_'.$i.'\', \'button_'.$i.'\')">' . "\n";
+                              echo '<i class="fa fa-files-o" aria-hidden="true"></i>' . "\n";
+                              echo '</div>' . "\n";
+                              echo '</div>';
                             echo '</div>';
                             $i++;
                           }
                           $j++;
                           echo '<div>' . "\n";
-                            echo "Komment:<br />".$SavedData['comment'];
+                            echo '<div>Komment:<br /></div>' . "\n";
+                            echo '<div class="form-control">' . "\n";
+                            echo $SavedData['comment'] != '' ? $SavedData['comment'] : '&nbsp;' . "\n";
+                            echo '</div>' . "\n";
                           echo '</div>' . "\n";
                           echo '</div>' . "\n";
                           if ($j < $datasLength) {
@@ -150,3 +154,40 @@ if ($notification && $notification['file']) {
     ?>
   </div>
 </main>
+
+<!-- Modals -->
+<div class="modal fade" id="copySuccess" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Sikeres Másolás</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-success" role="alert">
+          A másolt érték: <div id="copiedValue"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="copyError" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog" role="document">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Hiba lépett fel másolás közben!</h5>
+        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="alert alert-danger" role="alert">
+          Keresse fel az oldal adminisztrátorát!
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
