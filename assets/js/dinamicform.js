@@ -86,36 +86,3 @@ function getDataJS() {
     alert('Minden mező kitöltése kötelező!');
   }
 }
-
-function pwGenjQuery(fieldName) {
-  var chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_?+!%/()=#$&|@".split("");
-  var charsLength = chars.length;
-  $('input').each(function() {
-    if ($(this).data('name') === fieldName) {
-      var pw = '';
-      for (var i = 0; i < 15; i++) {
-        var rand = Math.floor(Math.random() * charsLength);
-        pw = pw.concat(chars[rand]);
-      }
-      $(this).attr('type', 'text');
-      $(this).val(pw);
-    };
-  });
-}
-
-function pwGenJS(fieldName) {
-    var chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ1234567890_?+!%/()=#$&|@".split(""); //TODO ajax segitsegevel olvasas config filebol
-    var charsLength = chars.length;
-    var rows = document.querySelectorAll('[data-name]');
-    Array.prototype.forEach.call(rows, function(row) {
-      if (row.value.toLowerCase() !== fieldName.toLowerCase()) {
-        var pw = '';
-        for (var i = 0; i < 15; i++) { //TODO ajax segitsegevel olvasas config filebol a jelszo hosszat
-          var rand = Math.floor(Math.random() * charsLength);
-          pw = pw.concat(chars[rand]);
-        }
-        row.value = pw;
-        row.setAttribute('type', 'text');
-      }
-    });
-}

@@ -23,6 +23,7 @@ if (!defined('RESTRICTED')) {
     <ul class="navbar-default-right">
         <?php
           if ($loggedin) {
+              echo '<li class="downTime">Hátra lévő idő: </li>' . "\n";
               echo '<li><a href="?page=logout" class="btn btn-success login-button"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';
           } else {
             echo '<li><a href="#" class="btn btn-success login-button" data-toggle="modal" data-target="#login">Belépés</a></li>' . "\n";
@@ -42,6 +43,7 @@ if (!defined('RESTRICTED')) {
   <ul class="">
       <?php
         if ($loggedin) {
+          echo '<li class="downTime">Hátra lévő idő: </li>' . "\n";
           echo '<li class="'. ($page == "profile" ? "active" : null) .'"><a class="btn btn-success login-button" href="?page=profile"><i class="fa fa-user-circle-o fa-lg" aria-hidden="true"></i>&nbsp;Profil</a></li>' . "\n";
           echo '<li class="'. ($page == "categories" ? "active" : null) .'"><a class="btn btn-success login-button" href="?page=categories"><i class="fa fa-tags fa-lg" aria-hidden="true"></i>&nbsp;Kategóriák</a></li>' . "\n";
           echo '<li><a href="?page=logout" class="btn btn-success login-button"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';

@@ -28,7 +28,7 @@ class Global_Helper extends Loader
             $SessObj->set_flashdata('notification', $data);
             $UrlObj = $this->load->helper('url');
             $UrlObj->redirect('?page=homepage');
-            return true;
+            return false;
         }
         return true;
     }
@@ -38,7 +38,8 @@ class Global_Helper extends Loader
         $SessObj = $this->load->helper('session');
         $LoggedIn = $SessObj->get_userdata('loggedin');
         $SessionStart = $SessObj->get_userdata('session_start');
-        if ($LoggedIn && ($SessionStart + 7200) > time()) {
+        $config = $this->load->config('default');
+        if ($LoggedIn && ($SessionStart + $config['sessionlifetime']) > time()) { //TODO read config file session lifetime
             return true;
         } else {
             $SessObj->unset_userdata();

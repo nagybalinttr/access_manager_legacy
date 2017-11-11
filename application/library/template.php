@@ -64,6 +64,7 @@ class Template extends Loader
         echo '<script src="' . $urlObj->base_url('assets/js/bootstrap.min.js') . '"></script>' . "\n";
         //echo '<script src="' . $urlObj->base_url('assets/js/tether.min.js') . '"></script>' . "\n";
         echo '<script src="' . $urlObj->base_url('assets/js/bootstrap-toggle.min.js') . '"></script>' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/clock.js') . '"></script>' . "\n";
         if ($js) {
             foreach ($js as $key => $value) {
                 echo '<script src="' . $urlObj->base_url($value) . '"></script>' . "\n";
