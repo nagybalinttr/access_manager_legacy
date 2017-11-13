@@ -99,10 +99,10 @@ class Text_Helper
     public function shortWrite($string = null, $length = null)
     {
         if ($string && $length) {
-            $shorten = substr($string, 0, $length).'...';
+            $shorten = substr($string, 0, $length).'&nbsp;...';
             return $shorten;
         } elseif ($string && !$length) {
-            $shorten = substr($string, 0, 10).'...';
+            $shorten = substr($string, 0, 10).'&nbsp;...';
             return $shorten;
         } else {
             die("Text_Helper::shortWrite -> Nincs input adat.");

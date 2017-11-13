@@ -4,7 +4,6 @@ var pwLength = null;
 $.ajax("?page=api&method=pwdata")
   .done(function(data) {
     var obj = $.parseJSON(data);
-    //console.log(obj);
     pwString = String(obj.string);
     pwLength = parseInt(obj.lenght);
   })

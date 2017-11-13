@@ -63,7 +63,9 @@ if ($notification && $notification['file']) {
                 echo '<div class="row justify-content-between">' . "\n";
                   echo '<div class="col-xs-12 col-md-12 category-row-container">' . "\n";
                     echo '<button type="button" class="category-name" data-target="#'.$category['slug'].'">' . "\n";
-                      echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . $data['text']->shortWrite($category['name']) . "\n";
+                      echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . "\n";
+                      echo '<span class="hidden-sm-down">' . $data['text']->shortWrite($category['name'], 20) . '</span>';
+                      echo '<span class="hidden-md-up">' . $data['text']->shortWrite($category['name']) . '</span>';
                     echo '</button>' . "\n";
                     echo '<div class="category-buttons">' . "\n";
                       echo '<a href="?page=password&method=add&cid='.$category['id'].'">' . "\n";

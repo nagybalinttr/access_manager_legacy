@@ -4,5 +4,8 @@ if (!defined('RESTRICTED')) {
 }
 ?>
 <main class="profile">
-  <h1>Profil nézet</h1>
+  <div class="container">
+    <h1>Profil nézet</h1>
+
+  </div>
 </main>

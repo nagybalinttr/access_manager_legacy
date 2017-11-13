@@ -111,6 +111,8 @@ class Loader
                 include($modal);
             }
         }
+        include(SITE_ROOT . 'view/modals/renewsession.php');
+
         echo "<!-- js -->";
         if (!empty($_SESSION['template']['js'])) {
             foreach ($_SESSION['template']['js'] as $js) {
