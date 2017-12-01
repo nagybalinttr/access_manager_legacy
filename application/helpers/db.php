@@ -47,7 +47,7 @@ class Db_Helper extends Core
             foreach ($data as $key => $value) {
                 $sql .= " ".$key." = '".$value."'";
                 if ($i < count($data)-1) {
-                  $sql .= ", ";
+                    $sql .= ", ";
                 }
                 $i++;
             }
@@ -90,13 +90,13 @@ class Db_Helper extends Core
         return false;
     }
 
-    public function findMore($table = null, $where = null) // $where = array('column' => 'value', 'column2' => 'value2');
+    public function findMore($table = null, $where = null, $limit = null, $skip = null) // $where = array('column' => 'value', 'column2' => 'value2');
     {
         if ($table && is_array($where)) {
             $db = self::connect();
             $sql = null;
             if ($where) {
-                $sql = self::getCondition($table, $where);
+                $sql = self::getCondition($table, $where, false, $limit, $skip);
             }
             if ($sql) {
                 $query = $db->prepare($sql);
@@ -170,7 +170,7 @@ class Db_Helper extends Core
         }
     }
 
-    private function getCondition($table = null, $where = null, $delete = false) // $where = array('column' => 'value', 'column2' => 'value2');
+    private function getCondition($table = null, $where = null, $delete = false, $limit = null, $skip = null) // $where = array('column' => 'value', 'column2' => 'value2');
     {
         if ($where && is_array($where)) {
             $i = 1;
@@ -187,6 +187,9 @@ class Db_Helper extends Core
                 }
                 $i++;
             }
+            if (!is_null($limit) && !is_null($skip)) {
+                $sql .= ' LIMIT ' . $limit . ' OFFSET ' . $skip;
+            }
             $sql .= ';';
             return $sql;
         }
@@ -196,9 +199,12 @@ class Db_Helper extends Core
     private function removeNumericKey($result = null)
     {
         if (!empty($result) && is_array($result)) {
-            foreach ($result[0] as $key => $value) {
-                if (is_int($key)) {
-                    unset($result[0][$key]);
+            $arrLength = count($result);
+            for ($i = 0; $i < $arrLength; $i++) {
+                foreach ($result[$i] as $key => $value) {
+                    if (is_int($key)) {
+                        unset($result[$i][$key]);
+                    }
                 }
             }
             return $result;

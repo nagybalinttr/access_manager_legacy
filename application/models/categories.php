@@ -9,7 +9,7 @@ class Categories_Model extends Core
         parent::__construct();
     }
 
-    public function get()
+    public function get($limit = null, $skip = null)
     {
         $SessObj = $this->load->helper('session');
         $DbObj = $this->load->helper('db');
@@ -17,7 +17,11 @@ class Categories_Model extends Core
         $uid = $this->global->getUID();
         $count = $DbObj->count('categories', array('uid' => $uid));
         if ($count > 0) {
-            $categories = $DbObj->findMore('categories', array('uid' => $uid));
+            if (!is_null($limit) && !is_null($skip)) {
+                $categories = $DbObj->findMore('categories', array('uid' => $uid), $limit, $skip);
+            } else {
+                $categories = $DbObj->findMore('categories', array('uid' => $uid));
+            }
 
             if ($categories) {
                 return $categories;
@@ -29,6 +33,21 @@ class Categories_Model extends Core
             throw new Exception("Még nincs tárolt kategóriád", 1);
             return false;
         }
+    }
+
+    public function count()
+    {
+        $SessObj = $this->load->helper('session');
+        $DbObj = $this->load->helper('db');
+
+        $uid = $this->global->getUID();
+        $count = $DbObj->count('categories', array('uid' => $uid));
+
+        if ($count > 0) {
+            return $count;
+        }
+
+        return false;
     }
 
     public function save($catName = null)

@@ -4,6 +4,10 @@ if (!defined('RESTRICTED')) {
 }
 
 $categories = isset($data['categories']) ? $data['categories'] : null;
+$page =  isset($data['page']) ? $data['page'] : 0;
+$pages = isset($data['pages']) ? $data['pages'] : 0;
+
+$UrlHelper = isset($data['url']) ? $data['url'] : null;
 
 $notification = $data['session']->flashdata('notification');
 $data['session']->unset_flashdata('notification');
@@ -149,6 +153,37 @@ if ($notification && $notification['file']) {
               echo '</div>' . "\n";
             echo '</div>' . "\n";
             $targets .= $category['slug'] . ' ';
+          }
+
+          if ($pages > 0) {
+            $leftStep = (($page - 1) > 0) ? $page - 1 : 0;
+            $rightStep = (($page + 1) < $pages) ? ($page + 1) : ($pages - 1);
+            echo '<div class="row">
+              <div class="col-sm-12">
+                <nav class="container">
+                  <ul class="pagination justify-content-center">' . "\n";
+                  echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p=0') . '">««</a></li>' . "\n";
+                  echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p='.$leftStep) . '">«</a></li>' . "\n";
+                  for ($i = 0; $i < $pages; $i++) {
+                    $status = $i == $page ? true : false;
+                    if ($status) {
+                      echo '<li class="active page-item"><a class="page-link">' . ($i + 1) . '</a></li>' . "\n";
+                    } else {
+                      echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p='.$i) . '">' . ($i + 1) . '</a></li>' . "\n";
+                    }
+                  }
+                  echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p='.$rightStep) . '">»</a></li>' . "\n";
+                  echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p='.($pages - 1)) . '">»»</a></li>' . "\n";
+            echo '</ul>
+                </nav>
+              </div>
+            </div>' . "\n";
+
+            echo '<div class="row">
+              <div class="col-sm-12 text-center">
+                ' . ($page + 1) . ' / ' . $pages . '
+              </div>
+            </div>' . "\n";
           }
       } else {
         echo '<div class="text-center"><h4>Még nincs tárolt kategóriád!</h4></div>';

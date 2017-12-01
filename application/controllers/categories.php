@@ -39,7 +39,15 @@ class Categories_Controller extends Core
         );
         try {
             $CatModel = $this->load->model('categories');
-            $categories = $CatModel->get();
+
+            $page = !empty($_GET['p']) ? $_GET['p'] : 0;
+            $count = $CatModel->count();
+
+            $limit = 10;
+            $skip = $limit * $page;
+            $pages = ceil($count / $limit);
+
+            $categories = $CatModel->get($limit, $skip); //TODO limites lekérdezés
 
             $PwModel = $this->load->model('password');
             $DecodedCategories = $PwModel->read($categories);
@@ -47,7 +55,10 @@ class Categories_Controller extends Core
             $data = array(
                 'categories' => $DecodedCategories,
                 'session' => $this->load->helper('session'),
-                'text' => $this->load->helper('text')
+                'text' => $this->load->helper('text'),
+                'url' => $this->load->helper('url'),
+                'page' => $page,
+                'pages' => $pages
             );
 
             $this->load->view('categories/categories', $TemplateData, $data);
