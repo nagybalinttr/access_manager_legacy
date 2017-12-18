@@ -40,23 +40,16 @@ class User_Model extends Core
         return false;
     }
 
-    public function GeneratePW($RawPW = null, $un = null)
-    {
-        if ($RawPW && $un) {
-            return hash_hmac('sha512', $RawPW, $un);
-        }
-        die("User_Model::GeneratePW => Nincs bemeneti ertek");
-    }
-
     public function ExistskUser($un = null, $pw = null)
     {
+        $CryptObj = $this->load->helper('crypt');
         if ($un && $pw) {
             $db = $this->load->helper('db');
             $query = $db->findOne('users', 'username', $un);
             if ($query) {
                 $dbUn = $query[0]['username'];
                 $dbPw = $query[0]['password'];
-                $pw = self::GeneratePW($pw, $un);
+                $pw = $CryptObj->userPasswordCrypt($pw, $un);
                 if ($un === $dbUn && $pw === $dbPw) {
                     return $query[0];
                 }

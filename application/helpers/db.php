@@ -153,7 +153,7 @@ class Db_Helper extends Core
             $query = $db->prepare($sql);
             $query->execute();
             $result = $query->fetchAll();
-            return $result;
+            return self::removeNumericKey($result);
         }
         return false;
     }

@@ -69,6 +69,10 @@ body.modal-open {
   width: 100%;
 }
 
+nav.categories-pagination {
+  z-index: 99;
+}
+
 .navbar,
 .navbar-default {
   padding: 0 5px;
@@ -274,22 +278,44 @@ main.categories .category-buttons a {
     text-decoration: none;
 }
 
-main.categories .pw-group {
+main.categories .pw-group,
+main.search .search-row-container {
   margin-bottom: 10px;
   border-radius: 5px;
   background-color: #b5b3b3;
+}
+
+main.search .category-name {
+  line-height: 33px;
+  margin-left: 15px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main.search button.category-name:focus {
+  outline: none !important;
 }
 
 main.categories .pw-group-container {
   margin: 0px 10px 10px 10px;
 }
 
-main.categories .pw-group:hover {
+main.search .pw-group-container {
+  padding-bottom: 15px;
+}
+
+main.categories .pw-group:hover,
+main.search .search-row-container:hover {
     background-color: #a5a2a2;
     transition: .3s;
 }
 
-main.categories .pw-group-body {
+main.categories .pw-group-body,
+main.search .pw-group-body {
   background-color: #d3d3d3;
   border-radius: 5px;
   padding: 5px;
@@ -315,6 +341,28 @@ main.password .field-controller {
 main.password .field-controller button.add {
   position: absolute;
   bottom: 0;
+}
+
+@media screen and (max-width: 768px) {
+  main.password .field-controller button.add {
+    position: relative;
+    bottom: 0;
+  }
+
+  main.password label.col-form-label {
+    width: 100%;
+    text-align: center;
+  }
+
+  main.password .toggle.btn {
+    margin: auto;
+    margin-top: 10px;
+  }
+
+  main.password .form-group,
+  main.password .form-control {
+    text-align: center;
+  }
 }
 
 main.password form#newrow {

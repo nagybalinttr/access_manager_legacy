@@ -38,10 +38,10 @@ if ($notification && $notification['file']) {
         </a>
       </div>
       <div class="col-sm-12 col-md-6">
-        <form>
+        <form method="post" action="?page=search">
           <div class="row">
             <div class="col-sm-10">
-              <input type="text" class="form-control" id="categorySearch" name="categorysearch" placeholder="Írd be a keresett kategóriát">
+              <input type="text" class="form-control" id="categorySearch" name="categorysearch" placeholder="Írd be a keresett kategóriát/csoportot">
             </div>
             <!-- desktop -->
             <div class="searchButton col-md-2 hidden-sm-down">
@@ -130,7 +130,6 @@ if ($notification && $notification['file']) {
                             echo '</div>';
                             $i++;
                           }
-                          $j++;
                           echo '<div>' . "\n";
                             echo '<div>Komment:<br /></div>' . "\n";
                             echo '<div class="form-control">' . "\n";
@@ -138,9 +137,10 @@ if ($notification && $notification['file']) {
                             echo '</div>' . "\n";
                           echo '</div>' . "\n";
                           echo '</div>' . "\n";
-                          if ($j < $datasLength) {
+                          if ($j < $datasLength - 1) {
                             echo '<hr />' . "\n";
                           }
+                          $j++;
                         }
                       } else {
                         echo '<div>' . "\n";
@@ -160,7 +160,7 @@ if ($notification && $notification['file']) {
             $rightStep = (($page + 1) < $pages) ? ($page + 1) : ($pages - 1);
             echo '<div class="row">
               <div class="col-sm-12">
-                <nav class="container">
+                <nav class="container categories-pagination">
                   <ul class="pagination justify-content-center">' . "\n";
                   echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p=0') . '">««</a></li>' . "\n";
                   echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p='.$leftStep) . '">«</a></li>' . "\n";

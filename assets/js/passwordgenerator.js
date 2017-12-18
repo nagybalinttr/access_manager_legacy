@@ -35,7 +35,7 @@ function pwGenJS(fieldName) {
   var charsLength = chars.length;
   var rows = document.querySelectorAll('[data-name]');
   Array.prototype.forEach.call(rows, function(row) {
-    if (row.value.toLowerCase() !== fieldName.toLowerCase()) {
+    if (row.getAttribute('data-name') === fieldName && row.value.toLowerCase() !== fieldName.toLowerCase()) {
       var pw = '';
       for (var i = 0; i < pwLength; i++) {
         var rand = Math.floor(Math.random() * charsLength);
