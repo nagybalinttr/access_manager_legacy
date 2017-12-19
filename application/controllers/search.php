@@ -31,6 +31,7 @@ class Search_Controller extends Core
         );
 
         $rawString = $_POST['categorysearch'];
+        $UrlObj = $this->load->helper('url');
 
         if (!empty($rawString) && strlen($rawString) >= 3) {
             $DbObj = $this->load->helper('db');
@@ -147,17 +148,26 @@ class Search_Controller extends Core
 
 
             $data = array(
-              'url' => $this->load->helper('url'),
+              'url' => $urlObj,
               'text' => $this->load->helper('text'),
               'session' => $this->load->helper('session'),
               'results' => $shortedResults,
-              'targetsCount' => $targets
+              'targets' => $targets
             );
-            //print_r($data);die;
+            
             $this->load->view('search', $TemplateData, $data);
         } else {
-            echo 'tul rovid a keresett kifeezes';
-            //redirect back
+            $data = array(
+              'file' => '/view/modals/notification.php',
+              'title' => 'Túl rövid a megadott kifejezés',
+              'msg' => 'Minimum 3 karaktert adj meg!',
+              'alertClass' => 'danger'
+            );
+
+            $SessObj = $this->load->helper('session');
+            $SessObj->set_flashdata('notification', $data);
+
+            $UrlObj->redirect('?page=categories');
         }
     }
 }

@@ -4,14 +4,13 @@ if (!defined('RESTRICTED')) {
 }
 
 $results = isset($data['results']) ? $data['results'] : null;
-$targets = isset($data['targetsCount']) ? $data['targetsCount'] : '-';
+$targets = isset($data['targets']) ? $data['targets'] : '-';
 ?>
 <main class="search">
   <div class="container">
     <h1>Keresési eredmények</h1>
     <h5>Találatok: <?php echo $targets; ?></h5>
       <?php
-
           if ($results) {
             foreach ($results as $result) {
               $cid = isset($result['cid']) ? $result['cid'] : null;
@@ -80,12 +79,12 @@ $targets = isset($data['targetsCount']) ? $data['targetsCount'] : '-';
                       }
                       $j++;
                     } else {
-                      echo 'Ures hozzafere' . "\n"; //TODO
+                      echo 'Ures hozzaferes' . "\n"; //TODO
                     }
                   }
                   echo '</div>' . "\n";
               } else {
-                echo 'Ures kategoria' . "\n";
+                echo 'Ures kategoria' . "\n"; //TODO
               }
               echo '</div>' . "\n";
             }

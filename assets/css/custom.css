@@ -400,6 +400,21 @@ main.group .datagroup:nth-child(2n+0) {
   background: slategrey;
 }
 
+main.profile .container {
+  background-color: #d3d3d3;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+main.profile .container form {
+  margin: 0;
+}
+
+main.profile .container .col {
+  padding: 0;
+  margin: 5px;
+}
+
 footer {
   position: absolute;
   /*bottom: 0;*/
