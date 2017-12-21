@@ -3,4 +3,5 @@
 /temp
 
 .DS_Store
-.htaccess
+
+.idea/*

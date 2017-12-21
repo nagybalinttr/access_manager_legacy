@@ -6,16 +6,17 @@
  if (!defined('RESTRICTED')) {
      exit('No direct script access allowed!');
  }
-class Template
+class Template extends Loader
 {
     public function __construct()
     {
+        parent::__construct();
+        $this->load = new Loader;
     }
 
     public function open($data = null)
     {
-        include(SITE_ROOT . 'helpers/url.php');
-        $urlObj = new Url_Helper();
+        $urlObj = $this->load->helper('url');
 
         $title = !empty($data['title']) ? $data['title'] : 'Alapertelmezett title';
         $meta = !empty($data['meta']) && is_array($data['meta']) ? $data['meta'] : null;
@@ -44,7 +45,13 @@ class Template
 
         echo '<!-- styles -->' . "\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap.min.css') . '"  />' . "\n";
-        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/custom.css') . '"  />' . "\n\n";
+
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/custom.css?ver='.time()) . '"  />' . "\n\n"; //TODO remove timestamp
+
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.css') . '"  />' . "\n\n";
+        echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/font-awesome.min.css') . '"  />' . "\n\n";
+        echo '<link href="' . $urlObj->base_url('assets/css/bootstrap-toggle.min.css') . '" rel="stylesheet">' . "\n";
+
         if ($css) {
             foreach ($css as $key => $value) {
                 echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url($value) . '" />' . "\n";
@@ -53,7 +60,12 @@ class Template
         echo "\n";
 
         echo '<!-- scripts -->' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/jquery-3.2.1.min.js') . '"></script>' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/jquery.cookie.min.js') . '"></script>' . "\n";
         echo '<script src="' . $urlObj->base_url('assets/js/bootstrap.min.js') . '"></script>' . "\n";
+        //echo '<script src="' . $urlObj->base_url('assets/js/tether.min.js') . '"></script>' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/bootstrap-toggle.min.js') . '"></script>' . "\n";
+        echo '<script src="' . $urlObj->base_url('assets/js/clock.js?ver='.time()) . '"></script>' . "\n"; //TODO
         if ($js) {
             foreach ($js as $key => $value) {
                 echo '<script src="' . $urlObj->base_url($value) . '"></script>' . "\n";
@@ -62,8 +74,25 @@ class Template
         echo '</head>' . "\n\n" . '<body>' . "\n";
     }
 
+    public function navigation($page = null)
+    {
+        $obj = $this->load->helper('global');
+        $loggedin = $obj->LoggedIn();
+        include(SITE_ROOT . 'view/navigation/navigation.php');
+        return null;
+    }
+
+    public function footer()
+    {
+        echo '<footer>' . "\n";
+        include(SITE_ROOT . 'view/footer.php');
+        echo '</footer>' . "\n";
+        return null;
+    }
+
     public function close()
     {
         echo '</body>' . "\n" . '</html>' . "\n";
+        return null;
     }
 }

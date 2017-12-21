@@ -1,0 +1,462 @@
+html {
+    line-height: 1.15;
+}
+
+body {
+  font-family: "Segoe UI", Roboto, "Helvetica Neue",Arial,sans-serif;
+}
+
+nav {
+  position: fixed;
+  width: 100%;
+  z-index: 1000;
+}
+
+nav.navbar {
+  margin: 0;
+}
+
+main{
+  padding: 50px 0 0 0;
+  margin: 0;
+  min-height: calc(100% - 50px);
+  width: 100%;
+  background-color: #fffaf0;
+}
+
+/* colors */
+.blue-background {
+  background-color: #2c3e50;
+}
+
+.dark-green-background {
+  background-color: #127514;
+}
+
+.dark-dark-green-background {
+  background-color: #0c4a0d;
+}
+
+.green-background {
+  background-color: #18bc9c;
+}
+
+.brown-background {
+  background-color: #8b4513;
+}
+
+.white {
+  color: #fff !important;
+}
+
+.gray {
+  color: #777777;
+}
+
+/* custom sytle */
+.row {
+  margin: 0;
+}
+
+.toggle-on.btn,
+.toggle-off.btn {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+
+body.modal-open {
+  position: fixed;
+  width: 100%;
+}
+
+nav.categories-pagination {
+  z-index: 99;
+}
+
+.navbar,
+.navbar-default {
+  padding: 0 5px;
+  border: none !important;
+  height: 50px;
+}
+
+nav.navbar-default .brand {
+  display: inline;
+  height: 50px;
+  position: relative;
+  padding-left: 3px;
+  padding-right: 25px;
+}
+
+nav.navbar-default .brand i {
+  position: absolute;
+  top: -5px;
+  color: #fff;
+}
+
+nav.navbar-default ul {
+  list-style: none;
+  display: inline;
+  margin: 0;
+  padding: 0;
+  height: 50px;
+}
+
+nav.navbar-default ul.navbar-default-right {
+  float: right;
+}
+
+nav.navbar-default ul li,
+nav.navbar-default ul li a {
+  display: inline;
+  height: 50px;
+  line-height: 50px;
+  color: #fff;
+}
+
+nav.navbar-default ul li.active a.btn,
+nav.navbar-default ul li:hover button,
+nav.navbar-default ul li a:hover {
+  background-color: #006400;
+  text-decoration: none;
+}
+
+nav.navbar-default ul i {
+  color: #fff;
+}
+
+nav.navbar-mobile {
+  height: 50px;
+  text-align: center;
+}
+
+nav.navbar-mobile button {
+  padding: 0;
+  margin: 0;
+}
+
+nav.navbar-mobile i {
+  color: #fff;
+}
+
+.mobileMenu {
+    padding-left: 0;
+    padding-right: 0;
+    padding-top: 50px;
+    padding-bottom: 0;
+    background-color: #127514;
+}
+
+.mobileMenu ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.mobileMenu ul li {
+  text-align: center;
+  color: #fff;
+}
+
+.mobileMenu ul li .login-button {
+  margin: 5px 0;
+}
+
+.mobileMenu ul li.active a.btn {
+  background-color: #295a29;
+  border: 2px solid #8b4613;
+}
+
+.login-button {
+  margin-top: 8px;
+  margin-left: 5px;
+  margin-right: 5px;
+}
+
+.container-full-width {
+  width: 100%;
+}
+
+/* modals */
+/* --login */
+#login .login-modal,
+#registration .login-modal,
+#notification .login-modal {
+  position: absolute;
+  top: 0px;
+  right: 0px;
+  padding-top: 20px;
+  padding-right: 20px;
+}
+
+/* pages */
+main.home .first-section .lock {
+  padding: 20px 0 0 0;
+}
+
+main.home .first-section .title {
+  padding: 20px 0;
+  text-transform: uppercase;
+}
+
+main.home .first-section hr {
+  max-width: 250px;
+  margin: 0 auto 30px;
+  padding: 0;
+  text-align: center;
+  border: none;
+  border-top: solid 5px;
+  color: #fff;
+}
+
+main.home .second-section {
+  padding: 20px 0;
+}
+
+main.home .second-section hr.screen {
+  max-width: 250px;
+  margin: 25px auto 30px;
+  padding: 0;
+  text-align: center;
+  border: none;
+  border-top: solid 5px;
+}
+
+main.home .second-section hr.screen:after {
+    font-family: FontAwesome;
+    font-size: 2em;
+    position: relative;
+    top: -.8em;
+    display: inline-block;
+    padding: 0 .25em;
+    content: "\f26c";
+    background-color: #fffaf0;
+}
+
+main.home .second-section .screen-shot {
+  padding: 10px;
+}
+
+main.categories .col-sm-12,
+main.categories .col-xs-12 {
+  padding: 0;
+}
+
+@media screen and (max-width: 576px){
+  #categorySearch {
+    margin: 10px 0;
+  }
+}
+
+main.categories .searchButton {
+  margin: 0;
+  padding: 0;
+}
+
+main.categories button.category-name {
+  float: left;
+  line-height: 33px;
+  margin-left: 15px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main.categories button:focus {
+  outline: none;
+}
+
+main.categories .category-buttons {
+  float: right;
+  margin-right: 15px;
+}
+
+main.categories .category-buttons a {
+    text-decoration: none;
+}
+
+main.categories .pw-group,
+main.search .search-row-container {
+  margin-bottom: 10px;
+  border-radius: 5px;
+  background-color: #b5b3b3;
+}
+
+main.search .category-name {
+  line-height: 33px;
+  background: transparent;
+  border: none;
+  padding: 0;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+main.search button.category-name:focus {
+  outline: none !important;
+}
+
+main.search .search-category-targets {
+  float: right;
+  margin-top: 5px;
+}
+
+main.categories .pw-group-container {
+  margin: 0px 10px 10px 10px;
+}
+
+main.search .pw-group-container {
+  padding-bottom: 15px;
+}
+
+main.categories .pw-group:hover,
+main.search .search-row-container:hover {
+    background-color: #a5a2a2;
+    transition: .3s;
+}
+
+main.categories .pw-group-body,
+main.search .pw-group-body {
+  background-color: #d3d3d3;
+  border-radius: 5px;
+  padding: 5px;
+}
+
+main.categories .pw-group-subtitle-row {
+  padding: 0 !important;
+}
+
+main.categories label.itemFieldName {
+  margin-top: .5rem;
+  margin-bottom: 0;
+  margin-left: 0;
+  margin-right: 0;
+}
+
+main.password .field-controller {
+  background-color: darkgrey;
+  padding: 5px 15px;
+  border-radius: 5px;
+}
+
+main.password .field-controller button.add {
+  position: absolute;
+  bottom: 0;
+}
+
+@media screen and (max-width: 768px) {
+  main.password .field-controller button.add {
+    position: relative;
+    bottom: 0;
+  }
+
+  main.password label.col-form-label {
+    width: 100%;
+    text-align: center;
+  }
+
+  main.password .toggle.btn {
+    margin: auto;
+    margin-top: 10px;
+  }
+
+  main.password .form-group,
+  main.password .form-control {
+    text-align: center;
+  }
+}
+
+main.password form#newrow {
+  background: slategrey;
+  border-radius: 5px;
+  margin-top: 15px;
+  padding: 10px 0;
+}
+
+main.password .dinamicrow {
+  padding-top: 15px;
+  background: gainsboro;
+  border-radius: 5px;
+  padding: 5px;
+  margin-top: 15px;
+}
+
+main.password .dinamicrow i {
+  color: slategrey;
+}
+
+main.password .dinamicrow i:hover {
+  color: gray;
+  cursor: pointer;
+}
+
+main.group .datagroup {
+  background: gainsboro;
+  padding: 15px;
+  border-radius: 5px;
+  margin: 10px 0;
+}
+
+main.group .datagroup:nth-child(2n+0) {
+  background: slategrey;
+}
+
+main.profile .container {
+  background-color: #d3d3d3;
+  border-radius: 5px;
+  padding: 15px;
+}
+
+main.profile .container form {
+  margin: 0;
+}
+
+main.profile .container .col {
+  padding: 0;
+  margin: 5px;
+}
+
+footer {
+  position: absolute;
+  /*bottom: 0;*/
+  width: 100%;
+  text-align: center;
+}
+
+footer .references {
+  padding-top: 15px;
+}
+
+footer h3.description {
+  text-align: left;
+}
+
+footer ul.description {
+  list-style-type: none;
+  padding: 0;
+}
+
+footer ul.description li {
+  text-align: left;
+}
+
+footer ul.social {
+  list-style-type: none;
+  padding: 0;
+}
+
+footer ul.social li {
+  display: inline-block;
+    border: 5px solid;
+    width: 70px;
+    height: 70px;
+    border-radius: 35px;
+    margin: 5px auto 0 auto;
+}
+
+footer ul.social li i {
+  margin-top: 10px;
+}

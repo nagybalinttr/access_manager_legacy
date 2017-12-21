@@ -14,7 +14,7 @@ foreach ($params as $p) {
 }
 
 if (empty($page)) {
-    $page = 'default';
+    $page = $config['default']['default_page'];
 }
 
 //TODO handling missing load page param
