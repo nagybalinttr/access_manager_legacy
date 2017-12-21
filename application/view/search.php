@@ -20,8 +20,9 @@ $targets = isset($data['targets']) ? $data['targets'] : '-';
               echo '
               <div class="col-sm-12 search-row-container">
                 <div class="category-name" data-toggle="collapse" data-target="#searchresults-'.$cid.'">
-                <i class="fa fa-eye fa-1x" aria-hidden="true"></i>
-                  '.$cat_name.'
+                  <i class="fa fa-eye fa-1x" aria-hidden="true"></i>
+                  ' . $cat_name . '
+                  <span class="badge badge-primary search-category-targets">Találat: ' . count($datas) . '</span>
                 </div>
               ' . "\n";
               if ($datas) {

@@ -22,28 +22,25 @@ class Api_Controller extends Core
         *    'css' => array('path/file1', 'path/file2')
         * );
         */
-        if (isset($_GET['method']) && $_GET['method']) {
-            switch ($_GET['method']) {
-              case 'sessionrenew': self::sessionrenew(); break;
-              case 'sessiondata': self::sessiondata(); break;
-              case 'sessionend': self::sessionend(); break;
-              case 'pwdata': self::pwdata(); break;
+        $method = isset($vars['method']) ? $vars['method'] : null;
+        switch ($method) {
+          case 'sessionrenew': self::sessionrenew(); break;
+          case 'sessiondata': self::sessiondata(); break;
+          case 'sessionend': self::sessionend(); break;
+          case 'pwdata': self::pwdata(); break;
 
-              default: exit(1); break;
-            }
-        } else {
-            exit(1);
+          default: exit(1); break;
         }
     }
 
-    public function sessionrenew()
+    private function sessionrenew()
     {
         $SessObj = $this->load->helper('session');
         $SessObj->set_userdata('session_start', time());
         echo 'success';
     }
 
-    public function sessiondata()
+    private function sessiondata()
     {
         $SessObj = $this->load->helper('session');
         $start = $SessObj->get_userdata('session_start');
@@ -53,7 +50,7 @@ class Api_Controller extends Core
         echo json_encode(array('endtime' => $end, 'notificationTime' => $notificationTime));
     }
 
-    public function sessionend()
+    private function sessionend()
     {
         $SessObj = $this->load->helper('session');
         $start = $SessObj->get_userdata('session_start');
@@ -62,7 +59,7 @@ class Api_Controller extends Core
         echo $end;
     }
 
-    public function pwdata()
+    private function pwdata()
     {
         echo json_encode($this->load->config('password'));
     }

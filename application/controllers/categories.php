@@ -11,18 +11,15 @@ class Categories_Controller extends Core
     }
     public function index($vars)
     {
-        if (isset($_GET['method']) && $_GET['method']) {
-            switch ($_GET['method']) {
-              case 'newcategories': self::newcategories(); break;
-              case 'savecategory': self::savecategory(); break;
-              case 'deletecategory': self::deletecategory(); break;
-              case 'modifycategory': self::modifycategory(); break;
-              case 'savemodifycategory': self::savemodifycategory(); break;
+        $method = isset($vars['method']) ? $vars['method'] : null;
+        switch ($method) {
+          case 'newcategories': self::newcategories(); break;
+          case 'savecategory': self::savecategory(); break;
+          case 'deletecategory': self::deletecategory(); break;
+          case 'modifycategory': self::modifycategory(); break;
+          case 'savemodifycategory': self::savemodifycategory(); break;
 
-              default: self::listCategories(); break;
-            }
-        } else {
-            self::listCategories();
+          default: self::listCategories(); break;
         }
     }
 

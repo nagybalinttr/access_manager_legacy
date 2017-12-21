@@ -287,7 +287,6 @@ main.search .search-row-container {
 
 main.search .category-name {
   line-height: 33px;
-  margin-left: 15px;
   background: transparent;
   border: none;
   padding: 0;
@@ -298,6 +297,11 @@ main.search .category-name {
 
 main.search button.category-name:focus {
   outline: none !important;
+}
+
+main.search .search-category-targets {
+  float: right;
+  margin-top: 5px;
 }
 
 main.categories .pw-group-container {
