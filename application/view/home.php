@@ -19,7 +19,7 @@ if ($notification && $notification['file']) {
               <h1 class="white">Jelszó menedzser</h1>
             </div>
             <hr />
-            <div class="text-center white">
+            <div class="text-center white title">
               <h2>Hozzáférések - Bárhol - Bármikor - Biztonságosan</h2>
             </div>
         </div>

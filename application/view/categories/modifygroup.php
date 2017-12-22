@@ -23,10 +23,10 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
       <?php
         $i = 0;
         foreach ($SavedDatas[0]['values'] as $SavedData):
-          $rowType = $SavedData['type'];
+          $rowType = isset($SavedData['type']) ? $SavedData['type'] : null;
           $buttonStatus = $rowType == 'password' ? 'checked' : '';
-          $rowName = $SavedData['name'];
-          $rowValue = $SavedData['value'];
+          $rowName = isset($SavedData['name']) ? $SavedData['name'] : null;
+          $rowValue = isset($SavedData['value']) ? $SavedData['value'] : null;
       ?>
           <div class="datagroup" data-inputid="#fieldname-<?php echo $i; ?>">
             <div class="form-group">

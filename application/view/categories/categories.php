@@ -61,26 +61,31 @@ if ($notification && $notification['file']) {
       $i = 0;
       if ($categories) {
           foreach ($categories as $category) {
+            $catid = isset($category['id']) ? $category['id'] : null;
+            $catname = isset($category['name']) ? $category['name'] : null;
+            $slug = isset($category['slug']) ? $category['slug'] : null;
+            $SavedDatas = isset($category['SavedDatas']) ? $category['SavedDatas'] : null;
             echo '<div class="row">' . "\n";
               echo '<div class="pw-group col-sm-12">' . "\n";
                 //kategória nev kiirasa
                 echo '<div class="row justify-content-between">' . "\n";
                   echo '<div class="col-xs-12 col-md-12 category-row-container">' . "\n";
-                    echo '<button type="button" class="category-name" data-target="#'.$category['slug'].'">' . "\n";
+                    echo '<button type="button" class="category-name" data-target="#'.$slug.'">' . "\n";
                       echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . "\n";
-                      echo '<span class="hidden-sm-down">' . $data['text']->shortWrite($category['name'], 20) . '</span>';
-                      echo '<span class="hidden-md-up">' . $data['text']->shortWrite($category['name']) . '</span>';
+                      echo '<span class="hidden-sm-down">' . $data['text']->shortWrite($catname, 20) . '</span>' . "\n";
+                      echo '<span class="hidden-md-up">' . $data['text']->shortWrite($catname) . '</span>' . "\n";
+                      echo '<span class="badge badge-primary search-category-targets">' . count($SavedDatas) . '</span>' . "\n";
                     echo '</button>' . "\n";
                     echo '<div class="category-buttons">' . "\n";
-                      echo '<a href="?page=password&method=add&cid='.$category['id'].'">' . "\n";
+                      echo '<a href="?page=password&method=add&cid='.$catid.'">' . "\n";
                         echo '<i class="fa fa-plus-square fa-2x" aria-hidden="true"></i>' . "\n";
                       echo '</a>' . "\n";
 
-                      echo '<a href="?page=categories&method=modifycategory&cid='.$category['id'].'">' . "\n";
+                      echo '<a href="?page=categories&method=modifycategory&cid='.$catid.'">' . "\n";
                         echo '<i class="fa fa-pencil fa-2x" aria-hidden="true"></i>' . "\n";
                       echo '</a>' . "\n";
 
-                      echo '<a href="?page=categories&method=deletecategory&cid='.$category['id'].'" onclick="return confirm(\'Biztosan törölni akarja ezt a kategóriát?\');">' . "\n";
+                      echo '<a href="?page=categories&method=deletecategory&cid='.$catid.'" onclick="return confirm(\'Biztosan törölni akarja ezt a kategóriát?\');">' . "\n";
                         echo '<i class="fa fa-trash fa-2x" aria-hidden="true"></i>' . "\n";
                       echo '</a>' . "\n";
                     echo '</div>' . "\n";
@@ -90,36 +95,43 @@ if ($notification && $notification['file']) {
                 //kategorian belul levo jelszavak
                 echo '<div class="row">' . "\n";
                   echo '<div class="col-sm-12">' . "\n";
-                    echo '<div class="pw-group-container collapse multi-collapse" id="'.$category['slug'].'">' . "\n";
+                    echo '<div class="pw-group-container collapse multi-collapse" id="'.$slug.'">' . "\n";
                       echo '<div class="row">' . "\n";
                         echo '<div class="col-sm-12 text-center">' . "\n";
-                          echo '<h3>'.$category['name'].'</h3>';
+                          echo '<h3>'.$catname.'</h3>';
                         echo '</div>' . "\n";
                       echo '</div>' . "\n";
-                      if (!empty($category['SavedDatas'])) {
-                        $datasLength = count($category['SavedDatas']);
+                      if (!empty($SavedDatas)) {
+                        $datasLength = count($SavedDatas);
                         $j = 0;
-                        foreach ($category['SavedDatas'] as $SavedData) {
+                        foreach ($SavedDatas as $SavedData) {
+                          $title = isset($SavedData['title']) ? $SavedData['title'] : null;
+                          $pwid = isset($SavedData['id']) ? $SavedData['id'] : null;
+                          $values = isset($SavedData['values']) ? $SavedData['values'] : null;
+                          $comment = isset($SavedData['comment']) ? $SavedData['comment'] : null;
                           echo '<div class="pw-group-body">' . "\n";
                           echo '<div class="row">' . "\n";
                             echo '<div class="col-sm-10 pw-group-subtitle-row text-left">' . "\n";
-                              echo '<h5>'.$SavedData['title'].'</h5>' . "\n";
+                              echo '<h5>'.$title.'</h5>' . "\n";
                             echo '</div>' . "\n";
                             echo '<div class="col-sm-2 pw-group-subtitle-row text-right">' . "\n";
-                              echo '<a href="?page=password&method=modify&id='.$SavedData['id'].'">' . "\n";
+                              echo '<a href="?page=password&method=modify&id='.$pwid.'">' . "\n";
                                 echo '<i class="fa fa-pencil fa-2x" aria-hidden="true"></i>';
                               echo '</a>' . "\n";
-                              echo '<a href="?page=password&method=delete&id='.$SavedData['id'].'" onclick="return confirm(\'Biztosan törölni akarja ezt a hozzáférést?\');">' . "\n";
+                              echo '<a href="?page=password&method=delete&id='.$pwid.'" onclick="return confirm(\'Biztosan törölni akarja ezt a hozzáférést?\');">' . "\n";
                                 echo '<i class="fa fa-trash fa-2x" aria-hidden="true"></i>';
                               echo '</a>' . "\n";
                             echo '</div>' . "\n";
                           echo '</div>' . "\n";
-                          foreach ($SavedData['values'] as $row) {
+                          foreach ($values as $value) {
+                            $valueName = isset($value['name']) ? $value['name'] : null;
+                            $valueType = isset($value['type']) ? $value['type'] : null;
+                            $valueValue = isset($value['value']) ? $value['value'] : null;
                             echo '<div id="container_item_'.$i.'">';
-                              echo '<label class="itemFieldName" for="item_'.$i.'"><h6>'.$row['name'].'</h6></label>';
+                              echo '<label class="itemFieldName" for="item_'.$i.'"><h6>'.$valueName.'</h6></label>';
                               echo '<div class="input-group mb-2 mb-sm-0">';
-                              echo '<input id="item_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />';
-                              if ($row['type'] == 'password') {
+                              echo '<input id="item_'.$i.'" class="form-control" type="'.$valueType.'" value="'.$valueValue.'" />';
+                              if ($valueType == 'password') {
                                 //echo '<div class="input-group-addon" onclick="visiblePwjQuery(\'item_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
                                 echo '<div class="input-group-addon" onclick="visiblePwJS(\'item_'.$i.'\');"><i class="fa fa-eye" aria-hidden="true"></i></div>';
                               }
@@ -133,7 +145,7 @@ if ($notification && $notification['file']) {
                           echo '<div>' . "\n";
                             echo '<div>Komment:<br /></div>' . "\n";
                             echo '<div class="form-control">' . "\n";
-                            echo $SavedData['comment'] != '' ? $SavedData['comment'] : '&nbsp;' . "\n";
+                            echo $comment != null ? $comment : '&nbsp;' . "\n";
                             echo '</div>' . "\n";
                           echo '</div>' . "\n";
                           echo '</div>' . "\n";
@@ -191,40 +203,3 @@ if ($notification && $notification['file']) {
     ?>
   </div>
 </main>
-
-<!-- Modals -->
-<div class="modal fade" id="copySuccess" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Sikeres Másolás</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="alert alert-success" role="alert">
-          A másolt érték: <div id="copiedValue"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<div class="modal fade" id="copyError" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel" aria-hidden="true">
-  <div class="modal-dialog" role="document">
-    <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title" id="exampleModalLabel">Hiba lépett fel másolás közben!</h5>
-        <button type="button" class="close" data-dismiss="modal" aria-label="Close">
-          <span aria-hidden="true">&times;</span>
-        </button>
-      </div>
-      <div class="modal-body">
-        <div class="alert alert-danger" role="alert">
-          Keresse fel az oldal adminisztrátorát!
-        </div>
-      </div>
-    </div>
-  </div>
-</div>

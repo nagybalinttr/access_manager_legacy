@@ -3,9 +3,9 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 
-$lastname = $data['personaldata']['lastname'];
-$firstname = $data['personaldata']['firstname'];
-$email = $data['personaldata']['email'];
+$lastname = isset($data['personaldata']['lastname']) ? html_entity_decode($data['personaldata']['lastname']) : null;
+$firstname = isset($data['personaldata']['firstname']) ? html_entity_decode($data['personaldata']['firstname']) : null;
+$email = isset($data['personaldata']['email']) ? html_entity_decode($data['personaldata']['email']) : null;
 
 $notification = $data['session']->flashdata('notification');
 $data['session']->unset_flashdata('notification');

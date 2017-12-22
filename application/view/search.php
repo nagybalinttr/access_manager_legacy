@@ -50,10 +50,13 @@ $targets = isset($data['targets']) ? $data['targets'] : '-';
 
                         $i = 0;
                         foreach ($access as $row) {
+                          $rowName = isset($row['name']) ? $row['name'] : null;
+                          $rowType = isset($row['type']) ? $row['type'] : null;
+                          $rowValue = isset($row['value']) ? $row['value'] : null;
                           echo '<div id="container_item_'.$pwid.'_'.$i.'" class="col-sm-12">' . "\n";
-                            echo '<label class="itemFieldName" for="item_'.$pwid.'_'.$i.'"><h6>'.$row['name'].'</h6></label>' . "\n";
+                            echo '<label class="itemFieldName" for="item_'.$pwid.'_'.$i.'"><h6>'.$rowName.'</h6></label>' . "\n";
                             echo '<div class="input-group mb-2 mb-sm-0">' . "\n";
-                            echo '<input id="item_'.$pwid.'_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />' . "\n";
+                            echo '<input id="item_'.$pwid.'_'.$i.'" class="form-control" type="'.$rowType.'" value="'.$rowValue.'" />' . "\n";
                             if ($row['type'] == 'password') {
                               //echo '<div class="input-group-addon" onclick="visiblePwjQuery(\'item_'.$pwid.'_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
                               echo '<div class="input-group-addon" onclick="visiblePwJS(\'item_'.$pwid.'_'.$i.'\');"><i class="fa fa-eye" aria-hidden="true"></i></div>';

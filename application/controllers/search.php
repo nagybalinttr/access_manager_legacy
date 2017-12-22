@@ -60,17 +60,19 @@ class Search_Controller extends Core
             $results = array();
             foreach ($mergedDatas as $mergeData) {
                 foreach ($mergeData as $key => $value) {
-                    if (!is_array($value)) {
+                    if (!is_array($value) && !empty($value)) {
                         $item = $TextObj->slug($value);
                         if (stristr($item, $SearchableString)) {
                             $results[] = $mergedDatas[$i];
                         }
-                    } else {
+                    } elseif (is_array($value) && !empty($value)) {
                       for ($x = 0; $x < count($value); $x++) {
                         foreach ($value[$x] as $subKey => $subValue) {
-                            $item = $TextObj->slug($subValue);
-                            if (stristr($item, $SearchableString)) {
-                                $results[] = $mergedDatas[$i];
+                            if (!empty($subValue)) {
+                                $item = $TextObj->slug($subValue);
+                                if (stristr($item, $SearchableString)) {
+                                    $results[] = $mergedDatas[$i];
+                                }
                             }
                         }
                       }
@@ -154,7 +156,8 @@ class Search_Controller extends Core
               'results' => $shortedResults,
               'targets' => $targets
             );
-            
+
+            $this->load->append_modal('copy');
             $this->load->view('search', $TemplateData, $data);
         } else {
             $data = array(

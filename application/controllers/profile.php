@@ -59,27 +59,27 @@ class Profile_Controller extends Core
 
         $s_data = $DbObj->findOne('users', 'id', $uid);
 
-        $s_f_name = $s_data[0]['firstname'];
-        $s_l_name = $s_data[0]['lastname'];
-        $s_email = $s_data[0]['email'];
+        $s_f_name = html_entity_decode($s_data[0]['firstname']);
+        $s_l_name = html_entity_decode($s_data[0]['lastname']);
+        $s_email = html_entity_decode($s_data[0]['email']);
 
-        $c_f_name = !empty($_POST['firstname']) ? $_POST['firstname'] : null;
-        $c_l_name = !empty($_POST['lastname']) ? $_POST['lastname'] : null;
-        $c_email = !empty($_POST['email']) ? $_POST['email'] : null;
+        $c_f_name = !empty($_POST['firstname']) ? html_entity_decode($_POST['firstname']) : null;
+        $c_l_name = !empty($_POST['lastname']) ? html_entity_decode($_POST['lastname']) : null;
+        $c_email = !empty($_POST['email']) ? html_entity_decode($_POST['email']) : null;
 
         $data = null;
 
         if ($c_f_name && $c_f_name != $s_f_name) {
-          $data['firstname'] = $c_f_name;
+          $data['firstname'] = htmlentities($c_f_name);
         }
 
         if ($c_l_name && $c_l_name != $s_l_name) {
-          $data['lastname'] = $c_l_name;
+          $data['lastname'] = htmlentities($c_l_name);
         }
 
         if ($c_email && $c_email != $s_email) {
           if (!filter_var($c_email, FILTER_VALIDATE_EMAIL) === false) {
-            $data['email'] = $c_email;
+            $data['email'] = htmlentities($c_email);
             $email_is_valid = true;
           } else {
             throw new Exception("A megadott emailcím nem megfelelő", 1); //TODO

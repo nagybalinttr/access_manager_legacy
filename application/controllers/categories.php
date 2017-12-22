@@ -12,6 +12,7 @@ class Categories_Controller extends Core
     public function index($vars)
     {
         $method = isset($vars['method']) ? $vars['method'] : null;
+        $page = isset($vars['p']) ? $vars['p'] : 0;
         switch ($method) {
           case 'newcategories': self::newcategories(); break;
           case 'savecategory': self::savecategory(); break;
@@ -19,11 +20,11 @@ class Categories_Controller extends Core
           case 'modifycategory': self::modifycategory(); break;
           case 'savemodifycategory': self::savemodifycategory(); break;
 
-          default: self::listCategories(); break;
+          default: self::listCategories($page); break;
         }
     }
 
-    private function listCategories()
+    private function listCategories($page = 0)
     {
         $TemplateData = array(
             'title' => 'Kategóriák',
@@ -37,7 +38,6 @@ class Categories_Controller extends Core
         try {
             $CatModel = $this->load->model('categories');
 
-            $page = !empty($_GET['p']) ? $_GET['p'] : 0;
             $count = $CatModel->count();
 
             $limit = 10;
@@ -58,6 +58,7 @@ class Categories_Controller extends Core
                 'pages' => $pages
             );
 
+            $this->load->append_modal('copy');
             $this->load->view('categories/categories', $TemplateData, $data);
         } catch (Exception $e) {
             $data = array(
