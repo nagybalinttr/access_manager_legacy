@@ -41,6 +41,10 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
                 <div class="col-sm-1"></div>
                 <input type="checkbox" data-style="col-sm-2 form-control" data-toggle="toggle" data-on="<i class='fa fa-lock' /></i> Jelszó" data-off="<i class='fa fa-pencil' /></i> Szöveg" data-onstyle="success" data-offstyle="danger" <?php echo $buttonStatus; ?> />
               </div>
+              <div class="row">
+                <label for="fielddelete-<?php echo $i; ?>">Törlés:</label>
+                <input type="checkbox" class="form-control col-sm-12" id="fielddelete-<?php echo $i; ?>" name="field_delete[]" />
+              </div>
             </div>
           </div>
       <?php
