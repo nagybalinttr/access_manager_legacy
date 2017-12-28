@@ -14,35 +14,29 @@ $.ajax("?page=api&method=pwdata")
     //alert( "complete" );
   });
 
-function pwGenjQuery(fieldName) {
+function pwGenjQuery(id) {
   var chars = pwString;
   var charsLength = chars.length;
-  $('input').each(function() {
-    if ($(this).data('name') === fieldName) {
-      var pw = '';
-      for (var i = 0; i < pwLength; i++) {
-        var rand = Math.floor(Math.random() * charsLength);
-        pw = pw.concat(chars[rand]);
-      }
-      $(this).attr('type', 'text');
-      $(this).val(pw);
-    };
-  });
+  var pw = '';
+  for (var i = 0; i < pwLength; i++) {
+    var rand = Math.floor(Math.random() * charsLength);
+    pw = pw.concat(chars[rand]);
+  }
+  id = '#' + id;
+  $(id).attr('type', 'text');
+  $(id).val(pw);
 }
 
-function pwGenJS(fieldName) {
+function pwGenJS(id) {
+  var item = document.getElementById(id);
   var chars = pwString;
   var charsLength = chars.length;
-  var rows = document.querySelectorAll('[data-name]');
-  Array.prototype.forEach.call(rows, function(row) {
-    if (row.getAttribute('data-name') === fieldName && row.value.toLowerCase() !== fieldName.toLowerCase()) {
-      var pw = '';
-      for (var i = 0; i < pwLength; i++) {
-        var rand = Math.floor(Math.random() * charsLength);
-        pw = pw.concat(chars[rand]);
-      }
-      row.value = pw;
-      row.setAttribute('type', 'text');
-    }
-  });
+  var pw = '';
+  for (var i = 0; i < pwLength; i++) {
+    var rand = Math.floor(Math.random() * charsLength);
+    pw = pw.concat(chars[rand]);
+  }
+  item.value = pw;
+  item.setAttribute('type', 'text');
+  return false;
 }

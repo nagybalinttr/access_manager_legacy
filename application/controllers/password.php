@@ -61,7 +61,8 @@ class Password_Controller extends Core
                     'title' => 'Kategóriák',
                     'js' => array(
                       'assets/js/dinamicform.js?ver='.time(), //TODO
-                      'assets/js/passwordgenerator.js?ver='.time() //TODO
+                      'assets/js/passwordgenerator.js?ver='.time(), //TODO
+                      'assets/js/modifygroup.js?ver='.time() //TODO
                     )
                 );
 

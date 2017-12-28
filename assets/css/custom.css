@@ -388,6 +388,11 @@ main.password .dinamicrow i {
   color: slategrey;
 }
 
+main.password .dinamicrow .toggle-group i,
+main.password .dinamicrow .toggle-group i:hover {
+  color: white;
+}
+
 main.password .dinamicrow i:hover {
   color: gray;
   cursor: pointer;
