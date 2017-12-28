@@ -17,43 +17,84 @@ nav.navbar {
 }
 
 main{
-  padding: 50px 0 0 0;
   margin: 0;
   min-height: calc(100% - 50px);
   width: 100%;
-  background-color: #fffaf0;
+  background-color: #FCFFF5;
 }
 
 /* colors */
-.blue-background {
-  background-color: #2c3e50;
+/* new */
+.very-deep {
+  background-color: #193441;
 }
 
-.dark-green-background {
-  background-color: #127514;
+.deep {
+  background-color: #3E606F;
 }
 
-.dark-dark-green-background {
-  background-color: #0c4a0d;
+.middle {
+  background-color: #91AAB4;
 }
 
-.green-background {
-  background-color: #18bc9c;
+.light {
+  background-color: #CBDBD7;
 }
 
-.brown-background {
-  background-color: #8b4513;
+.very-light {
+  background-color: #FCFFF5;
+}
+/* new */
+
+.dark {
+  color: #193441;
 }
 
 .white {
-  color: #fff !important;
-}
-
-.gray {
-  color: #777777;
+  color: #fff;
 }
 
 /* custom sytle */
+/* custom buttons */
+.badge-custom {
+    background: #91AAB4;
+}
+
+.page-item.active .page-link,
+.btn-dark {
+  color: #fff;
+  background-color: #3E606F;
+  border-color: #3E606F;
+}
+
+.btn-dark:hover,
+.btn-dark:active,
+li.active .btn-dark {
+  background-color: #91AAB4;
+  color: #fff;
+
+}
+
+.page-item.active .page-link {
+  background-color: #3E606F;
+}
+
+.page-item.active:hover,
+.page-item.active .page-link:hover,
+.page-item .page-link:hover {
+  background-color: #193441;
+  color: #fff;
+}
+
+
+.page-link {
+  color: #3E606F;
+}
+
+a.btn-dark:hover {
+  color: white;
+}
+
 .row {
   margin: 0;
 }
@@ -114,13 +155,6 @@ nav.navbar-default ul li a {
   color: #fff;
 }
 
-nav.navbar-default ul li.active a.btn,
-nav.navbar-default ul li:hover button,
-nav.navbar-default ul li a:hover {
-  background-color: #006400;
-  text-decoration: none;
-}
-
 nav.navbar-default ul i {
   color: #fff;
 }
@@ -142,9 +176,8 @@ nav.navbar-mobile i {
 .mobileMenu {
     padding-left: 0;
     padding-right: 0;
-    padding-top: 50px;
     padding-bottom: 0;
-    background-color: #127514;
+    background-color: #3E606F;
 }
 
 .mobileMenu ul {
@@ -160,11 +193,6 @@ nav.navbar-mobile i {
 
 .mobileMenu ul li .login-button {
   margin: 5px 0;
-}
-
-.mobileMenu ul li.active a.btn {
-  background-color: #295a29;
-  border: 2px solid #8b4613;
 }
 
 .login-button {
@@ -190,6 +218,9 @@ nav.navbar-mobile i {
 }
 
 /* pages */
+main.home {
+    padding-top: 50px;
+  }
 main.home .first-section .lock {
   padding: 20px 0 0 0;
 }
@@ -263,6 +294,7 @@ main.categories button.category-name {
   font-size: 20px;
   font-weight: bold;
   cursor: pointer;
+  color: #fff;
 }
 
 main.categories button:focus {
@@ -278,11 +310,20 @@ main.categories .category-buttons a {
     text-decoration: none;
 }
 
+main.categories .category-buttons a i {
+  color: #fff;
+}
+
+main.categories .category-buttons a i:hover {
+  color: #91AAB4;
+}
+
 main.categories .pw-group,
 main.search .search-row-container {
   margin-bottom: 10px;
   border-radius: 5px;
-  background-color: #b5b3b3;
+  background-color: #193441;
+  background-color: #3E606F;
 }
 
 main.search .category-name {
@@ -293,6 +334,7 @@ main.search .category-name {
   font-size: 20px;
   font-weight: bold;
   cursor: pointer;
+  color: #fff;
 }
 
 main.search button.category-name:focus {
@@ -308,25 +350,35 @@ main.categories .pw-group-container {
   margin: 0px 10px 10px 10px;
 }
 
+main.search .pw-group-container .title,
+main.categories .pw-group-container .title {
+  color: #fff;
+}
+
 main.search .pw-group-container {
   padding-bottom: 15px;
 }
-
+/*
 main.categories .pw-group:hover,
 main.search .search-row-container:hover {
-    background-color: #a5a2a2;
+    background-color: #3E606F;
     transition: .3s;
 }
+*/
 
 main.categories .pw-group-body,
 main.search .pw-group-body {
-  background-color: #d3d3d3;
+  background-color: #CBDBD7;
   border-radius: 5px;
   padding: 5px;
 }
 
 main.categories .pw-group-subtitle-row {
   padding: 0 !important;
+}
+
+.pw-group-subtitle-row i {
+  color: #3E606F;
 }
 
 main.categories label.itemFieldName {
@@ -336,10 +388,19 @@ main.categories label.itemFieldName {
   margin-right: 0;
 }
 
+main.search .input-group i,
+main.categories .input-group i {
+  color: #3E606F;
+}
+
 main.password .field-controller {
-  background-color: darkgrey;
+  background-color: #193441;
   padding: 5px 15px;
   border-radius: 5px;
+}
+
+main.password .field-controller label {
+  color: #fff;
 }
 
 main.password .field-controller button.add {
@@ -370,7 +431,7 @@ main.password .field-controller button.add {
 }
 
 main.password form#newrow {
-  background: slategrey;
+  background: #193441;
   border-radius: 5px;
   margin-top: 15px;
   padding: 10px 0;
@@ -378,14 +439,14 @@ main.password form#newrow {
 
 main.password .dinamicrow {
   padding-top: 15px;
-  background: gainsboro;
+  background: #91AAB4;
   border-radius: 5px;
   padding: 5px;
   margin-top: 15px;
 }
 
 main.password .dinamicrow i {
-  color: slategrey;
+  color: #193441;
 }
 
 main.password .dinamicrow .toggle-group i,
@@ -399,20 +460,25 @@ main.password .dinamicrow i:hover {
 }
 
 main.group .datagroup {
-  background: gainsboro;
+  background: #193441;
   padding: 15px;
   border-radius: 5px;
   margin: 10px 0;
 }
 
 main.group .datagroup:nth-child(2n+0) {
-  background: slategrey;
+  background: #3E606F;
 }
 
-main.profile .container {
-  background-color: #d3d3d3;
+.datagroup label {
+  color: #fff;
+}
+
+main.profile .sub-container {
+  background-color: #193441;
   border-radius: 5px;
   padding: 15px;
+  color: #fff;
 }
 
 main.profile .container form {

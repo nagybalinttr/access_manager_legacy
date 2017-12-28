@@ -17,6 +17,7 @@ if ($notification && $notification['file']) {
 <main class="profile">
   <div class="container">
     <h1>Profil nézet</h1>
+    <div class="sub-container">
       <form method="post" action="?page=profile&method=personaldata">
         <div class="row">
           <div class="col">
@@ -38,7 +39,7 @@ if ($notification && $notification['file']) {
         </div>
         <div class="row">
           <div class="col">
-            <button type="submit" class="btn btn-primary">Mentés</button>
+            <button type="submit" class="btn btn-dark">Mentés</button>
           </div>
         </div>
       </form>
@@ -64,9 +65,10 @@ if ($notification && $notification['file']) {
         </div>
         <div class="row">
           <div class="col">
-            <button type="submit" class="btn btn-primary">Mentés</button>
+            <button type="submit" class="btn btn-dark">Mentés</button>
           </div>
         </div>
       </form>
+    </div>
   </div>
 </main>

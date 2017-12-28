@@ -22,14 +22,14 @@ $targets = isset($data['targets']) ? $data['targets'] : '-';
                 <div class="category-name" data-toggle="collapse" data-target="#searchresults-'.$cid.'">
                   <i class="fa fa-eye fa-1x" aria-hidden="true"></i>
                   ' . $cat_name . '
-                  <span class="badge badge-primary search-category-targets">Találat: ' . count($datas) . '</span>
+                  <span class="badge badge-custom search-category-targets">Találat: ' . count($datas) . '</span>
                 </div>
               ' . "\n";
               if ($datas) {
                 echo '<div id="searchresults-'.$cid.'" class="collapse pw-group-container" role="tabpanel">' . "\n";
                 echo '<div class="row">' . "\n";
                   echo '<div class="col-sm-12 pw-group-subtitle-row text-center">' . "\n";
-                    echo '<h3>'.$cat_name.'</h3>' . "\n";
+                    echo '<h3 class="title">'.$cat_name.'</h3>' . "\n";
                   echo '</div>' . "\n";
                 echo '</div>' . "\n";
                 $j = 0;

@@ -19,7 +19,7 @@ $cid = isset($data['cid']) ? $data['cid'] : null;
         </div>
       </div>
       <div class="form-group col-md-2">
-        <button onclick="addform();" class="btn btn-primary add">Hozzáadás</button>
+        <button onclick="addform();" class="btn btn-dark add">Hozzáadás</button>
       </div>
     </div>
 
@@ -40,7 +40,7 @@ $cid = isset($data['cid']) ? $data['cid'] : null;
         </div>
       </div>
       <div class="form-row col-md-12 text-center">
-        <button type="submit" class="btn btn-primary">Mentés</button>
+        <button type="submit" class="btn btn-dark">Mentés</button>
       </div>
     </form>
   </div>

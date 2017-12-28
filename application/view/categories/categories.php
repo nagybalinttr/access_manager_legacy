@@ -25,14 +25,14 @@ if ($notification && $notification['file']) {
     <div class="row">
       <!-- desktop -->
       <div class="col-sm-12 col-md-6 hidden-sm-down">
-        <a href="?page=categories&method=newcategories" class="btn btn-primary">
+        <a href="?page=categories&method=newcategories" class="btn btn-dark">
           <i class="fa fa-plus" aria-hidden="true"></i>
           Új kategória létrehozása
         </a>
       </div>
       <!-- mobile -->
       <div class="col-sm-12 col-md-6 text-center hidden-md-up">
-        <a href="?page=categories&method=newcategories" class="btn btn-primary">
+        <a href="?page=categories&method=newcategories" class="btn btn-dark">
           <i class="fa fa-plus" aria-hidden="true"></i>
           Új kategória létrehozása
         </a>
@@ -45,11 +45,11 @@ if ($notification && $notification['file']) {
             </div>
             <!-- desktop -->
             <div class="searchButton col-md-2 hidden-sm-down">
-              <button type="submit" class="btn btn-primary">Keresés</button>
+              <button type="submit" class="btn btn-dark">Keresés</button>
             </div>
             <!-- mobile -->
             <div class="col-sm-12 text-center hidden-md-up">
-              <button type="submit" class="btn btn-primary">Keresés</button>
+              <button type="submit" class="btn btn-dark">Keresés</button>
             </div>
           </div>
         </form>
@@ -74,7 +74,7 @@ if ($notification && $notification['file']) {
                       echo '<i class="fa fa-eye fa-1x" aria-hidden="true"></i>' . "\n";
                       echo '<span class="hidden-sm-down">' . $data['text']->shortWrite($catname, 20) . '</span>' . "\n";
                       echo '<span class="hidden-md-up">' . $data['text']->shortWrite($catname) . '</span>' . "\n";
-                      echo '<span class="badge badge-primary search-category-targets">' . count($SavedDatas) . '</span>' . "\n";
+                      echo '<span class="badge badge-custom search-category-targets">' . count($SavedDatas) . '</span>' . "\n";
                     echo '</button>' . "\n";
                     echo '<div class="category-buttons">' . "\n";
                       echo '<a href="?page=password&method=add&cid='.$catid.'">' . "\n";
@@ -98,7 +98,7 @@ if ($notification && $notification['file']) {
                     echo '<div class="pw-group-container collapse multi-collapse" id="'.$slug.'">' . "\n";
                       echo '<div class="row">' . "\n";
                         echo '<div class="col-sm-12 text-center">' . "\n";
-                          echo '<h3>'.$catname.'</h3>';
+                          echo '<h3 class="title">'.$catname.'</h3>';
                         echo '</div>' . "\n";
                       echo '</div>' . "\n";
                       if (!empty($SavedDatas)) {
@@ -188,12 +188,6 @@ if ($notification && $notification['file']) {
                   echo '<li class="page-item"><a class="page-link" href="' . $UrlHelper->base_url('?page=categories&p='.($pages - 1)) . '">»»</a></li>' . "\n";
             echo '</ul>
                 </nav>
-              </div>
-            </div>' . "\n";
-
-            echo '<div class="row">
-              <div class="col-sm-12 text-center">
-                ' . ($page + 1) . ' / ' . $pages . '
               </div>
             </div>' . "\n";
           }
