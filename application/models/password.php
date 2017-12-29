@@ -115,13 +115,12 @@ class Password_Model extends Core
             $status = isset($temp['delete'][$i]) && $temp['delete'][$i] == 'on' ? 'on' : 'off';
 
             if ($status === 'off') {
-              $data['values'][] = array(
+                $data['values'][] = array(
                 'name' => $temp['name'][$i],
                 'type' => $temp['type'][$i],
                 'value' => $temp['value'][$i]
               );
             }
-
         }
         unset($temp);
         return $data;

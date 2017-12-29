@@ -12,14 +12,14 @@ class User_Model extends Core
     public function CreateUser($data = null)
     {
         if ($data) {
-          $DbObj = $this->load->helper('db');
-          $query = $DbObj->findOne('users', 'username', $data['username']);
-          if (!$query) {
-              $DbObj->insert('users', $data);
-              return true;
-          } else {
-              return false;
-          }
+            $DbObj = $this->load->helper('db');
+            $query = $DbObj->findOne('users', 'username', $data['username']);
+            if (!$query) {
+                $DbObj->insert('users', $data);
+                return true;
+            } else {
+                return false;
+            }
         }
         die("User_Model::CreateUser => Nincs bemeneti ertek");
     }
@@ -54,10 +54,10 @@ class User_Model extends Core
                     return $query[0];
                 }
             } else {
-              return false;
+                return false;
             }
         } else {
-          return false;
+            return false;
         }
     }
 }
