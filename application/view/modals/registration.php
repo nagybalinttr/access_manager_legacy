@@ -30,7 +30,7 @@
             <small id="passwordHelp2" class="form-text text-muted">Add meg még egyszer a jelszót.</small>
           </div>
           <div class="text-center">
-            <button type="submit" class="btn btn-primary btn-success text-center">Regisztrálok</button>
+            <button type="submit" class="btn btn-primary btn-dark text-center">Regisztrálok</button>
           </div>
         </form>
       </div>

@@ -42,14 +42,11 @@ class Password_Model extends Core
                 foreach ($passwords as $password) {
                     $values = array();
 
-                    //$fieldsName = json_decode(base64_decode($password['fields']), true); //regi megoldas
-                    //$fieldsValue = array_reverse(json_decode(base64_decode($password['value'])), true); //regi megoldas
-
                     $decryptFields = $CryptObj->Decrypt($password['fields']);
-                    $fieldsName = json_decode(trim($decryptFields), true);
+                    $fieldsName = array_reverse(json_decode(trim($decryptFields), true));
 
                     $decryptValues = $CryptObj->Decrypt($password['value']);
-                    $fieldsValue = array_reverse(json_decode(trim($decryptValues), true));
+                    $fieldsValue = json_decode(trim($decryptValues), true);
 
                     for ($j = 0; $j < count($fieldsName); $j++) {
                         $values[] = array(
@@ -101,10 +98,11 @@ class Password_Model extends Core
 
         if (isset($_POST) && !empty($_POST)) {
             $temp = array(
-            'name' => $_POST['field_name'],
-            'type' => $_POST['field_type'],
-            'value' => $_POST['field_value']
-          );
+              'name' => $_POST['field_name'],
+              'type' => $_POST['field_type'],
+              'value' => $_POST['field_value'],
+              'delete' => isset($_POST['field_delete']) ? $_POST['field_delete'] : null
+            );
         }
 
         if (!empty($_POST['comment'])) {
@@ -114,14 +112,18 @@ class Password_Model extends Core
         }
 
         for ($i=0; $i < count($temp['name']); $i++) {
-            $data['values'][] = array(
-            'name' => $temp['name'][$i],
-            'type' => $temp['type'][$i],
-            'value' => $temp['value'][$i]
-          );
+            $status = isset($temp['delete'][$i]) && $temp['delete'][$i] == 'on' ? 'on' : 'off';
+
+            if ($status === 'off') {
+              $data['values'][] = array(
+                'name' => $temp['name'][$i],
+                'type' => $temp['type'][$i],
+                'value' => $temp['value'][$i]
+              );
+            }
+
         }
         unset($temp);
-
         return $data;
     }
 
@@ -135,9 +137,6 @@ class Password_Model extends Core
             $values[] = array('type' => htmlentities($d['type'], ENT_QUOTES), 'value' => htmlentities($d['value'], ENT_QUOTES));
         }
         $values = array_reverse($values);
-
-        //$cryptData['serializedFields'] = base64_encode(json_encode($fields)); //regi megoldas
-        //$cryptData['serializedValues'] = base64_encode(json_encode($values)); //rego megoldas
 
         $cryptData['serializedFields'] = $CryptObj->Crypt(json_encode($fields));
         $cryptData['serializedValues'] = $CryptObj->Crypt(json_encode($values));

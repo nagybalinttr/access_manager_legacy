@@ -17,10 +17,12 @@ class Categories_Model extends Core
         $uid = $this->global->getUID();
         $count = $DbObj->count('categories', array('uid' => $uid));
         if ($count > 0) {
+            $where = array('uid' => $uid);
+            $order = array('name' => 'ASC');
             if (!is_null($limit) && !is_null($skip)) {
-                $categories = $DbObj->findMore('categories', array('uid' => $uid), $limit, $skip);
+                $categories = $DbObj->findMore('categories', $where, $limit, $skip, $order);
             } else {
-                $categories = $DbObj->findMore('categories', array('uid' => $uid));
+                $categories = $DbObj->findMore('categories', $where, null, null, $order);
             }
 
             if ($categories) {

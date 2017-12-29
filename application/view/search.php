@@ -22,14 +22,14 @@ $targets = isset($data['targets']) ? $data['targets'] : '-';
                 <div class="category-name" data-toggle="collapse" data-target="#searchresults-'.$cid.'">
                   <i class="fa fa-eye fa-1x" aria-hidden="true"></i>
                   ' . $cat_name . '
-                  <span class="badge badge-primary search-category-targets">Találat: ' . count($datas) . '</span>
+                  <span class="badge badge-custom search-category-targets">Találat: ' . count($datas) . '</span>
                 </div>
               ' . "\n";
               if ($datas) {
                 echo '<div id="searchresults-'.$cid.'" class="collapse pw-group-container" role="tabpanel">' . "\n";
                 echo '<div class="row">' . "\n";
                   echo '<div class="col-sm-12 pw-group-subtitle-row text-center">' . "\n";
-                    echo '<h3>'.$cat_name.'</h3>' . "\n";
+                    echo '<h3 class="title">'.$cat_name.'</h3>' . "\n";
                   echo '</div>' . "\n";
                 echo '</div>' . "\n";
                 $j = 0;
@@ -50,10 +50,13 @@ $targets = isset($data['targets']) ? $data['targets'] : '-';
 
                         $i = 0;
                         foreach ($access as $row) {
+                          $rowName = isset($row['name']) ? $row['name'] : null;
+                          $rowType = isset($row['type']) ? $row['type'] : null;
+                          $rowValue = isset($row['value']) ? $row['value'] : null;
                           echo '<div id="container_item_'.$pwid.'_'.$i.'" class="col-sm-12">' . "\n";
-                            echo '<label class="itemFieldName" for="item_'.$pwid.'_'.$i.'"><h6>'.$row['name'].'</h6></label>' . "\n";
+                            echo '<label class="itemFieldName" for="item_'.$pwid.'_'.$i.'"><h6>'.$rowName.'</h6></label>' . "\n";
                             echo '<div class="input-group mb-2 mb-sm-0">' . "\n";
-                            echo '<input id="item_'.$pwid.'_'.$i.'" class="form-control" type="'.$row['type'].'" value="'.$row['value'].'" />' . "\n";
+                            echo '<input id="item_'.$pwid.'_'.$i.'" class="form-control" type="'.$rowType.'" value="'.$rowValue.'" />' . "\n";
                             if ($row['type'] == 'password') {
                               //echo '<div class="input-group-addon" onclick="visiblePwjQuery(\'item_'.$pwid.'_'.$i.'\')"><i class="fa fa-eye" aria-hidden="true"></i></div>';
                               echo '<div class="input-group-addon" onclick="visiblePwJS(\'item_'.$pwid.'_'.$i.'\');"><i class="fa fa-eye" aria-hidden="true"></i></div>';

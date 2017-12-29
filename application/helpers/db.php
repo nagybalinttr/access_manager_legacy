@@ -64,11 +64,18 @@ class Db_Helper extends Core
         die("Db_Helper::modify -> Hibás bemeneti adat(ok).");
     }
 
-    public function get($table = null)
+    public function get($table = null, $order = null) // $order = array('id' => 'ASC');
     {
         if ($table) {
             $db = self::connect();
-            $sql = 'SELECT * FROM `' . $table . '`;';
+            $sql = 'SELECT * FROM `' . $table;
+            if (is_array($order)) {
+                $sql .= " ORDER BY ";
+                foreach ($order as $key => $value) {
+                  $sql .= $key . " " . $value;
+                }
+            }
+            $sql .= '`;';
             $query = $db->prepare($sql);
             $query->execute();
             $result = $query->fetchAll();
@@ -90,13 +97,13 @@ class Db_Helper extends Core
         return false;
     }
 
-    public function findMore($table = null, $where = null, $limit = null, $skip = null) // $where = array('column' => 'value', 'column2' => 'value2');
+    public function findMore($table = null, $where = null, $limit = null, $skip = null, $order = null) // $where = array('column' => 'value', 'column2' => 'value2');
     {
         if ($table && is_array($where)) {
             $db = self::connect();
             $sql = null;
             if ($where) {
-                $sql = self::getCondition($table, $where, false, $limit, $skip);
+                $sql = self::getCondition($table, $where, false, $limit, $skip, $order);
             }
             if ($sql) {
                 $query = $db->prepare($sql);
@@ -170,30 +177,46 @@ class Db_Helper extends Core
         }
     }
 
-    private function getCondition($table = null, $where = null, $delete = false, $limit = null, $skip = null) // $where = array('column' => 'value', 'column2' => 'value2');
+    private function getCondition($table = null, $where = null, $delete = false, $limit = null, $skip = null, $order = null) // $where = array('column' => 'value', 'column2' => 'value2');
     {
-        if ($where && is_array($where)) {
-            $i = 1;
-            $whereLength = count($where);
-            if ($delete) {
-                $sql = 'DELETE FROM `' . $table . '` WHERE ';
-            } else {
-                $sql = 'SELECT * FROM `' . $table . '` WHERE ';
-            }
-            foreach ($where as $key => $value) {
-                $sql .= "`" . $key . "` LIKE '" . $value . "'";
-                if ($i < $whereLength) {
-                    $sql .= " AND ";
-                }
-                $i++;
-            }
-            if (!is_null($limit) && !is_null($skip)) {
-                $sql .= ' LIMIT ' . $limit . ' OFFSET ' . $skip;
-            }
-            $sql .= ';';
-            return $sql;
+        if ($table == null) {
+          return false;
+        } else {
+          $sql = '';
+          if ($delete) {
+              $sql .= 'DELETE FROM `' . $table . '` ';
+          } else {
+              $sql .= 'SELECT * FROM `' . $table . '` ';
+          }
+
+          if ($where && is_array($where)) {
+              $i = 1;
+              $whereLength = count($where);
+              $sql .= ' WHERE ';
+              foreach ($where as $key => $value) {
+                  $sql .= "`" . $key . "` LIKE '" . $value . "'";
+                  if ($i < $whereLength) {
+                      $sql .= " AND ";
+                  }
+                  $i++;
+              }
+          }
+
+          if ($order && is_array($order)) {
+              $sql .= " ORDER BY ";
+              foreach ($order as $key => $value) {
+                $sql .= $key . " " . $value;
+              }
+          }
+
+          if (!is_null($limit) && !is_null($skip)) {
+              $sql .= ' LIMIT ' . $limit . ' OFFSET ' . $skip;
+          }
+
+          $sql .= ';';
+
+          return $sql;
         }
-        return false;
     }
 
     private function removeNumericKey($result = null)

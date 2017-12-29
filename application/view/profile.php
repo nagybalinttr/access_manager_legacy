@@ -3,9 +3,9 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 
-$lastname = $data['personaldata']['lastname'];
-$firstname = $data['personaldata']['firstname'];
-$email = $data['personaldata']['email'];
+$lastname = isset($data['personaldata']['lastname']) ? html_entity_decode($data['personaldata']['lastname']) : null;
+$firstname = isset($data['personaldata']['firstname']) ? html_entity_decode($data['personaldata']['firstname']) : null;
+$email = isset($data['personaldata']['email']) ? html_entity_decode($data['personaldata']['email']) : null;
 
 $notification = $data['session']->flashdata('notification');
 $data['session']->unset_flashdata('notification');
@@ -17,6 +17,7 @@ if ($notification && $notification['file']) {
 <main class="profile">
   <div class="container">
     <h1>Profil nézet</h1>
+    <div class="sub-container">
       <form method="post" action="?page=profile&method=personaldata">
         <div class="row">
           <div class="col">
@@ -38,7 +39,7 @@ if ($notification && $notification['file']) {
         </div>
         <div class="row">
           <div class="col">
-            <button type="submit" class="btn btn-primary">Mentés</button>
+            <button type="submit" class="btn btn-dark">Mentés</button>
           </div>
         </div>
       </form>
@@ -64,9 +65,10 @@ if ($notification && $notification['file']) {
         </div>
         <div class="row">
           <div class="col">
-            <button type="submit" class="btn btn-primary">Mentés</button>
+            <button type="submit" class="btn btn-dark">Mentés</button>
           </div>
         </div>
       </form>
+    </div>
   </div>
 </main>

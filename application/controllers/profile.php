@@ -59,30 +59,30 @@ class Profile_Controller extends Core
 
         $s_data = $DbObj->findOne('users', 'id', $uid);
 
-        $s_f_name = $s_data[0]['firstname'];
-        $s_l_name = $s_data[0]['lastname'];
-        $s_email = $s_data[0]['email'];
+        $s_f_name = html_entity_decode($s_data[0]['firstname']);
+        $s_l_name = html_entity_decode($s_data[0]['lastname']);
+        $s_email = html_entity_decode($s_data[0]['email']);
 
-        $c_f_name = !empty($_POST['firstname']) ? $_POST['firstname'] : null;
-        $c_l_name = !empty($_POST['lastname']) ? $_POST['lastname'] : null;
-        $c_email = !empty($_POST['email']) ? $_POST['email'] : null;
+        $c_f_name = !empty($_POST['firstname']) ? html_entity_decode($_POST['firstname']) : null;
+        $c_l_name = !empty($_POST['lastname']) ? html_entity_decode($_POST['lastname']) : null;
+        $c_email = !empty($_POST['email']) ? html_entity_decode($_POST['email']) : null;
 
         $data = null;
 
         if ($c_f_name && $c_f_name != $s_f_name) {
-          $data['firstname'] = $c_f_name;
+          $data['firstname'] = htmlentities($c_f_name);
         }
 
         if ($c_l_name && $c_l_name != $s_l_name) {
-          $data['lastname'] = $c_l_name;
+          $data['lastname'] = htmlentities($c_l_name);
         }
 
         if ($c_email && $c_email != $s_email) {
           if (!filter_var($c_email, FILTER_VALIDATE_EMAIL) === false) {
-            $data['email'] = $c_email;
+            $data['email'] = htmlentities($c_email);
             $email_is_valid = true;
           } else {
-            throw new Exception("A megadott emailcím nem megfelelő", 1); //TODO
+            throw new Exception("A megadott emailcím nem megfelelő", 313); //TODO
           }
         } else {
             $email_is_valid = true;
@@ -100,10 +100,10 @@ class Profile_Controller extends Core
             $SessObj->set_flashdata('notification', $data);
             $UrlObj->redirect('?page=profile');
           } else {
-            throw new Exception("Hiba az adatok mentése közben", 1); //TODO
+            throw new Exception("Hiba az adatok mentése közben", 312); //TODO
           }
         } else {
-          throw new Exception("Nem modosított semmilyen adatot.", 1); //TODO
+          throw new Exception("Nem modosított semmilyen adatot.", 311); //TODO
         }
       } catch(Exception $e) {
         $data = array(
@@ -136,26 +136,26 @@ class Profile_Controller extends Core
         $c_pw2 = !empty($_POST['newPW2']) ? $_POST['newPW2'] : null;
 
         if (!$c_cpw && !$c_pw1 && !$c_pw2) {
-          throw new Exception("A módosításhoz minden mezőt ki kell tölteni!", 1);
+          throw new Exception("A módosításhoz minden mezőt ki kell tölteni!", 326);
         }
 
         $old_crypt_pw = $CryptObj->userPasswordCrypt($c_cpw, $un);
         $new_crypt_pw = $CryptObj->userPasswordCrypt($c_pw1, $un);
 
         if ($s_pw != $CryptObj->userPasswordCrypt($c_cpw, $un)) {
-          throw new Exception("A megadott 'jelenlegi' jelszó nem érvényes", 1);
+          throw new Exception("A megadott 'jelenlegi' jelszó nem érvényes", 325);
         }
 
         if ($c_pw1 != $c_pw2) {
-          throw new Exception("A megadott új jelszavaknak egyeznie kell!", 1);
+          throw new Exception("A megadott új jelszavaknak egyeznie kell!", 324);
         }
 
         if (!$UserModel->CheckPW($c_pw1, $c_pw2)) {
-          throw new Exception("A megadott új jelszavak nem megfelelőek!", 1);
+          throw new Exception("A megadott új jelszavak nem megfelelőek!", 323);
         }
 
         if (($c_pw1 === $c_pw2) && ($old_crypt_pw === $new_crypt_pw)) {
-          throw new Exception("Az új jelszó nem egyezhet meg a jelenlegi jelszóval!", 1);
+          throw new Exception("Az új jelszó nem egyezhet meg a jelenlegi jelszóval!", 322);
         }
 
         $query = $DbObj->modify('users', array('id' => $uid), array('password' => $new_crypt_pw));
@@ -169,7 +169,7 @@ class Profile_Controller extends Core
           $SessObj->set_flashdata('notification', $data);
           $UrlObj->redirect('?page=profile');
         } else {
-          throw new Exception("Hiba lépett fel mentés közben!", 1);
+          throw new Exception("Hiba lépett fel mentés közben!", 321);
         }
       } catch(Exception $e) {
         $data = array(

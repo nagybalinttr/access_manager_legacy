@@ -41,18 +41,18 @@ class Registration_Controller extends Core
                         $UrlObj->redirect('?page=homepage');
                         return null;
                     } else {
-                        throw new Exception("Ez a felhasználó név már foglalt!", 1);
+                        throw new Exception("Ez a felhasználó név már foglalt!", 203);
                     }
                 } else {
                     if (!$UserModel->CheckUN($un)) {
-                        throw new Exception("Nem megfelelő a felhasználó név.", 2);
+                        throw new Exception("Nem megfelelő a felhasználó név.", 201);
                     }
                     if (!$UserModel->CheckPW($pw, $pw2)) {
-                        throw new Exception("Nem megfelelő a jelszó.", 3);
+                        throw new Exception("Nem megfelelő a jelszó.", 202);
                     }
                 }
             } else {
-                throw new Exception("Az összes mező kitöltése kötelező!", 0);
+                throw new Exception("Az összes mező kitöltése kötelező!", 200);
             }
         } catch (Exception $e) {
             $data = array(

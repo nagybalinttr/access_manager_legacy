@@ -16,17 +16,17 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
     <form method="post" action="?page=password&method=savemodifygroup" id="needs-validation">
       <input name="cid" value="<?php echo $cid; ?>" readonly hidden />
       <input name="id" value="<?php echo $id; ?>" readonly hidden />
-      <div class="form-group">
+      <div class="datagroup form-group">
         <label for="title">Cím</label>
         <input type="text" class="form-control" id="title" name="title" value="<?php echo $title; ?>" aria-describedby="title" placeholder="Cím" required>
       </div>
       <?php
         $i = 0;
         foreach ($SavedDatas[0]['values'] as $SavedData):
-          $rowType = $SavedData['type'];
+          $rowType = isset($SavedData['type']) ? $SavedData['type'] : null;
           $buttonStatus = $rowType == 'password' ? 'checked' : '';
-          $rowName = $SavedData['name'];
-          $rowValue = $SavedData['value'];
+          $rowName = isset($SavedData['name']) ? $SavedData['name'] : null;
+          $rowValue = isset($SavedData['value']) ? $SavedData['value'] : null;
       ?>
           <div class="datagroup" data-inputid="#fieldname-<?php echo $i; ?>">
             <div class="form-group">
@@ -41,6 +41,10 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
                 <div class="col-sm-1"></div>
                 <input type="checkbox" data-style="col-sm-2 form-control" data-toggle="toggle" data-on="<i class='fa fa-lock' /></i> Jelszó" data-off="<i class='fa fa-pencil' /></i> Szöveg" data-onstyle="success" data-offstyle="danger" <?php echo $buttonStatus; ?> />
               </div>
+              <div class="row">
+                <label for="fielddelete-<?php echo $i; ?>">Törlés:</label>
+                <input type="checkbox" class="form-control col-sm-12" id="fielddelete-<?php echo $i; ?>" name="field_delete[]" />
+              </div>
             </div>
           </div>
       <?php
@@ -51,7 +55,7 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
         <label for="comment">Komment</label>
         <textarea id="comment" name="comment" class="form-control"><?php echo $comment; ?></textarea>
       </div>
-      <button type="submit" class="btn btn-primary">Mentés</button>
+      <button type="submit" class="btn btn-dark">Mentés</button>
     </form>
   </div>
 </main>
