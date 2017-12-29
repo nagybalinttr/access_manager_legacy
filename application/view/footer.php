@@ -3,7 +3,7 @@ if (!defined('RESTRICTED')) {
     exit('No direct script access allowed!');
 }
 ?>
-<div class="container-full-width dark-green-background">
+<div class="container-full-width deep">
     <div class="container white">
         <div class="row align-items-start references">
             <!-- desktop -->
@@ -72,7 +72,7 @@ if (!defined('RESTRICTED')) {
         </div>
     </div>
 </div>
-<div class="container-full-width dark-dark-green-background">
+<div class="container-full-width very-deep">
     <div class="container white">
         <div class="row align-items-start">
             <div class="col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">

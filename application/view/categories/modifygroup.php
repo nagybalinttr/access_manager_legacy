@@ -16,7 +16,7 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
     <form method="post" action="?page=password&method=savemodifygroup" id="needs-validation">
       <input name="cid" value="<?php echo $cid; ?>" readonly hidden />
       <input name="id" value="<?php echo $id; ?>" readonly hidden />
-      <div class="form-group">
+      <div class="datagroup form-group">
         <label for="title">Cím</label>
         <input type="text" class="form-control" id="title" name="title" value="<?php echo $title; ?>" aria-describedby="title" placeholder="Cím" required>
       </div>
@@ -55,7 +55,7 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
         <label for="comment">Komment</label>
         <textarea id="comment" name="comment" class="form-control"><?php echo $comment; ?></textarea>
       </div>
-      <button type="submit" class="btn btn-primary">Mentés</button>
+      <button type="submit" class="btn btn-dark">Mentés</button>
     </form>
   </div>
 </main>

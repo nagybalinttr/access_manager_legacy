@@ -17,7 +17,7 @@ $method = $name ? 'savemodifycategory' : 'savecategory';
         <input type="text" class="form-control" id="catname" name="catname" value="<?php echo $name; ?>" aria-describedby="catname" placeholder="Kategória név" required>
         <small id="catname" class="form-text text-muted">Írd be a ketegória nevét</small>
       </div>
-      <button type="submit" class="btn btn-primary">Mentés</button>
+      <button type="submit" class="btn btn-dark">Mentés</button>
     </form>
   </div>
 </main>

@@ -23,10 +23,10 @@
             <input type="password" class="form-control" id="password" name="password" placeholder="Jelszó" required>
           </div>
           <div class="text-center align-middle">
-            <button type="submit" class="btn btn-primary btn-success text-center">Belépés</button>
+            <button type="submit" class="btn btn-primary btn-dark text-center">Belépés</button>
           </div>
           <div class="text-center">
-            <button href="#" class="btn btn-success login-button" data-dismiss="modal" data-toggle="modal" data-target="#registration">Nincs még fiókom</button>
+            <button href="#" class="btn btn-dark login-button" data-dismiss="modal" data-toggle="modal" data-target="#registration">Nincs még fiókom</button>
           </div>
         </form>
       </div>
