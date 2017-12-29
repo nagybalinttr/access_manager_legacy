@@ -27,10 +27,10 @@ class Login_Controller extends Core
                     $UrlObj->redirect('?page=categories');
                     return null;
                 } else {
-                    throw new Exception("A megadott felhasználónév jelszó páros nem megfelelő!", 5);
+                    throw new Exception("A megadott felhasználónév jelszó páros nem megfelelő!", 102);
                 }
             } else {
-                throw new Exception("A belépéshez meg kell adni a felhasználónevet és a jelszót!", 4);
+                throw new Exception("A belépéshez meg kell adni a felhasználónevet és a jelszót!", 101);
             }
         } catch (Exception $e) {
             $data = array(

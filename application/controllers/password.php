@@ -70,7 +70,7 @@ class Password_Controller extends Core
 
                 $this->load->view('password', $TemplateData, $data);
             } else {
-                throw new Exception("Nem található a kategória.", 601);
+                throw new Exception("Nem található a kategória.", 511);
             }
         } catch (Exception $e) {
             $SessObj = $this->load->helper('session');
@@ -114,13 +114,13 @@ class Password_Controller extends Core
                         $SessObj->set_flashdata('notification', $data);
                         $UrlObj->redirect('?page=categories');
                     } else {
-                        throw new Exception("Hiba lépett fel a mentés közben", 1);
+                        throw new Exception("Hiba lépett fel a mentés közben", 523);
                     }
                 } else {
-                    throw new Exception("Hiba az adatok mentése közben!", 612);
+                    throw new Exception("Hiba az adatok mentése közben!", 522);
                 }
             } else {
-                throw new Exception("Hiányzó adat!", 611);
+                throw new Exception("Hiányzó adat!", 521);
             }
         } catch (Exception $e) {
             $data = array(
@@ -163,7 +163,7 @@ class Password_Controller extends Core
                 $data = array('DataPack' => $dataPack);
                 $this->load->view('categories/modifygroup', $TemplateData, $data);
             } else {
-                throw new Exception("A módosítandó hozzáférés nem található!", 1);
+                throw new Exception("A módosítandó hozzáférés nem található!", 531);
             }
         } catch (Exception $e) {
             $data = array(
@@ -201,13 +201,13 @@ class Password_Controller extends Core
                         $SessObj->set_flashdata('notification', $data);
                         $UrlObj->redirect('?page=categories');
                     } else {
-                        throw new Exception("Hiba mentés közben", 1111); //TODO
+                        throw new Exception("Hiba mentés közben", 543);
                     }
                 } else {
-                    throw new Exception("Hiba mentés közben", 11112); //TODO
+                    throw new Exception("Hiba mentés közben", 542);
                 }
             } else {
-                throw new Exception("Hiba mentés közben", 11114); //TODO
+                throw new Exception("Hiba mentés közben", 541);
             }
         } catch (Exception $e) {
             $data = array(
@@ -241,7 +241,7 @@ class Password_Controller extends Core
                     $UrlObj->redirect('?page=categories');
                 }
             } else {
-                throw new Exception("A törölni kívánt hozzáférés nem található!", 1);
+                throw new Exception("A törölni kívánt hozzáférés nem található!", 551);
             }
         } catch (Exception $e) {
             $data = array(

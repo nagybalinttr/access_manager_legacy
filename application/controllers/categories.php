@@ -44,7 +44,7 @@ class Categories_Controller extends Core
             $skip = $limit * $page;
             $pages = ceil($count / $limit);
 
-            $categories = $CatModel->get($limit, $skip); //TODO limites lekérdezés
+            $categories = $CatModel->get($limit, $skip);
 
             $PwModel = $this->load->model('password');
             $DecodedCategories = $PwModel->read($categories);
@@ -117,10 +117,10 @@ class Categories_Controller extends Core
                         $UrlObj->redirect('?page=categories');
                     }
                 } else {
-                    throw new Exception("A megadott kategória név már létezik!", 102);
+                    throw new Exception("A megadott kategória név már létezik!", 432);
                 }
             } else {
-                throw new Exception("A kategória név megadása kötelező!", 101);
+                throw new Exception("A kategória név megadása kötelező!", 431);
             }
         } catch (Exception $e) {
             $data = array(
@@ -152,14 +152,14 @@ class Categories_Controller extends Core
                     if ($queryPw) {
                         $queryCat = $DbObj->delete('categories', array('id' => $cid));
                         if ($queryCat) {
-                            throw new Exception("Sikeresen törölte a katagóriát!", 203);
+                            throw new Exception("Sikeresen törölte a katagóriát!", 443);
                         }
                     }
                 } else {
-                    throw new Exception("Hiba a kategória törlése közben", 202);
+                    throw new Exception("Hiba a kategória törlése közben", 442);
                 }
             } else {
-                throw new Exception("Hiba a kategória törlése közben", 201);
+                throw new Exception("Hiba a kategória törlése közben", 441);
             }
         } catch (Exception $e) {
             $SessObj = $this->load->helper('session');
@@ -218,10 +218,10 @@ class Categories_Controller extends Core
                     $SessObj->set_flashdata('cid', $cid);
                     $this->load->view('categories/newcategory', $TemplateData, $data);
                 } else {
-                    throw new Exception("A keresett kategória nem található.", 302);
+                    throw new Exception("A keresett kategória nem található.", 452);
                 }
             } else {
-                throw new Exception("Hiba lépett fel a kategória betöltése közben.", 301);
+                throw new Exception("Hiba lépett fel a kategória betöltése közben.", 451);
             }
         } catch (Exception $e) {
             $data = array(
@@ -258,12 +258,12 @@ class Categories_Controller extends Core
                     $SessObj->set_flashdata('notification', $data);
                     $UrlObj->redirect('?page=categories');
                 } else {
-                    throw new Exception("Hiba a kategória módosítása közben.", 404);
+                    throw new Exception("Hiba a kategória módosítása közben.", 463);
                 }
             } elseif (empty($_POST['catname'])) {
-                throw new Exception("Nem adtál meg kategória nevet.", 402);
+                throw new Exception("Nem adtál meg kategória nevet.", 462);
             } else {
-                throw new Exception("Hiba a kategória módosítása közben.", 401);
+                throw new Exception("Hiba a kategória módosítása közben.", 461);
             }
         } catch (Exception $e) {
             $data = array(
