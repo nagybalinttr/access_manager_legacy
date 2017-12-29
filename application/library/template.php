@@ -43,6 +43,9 @@ class Template extends Loader
         }
         echo "\n\n";
 
+        echo '<!-- favicon -->' . "\n";
+        echo '<link rel="icon" href="' . $urlObj->base_url('assets/img/favicon.png') . '" type="image/x-icon" />' . "\n";
+
         echo '<!-- styles -->' . "\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $urlObj->base_url('assets/css/bootstrap.min.css') . '"  />' . "\n";
 
