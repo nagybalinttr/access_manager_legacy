@@ -101,7 +101,7 @@ class Password_Model extends Core
               'name' => $_POST['field_name'],
               'type' => $_POST['field_type'],
               'value' => $_POST['field_value'],
-              'delete' => isset($_POST['field_delete']) ? $_POST['field_delete'] : null
+              'delete' => !empty($_POST['field_delete']) ? $_POST['field_delete'] : null
             );
         }
 
@@ -112,9 +112,7 @@ class Password_Model extends Core
         }
 
         for ($i=0; $i < count($temp['name']); $i++) {
-            $status = isset($temp['delete'][$i]) && $temp['delete'][$i] == 'on' ? 'on' : 'off';
-
-            if ($status === 'off') {
+            if (isset($temp['delete'][$i]) && $temp['delete'][$i] == 0) {
                 $data['values'][] = array(
                 'name' => $temp['name'][$i],
                 'type' => $temp['type'][$i],
