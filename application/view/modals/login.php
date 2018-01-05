@@ -15,12 +15,12 @@
       <div class="modal-body">
         <form action="?page=login" method="post">
           <div class="form-group">
-            <label for="username">Felhasználó név</label>
-            <input type="text" class="form-control" id="username" name="username" placeholder="Felhasználó név" required>
+            <label for="login_username">Felhasználó név</label>
+            <input type="text" class="form-control" id="login_username" name="username" placeholder="Felhasználó név" required>
           </div>
           <div class="form-group">
-            <label for="password">Jelszó</label>
-            <input type="password" class="form-control" id="password" name="password" placeholder="Jelszó" required>
+            <label for="login_password">Jelszó</label>
+            <input type="password" class="form-control" id="login_password" name="password" placeholder="Jelszó" required>
           </div>
           <div class="text-center align-middle">
             <button type="submit" class="btn btn-primary btn-dark text-center">Belépés</button>

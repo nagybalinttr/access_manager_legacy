@@ -35,6 +35,7 @@ class Homepage_Controller extends Core
 
         $this->load->append_modal('login');
         $this->load->append_modal('registration');
+        $this->load->append_js('img-viewer.js');
         $this->load->view('home', $TemplateData, $data);
     }
 }
