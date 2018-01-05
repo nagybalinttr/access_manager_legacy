@@ -10,13 +10,12 @@ if (!defined('RESTRICTED')) {
     <ul class="navbar-default-left">
         <?php
           if ($loggedin) {
-            echo '<li class="'. ($page == "profile" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=profile"><i class="fa fa-user-circle-o fa-lg" aria-hidden="true"></i>&nbsp;Profil</a></li>' . "\n";
-            echo '<li class="'. ($page == "categories" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=categories"><i class="fa fa-tags fa-lg" aria-hidden="true"></i>&nbsp;Kategóriák</a></li>' . "\n";
+              echo '<li class="'. ($page == "profile" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=profile"><i class="fa fa-user-circle-o fa-lg" aria-hidden="true"></i>&nbsp;Profil</a></li>' . "\n";
+              echo '<li class="'. ($page == "categories" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=categories"><i class="fa fa-tags fa-lg" aria-hidden="true"></i>&nbsp;Kategóriák</a></li>' . "\n";
           } else {
-            echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage">Kezdőlap</a></li>' . "\n";
-            echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#fist">Valami</a></li>' . "\n";
-            echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#second">Valami2</a></li>' . "\n";
-            echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#third">Valami3</a></li>' . "\n";
+              echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage">Kezdőlap</a></li>' . "\n";
+              echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#first">Képrenyő képek</a></li>' . "\n";
+              echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#second">Rólam</a></li>' . "\n";
           }
         ?>
     </ul>
@@ -26,8 +25,8 @@ if (!defined('RESTRICTED')) {
               echo '<li class="downTime">Hátra lévő idő: </li>' . "\n";
               echo '<li><a href="?page=logout" class="btn btn-dark login-button"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';
           } else {
-            echo '<li><a href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#login">Belépés</a></li>' . "\n";
-            echo '<li><a href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#registration">Regisztrálok</a></li>' . "\n";
+              echo '<li><a href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#login">Belépés</a></li>' . "\n";
+              echo '<li><a href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#registration">Regisztrálok</a></li>' . "\n";
           }
         ?>
     </ul>
@@ -43,17 +42,16 @@ if (!defined('RESTRICTED')) {
   <ul class="">
       <?php
         if ($loggedin) {
-          echo '<li class="downTime">Hátra lévő idő: </li>' . "\n";
-          echo '<li class="'. ($page == "profile" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=profile"><i class="fa fa-user-circle-o fa-lg" aria-hidden="true"></i>&nbsp;Profil</a></li>' . "\n";
-          echo '<li class="'. ($page == "categories" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=categories"><i class="fa fa-tags fa-lg" aria-hidden="true"></i>&nbsp;Kategóriák</a></li>' . "\n";
-          echo '<li><a href="?page=logout" class="btn btn-dark login-button"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';
+            echo '<li class="downTime">Hátra lévő idő: </li>' . "\n";
+            echo '<li class="'. ($page == "profile" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=profile"><i class="fa fa-user-circle-o fa-lg" aria-hidden="true"></i>&nbsp;Profil</a></li>' . "\n";
+            echo '<li class="'. ($page == "categories" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=categories"><i class="fa fa-tags fa-lg" aria-hidden="true"></i>&nbsp;Kategóriák</a></li>' . "\n";
+            echo '<li><a href="?page=logout" class="btn btn-dark login-button"><i class="fa fa-power-off fa-lg" aria-hidden="true"></i>&nbsp;Kilépés</a></li>';
         } else {
-          echo '<li><button href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#login">Belépés</button></li>' . "\n";
-          echo '<li><button href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#registration">Regisztrálok</button></li>' . "\n";
-          echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage">Kezdőlap</a></li>' . "\n";
-          echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#fist">Valami</a></li>' . "\n";
-          echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#second">Valami2</a></li>' . "\n";
-          echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#third">Valami3</a></li>' . "\n";
+            echo '<li><button href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#login">Belépés</button></li>' . "\n";
+            echo '<li><button href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#registration">Regisztrálok</button></li>' . "\n";
+            echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage">Kezdőlap</a></li>' . "\n";
+            echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#first">Képernyő képek</a></li>' . "\n";
+            echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#second">Rólam</a></li>' . "\n";
         }
       ?>
   </ul>

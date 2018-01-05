@@ -11,10 +11,9 @@ class Homepage_Controller extends Core
     }
     public function index($vars)//a router által továbbított paramétereket kapja
     {
-
         if ($this->global->LoggedIn()) {
-          $UrlObj = $this->load->helper('url');
-          $UrlObj->redirect('?page=categories');
+            $UrlObj = $this->load->helper('url');
+            $UrlObj->redirect('?page=categories');
         }
 
         /**
@@ -36,6 +35,7 @@ class Homepage_Controller extends Core
 
         $this->load->append_modal('login');
         $this->load->append_modal('registration');
+        $this->load->append_js('img-viewer.js');
         $this->load->view('home', $TemplateData, $data);
     }
 }

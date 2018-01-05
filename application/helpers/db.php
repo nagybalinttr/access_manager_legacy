@@ -72,7 +72,7 @@ class Db_Helper extends Core
             if (is_array($order)) {
                 $sql .= " ORDER BY ";
                 foreach ($order as $key => $value) {
-                  $sql .= $key . " " . $value;
+                    $sql .= $key . " " . $value;
                 }
             }
             $sql .= '`;';
@@ -180,42 +180,42 @@ class Db_Helper extends Core
     private function getCondition($table = null, $where = null, $delete = false, $limit = null, $skip = null, $order = null) // $where = array('column' => 'value', 'column2' => 'value2');
     {
         if ($table == null) {
-          return false;
+            return false;
         } else {
-          $sql = '';
-          if ($delete) {
-              $sql .= 'DELETE FROM `' . $table . '` ';
-          } else {
-              $sql .= 'SELECT * FROM `' . $table . '` ';
-          }
+            $sql = '';
+            if ($delete) {
+                $sql .= 'DELETE FROM `' . $table . '` ';
+            } else {
+                $sql .= 'SELECT * FROM `' . $table . '` ';
+            }
 
-          if ($where && is_array($where)) {
-              $i = 1;
-              $whereLength = count($where);
-              $sql .= ' WHERE ';
-              foreach ($where as $key => $value) {
-                  $sql .= "`" . $key . "` LIKE '" . $value . "'";
-                  if ($i < $whereLength) {
-                      $sql .= " AND ";
-                  }
-                  $i++;
-              }
-          }
+            if ($where && is_array($where)) {
+                $i = 1;
+                $whereLength = count($where);
+                $sql .= ' WHERE ';
+                foreach ($where as $key => $value) {
+                    $sql .= "`" . $key . "` LIKE '" . $value . "'";
+                    if ($i < $whereLength) {
+                        $sql .= " AND ";
+                    }
+                    $i++;
+                }
+            }
 
-          if ($order && is_array($order)) {
-              $sql .= " ORDER BY ";
-              foreach ($order as $key => $value) {
-                $sql .= $key . " " . $value;
-              }
-          }
+            if ($order && is_array($order)) {
+                $sql .= " ORDER BY ";
+                foreach ($order as $key => $value) {
+                    $sql .= $key . " " . $value;
+                }
+            }
 
-          if (!is_null($limit) && !is_null($skip)) {
-              $sql .= ' LIMIT ' . $limit . ' OFFSET ' . $skip;
-          }
+            if (!is_null($limit) && !is_null($skip)) {
+                $sql .= ' LIMIT ' . $limit . ' OFFSET ' . $skip;
+            }
 
-          $sql .= ';';
+            $sql .= ';';
 
-          return $sql;
+            return $sql;
         }
     }
 

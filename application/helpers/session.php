@@ -74,8 +74,8 @@ class Session_Helper
             unset($_SESSION['userdata'][$name]);
             return true;
         } else {
-          unset($_SESSION['userdata']);
-          return true;
+            unset($_SESSION['userdata']);
+            return true;
         }
     }
 

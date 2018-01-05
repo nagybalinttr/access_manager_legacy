@@ -43,7 +43,11 @@ $comment = isset($data['DataPack'][0]['comment']) ? $data['DataPack'][0]['commen
               </div>
               <div class="row">
                 <label for="fielddelete-<?php echo $i; ?>">Törlés:</label>
-                <input type="checkbox" class="form-control col-sm-12" id="fielddelete-<?php echo $i; ?>" name="field_delete[]" />
+                <select name="field_delete[]" id="fielddelete-<?php echo $i; ?>">
+                  <option value="0" selected>Akarod törölni?</option>
+                  <option value="1">Igen</option>
+                  <option value="0">Nem</option>
+                </select>
               </div>
             </div>
           </div>

@@ -10,6 +10,8 @@ function addform() {
   var dfc = document.getElementById("dinamicform");
   var typeButton = document.getElementById("addpanel").getElementsByClassName("toggle off");
   var SwitchButton = '#'+fieldIdentificator;
+  var is_visible = 'none';
+  var is_checked = '';
 
   if (typeButton.length == 1) {
     fieldType = 'text';
@@ -20,7 +22,7 @@ function addform() {
   }
 
   if (fieldName && fieldType) {
-    var rows = document.querySelectorAll('[data-type]');
+    var rows = document.getElementsByClassName('field-name');
     Array.prototype.forEach.call(rows, function(row) {
       if (row.value.toLowerCase() !== fieldName.toLowerCase()) {
         notisset = true;
@@ -34,62 +36,37 @@ function addform() {
       insertElement.setAttribute("class", "dinamicrow");
 
       if (fieldType == 'password') {
-        insertElement.innerHTML =
-        '<div class="row">' +
-          '<div class="col-sm-10">' +
-            '<label for="' + fieldIdentificator + '-value-field">' +
-            'Add meg "' + fieldName + '" nevű mező értékét!' +
-            '</label>' +
-          '</div>' +
-          '<div class="col-sm-2">' +
-            '<i class="fa fa-trash fa-2x" aria-hidden="true" onclick="this.parentNode.parentNode.removeChild(this.parentNode);" style="float: right;">' +
-            '</i>' +
-          '</div>' +
-        '</div>' +
-        '<div class="row" id="' + fieldIdentificator + '-container">' +
-          '<div class="col-sm-10">' +
-            '<input id="' + fieldIdentificator + '-name-field" class="form-control" name="field_name[]" value="' + fieldName + '" type="text" readonly style="display: none;" />' +
-            '<input id="' + fieldIdentificator + '-type-field" class="form-control" name="field_type[]" value="' + fieldType + '" type="text" readonly style="display: none;" />' +
-            '<div class="input-group">' +
-              '<div id="' + fieldIdentificator + '-genBtn" class="input-group-addon" onclick="pwGenJS(\'' + fieldIdentificator + '-value-field\');">' +
-                '<i class="fa fa-cog" aria-hidden="true"></i>' +
-              '</div>' +
-            '<input id="' + fieldIdentificator + '-value-field" class="form-control" name="field_value[]" type="' + fieldType + '" />' +
-            '</div>' +
-          '</div>' +
-          '<div class="col-sm-2" style="text-align: right;" onclick="changeInputType(\'' + fieldIdentificator + '\');">' +
-            '<input id="' + fieldIdentificator + '" type="checkbox" checked data-style="form-control type-switcher" data-toggle="toggle" data-on="<i class=\'fa fa-lock\' /></i> Jelszó" data-off="<i class=\'fa fa-pencil\' /></i> Szöveg" data-onstyle="success" data-offstyle="danger" />' +
-          '</div>' +
-        '</div>';
-      } else {
-        insertElement.innerHTML =
-        '<div class="row">' +
-          '<div class="col-sm-10">' +
-            '<label for="' + fieldIdentificator + '-value-field">' +
-            'Add meg "' + fieldName + '" nevű mező értékét!' +
-            '</label>' +
-          '</div>' +
-          '<div class="col-sm-2">' +
-            '<i class="fa fa-trash fa-2x" aria-hidden="true" onclick="this.parentNode.parentNode.removeChild(this.parentNode);" style="float: right;">' +
-            '</i>' +
-          '</div>' +
-        '</div>' +
-        '<div class="row" id="' + fieldIdentificator + '-container">' +
-          '<div class="col-sm-10">' +
-            '<input id="' + fieldIdentificator + '-name-field" class="form-control" name="field_name[]" value="' + fieldName + '" type="text" readonly style="display: none;" />' +
-            '<input id="' + fieldIdentificator + '-type-field" class="form-control" name="field_type[]" value="' + fieldType + '" type="text" readonly style="display: none;" />' +
-            '<div class="input-group">' +
-              '<div id="' + fieldIdentificator + '-genBtn" class="input-group-addon" onclick="pwGenJS(\'' + fieldIdentificator + '-value-field\');" style="display: none;">' +
-                '<i class="fa fa-cog" aria-hidden="true"></i>' +
-                '</div>' +
-                '<input id="' + fieldIdentificator + '-value-field" class="form-control" name="field_value[]" type="' + fieldType + '" />' +
-            '</div>' +
-          '</div>' +
-          '<div class="col-sm-2" style="text-align: right;" onclick="changeInputType(\'' + fieldIdentificator + '\');">' +
-            '<input id="' + fieldIdentificator + '" type="checkbox" data-style="form-control type-switcher" data-toggle="toggle" data-on="<i class=\'fa fa-lock\' /></i> Jelszó" data-off="<i class=\'fa fa-pencil\' /></i> Szöveg" data-onstyle="success" data-offstyle="danger" />' +
-          '</div>' +
-        '</div>';
+        is_visible = 'block';
+        is_checked = 'checked';
       }
+
+      insertElement.innerHTML =
+      '<div class="row">' +
+        '<div class="col-sm-10">' +
+          '<label for="' + fieldIdentificator + '-value-field">' +
+          'Add meg "' + fieldName + '" nevű mező értékét!' +
+          '</label>' +
+        '</div>' +
+        '<div class="col-sm-2">' +
+          '<i class="fa fa-trash fa-2x" aria-hidden="true" onclick="removeRow(this);" style="float: right;">' +
+          '</i>' +
+        '</div>' +
+      '</div>' +
+      '<div class="row" id="' + fieldIdentificator + '-container">' +
+        '<div class="col-sm-10">' +
+          '<input id="' + fieldIdentificator + '-name-field" class="form-control field-name" name="field_name[]" value="' + fieldName + '" type="text" readonly style="display: none;" />' +
+          '<input id="' + fieldIdentificator + '-type-field" class="form-control" name="field_type[]" value="' + fieldType + '" type="text" readonly style="display: none;" />' +
+          '<div class="input-group">' +
+            '<div id="' + fieldIdentificator + '-genBtn" class="input-group-addon" onclick="pwGenJS(\'' + fieldIdentificator + '-value-field\');" style="display: ' + is_visible + ';">' +
+              '<i class="fa fa-cog" aria-hidden="true"></i>' +
+              '</div>' +
+              '<input id="' + fieldIdentificator + '-value-field" class="form-control" name="field_value[]" type="' + fieldType + '" />' +
+          '</div>' +
+        '</div>' +
+        '<div class="col-sm-2" style="text-align: right;" onclick="changeInputType(\'' + fieldIdentificator + '\');">' +
+          '<input id="' + fieldIdentificator + '" type="checkbox" ' + is_checked + ' data-style="form-control type-switcher" data-toggle="toggle" data-on="<i class=\'fa fa-lock\' /></i> Jelszó" data-off="<i class=\'fa fa-pencil\' /></i> Szöveg" data-onstyle="success" data-offstyle="danger" />' +
+        '</div>' +
+      '</div>';
 
       dfc.appendChild(insertElement);
 
@@ -122,4 +99,9 @@ function changeInputType(id)
     document.getElementById(genBtnId).style.display = "block";
     document.getElementById(inputTypeFieldID).value = "password";
   }
+}
+
+function removeRow(element)
+{
+  $(element).parent().parent().parent().remove();
 }

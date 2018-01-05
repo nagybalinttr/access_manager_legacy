@@ -66,16 +66,16 @@ class Search_Controller extends Core
                             $results[] = $mergedDatas[$i];
                         }
                     } elseif (is_array($value) && !empty($value)) {
-                      for ($x = 0; $x < count($value); $x++) {
-                        foreach ($value[$x] as $subKey => $subValue) {
-                            if (!empty($subValue)) {
-                                $item = $TextObj->slug($subValue);
-                                if (stristr($item, $SearchableString)) {
-                                    $results[] = $mergedDatas[$i];
+                        for ($x = 0; $x < count($value); $x++) {
+                            foreach ($value[$x] as $subKey => $subValue) {
+                                if (!empty($subValue)) {
+                                    $item = $TextObj->slug($subValue);
+                                    if (stristr($item, $SearchableString)) {
+                                        $results[] = $mergedDatas[$i];
+                                    }
                                 }
                             }
                         }
-                      }
                     }
                 }
                 $i++;
@@ -138,7 +138,6 @@ class Search_Controller extends Core
                       'data' => $data
                     );
                 }
-
             }
             //ujraindexeles
             $tmp = null;

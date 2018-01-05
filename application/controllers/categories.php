@@ -164,12 +164,12 @@ class Categories_Controller extends Core
         } catch (Exception $e) {
             $SessObj = $this->load->helper('session');
             $data = array();
-            if ($e->getCode() === 203) {
+            if ($e->getCode() === 443) {
                 $data = array(
                   'file' => '/view/modals/notification.php',
                   'title' => 'Sikeres törlés!',
                   'msg' => $e->getMessage(),
-                  'alertClass' => 'danger'
+                  'alertClass' => 'success'
                 );
                 $SessObj->set_flashdata('notification', $data);
             } else {
