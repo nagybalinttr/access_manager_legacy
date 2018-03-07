@@ -112,7 +112,7 @@ class Password_Model extends Core
         }
 
         for ($i=0; $i < count($temp['name']); $i++) {
-            if (isset($temp['delete'][$i]) && $temp['delete'][$i] == 0) {
+            if ($temp['delete'][$i] == 0 || is_null($temp['delete'])) {
                 $data['values'][] = array(
                 'name' => $temp['name'][$i],
                 'type' => $temp['type'][$i],
