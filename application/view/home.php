@@ -90,12 +90,6 @@ $UrlObj = isset($data['url']) ? $data['url'] : null;
             </div>
         </div>
     </div>
-
-    <div class="container-full-width middle">
-        <div id="second" class="container third-section">
-            Container
-        </div>
-    </div>
 </main>
 
 <div id="imgShow">
