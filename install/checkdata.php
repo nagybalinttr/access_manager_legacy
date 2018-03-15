@@ -46,7 +46,9 @@ if ($error['apacheDocumentRoot'] === false || $error['projectFolder'] === false)
         $query = $connection->prepare(file_get_contents('sample.sql'));
         $result = $query->execute();
         if ($result) {
-            writeConfigFile($_POST['apacheDocumentRoot'], $_POST['projectFolder']);
+            $siteRoot = $_POST['apacheDocumentRoot'];
+            $projectFolder = $_POST['projectFolder'];
+            writeConfigFile($siteRoot, $projectFolder, $host, $db, $port, $username, $password);
             header('Location: '.redirect());
         } else {
           $msg = 'Hiba lépett fel az adatbázis írása közben.<br />A program telepítését végezze el manuális a telepítési útmutató segítségével.';
@@ -77,23 +79,34 @@ function redirect()
     return $rdbck;
 }
 
-function writeConfigFile($siteRoot, $projectFolder)
+function writeConfigFile($siteRoot, $projectFolder, $host, $db, $port, $username, $password)
 {
     $expArr = array(
-    'default' => array(
-      'site_root' => $siteRoot, //apache document root
-      'site_subdir' => $projectFolder, //projektet tartalmazo mappa
-      'default_page' => 'homepage', //alapertelmezett oldal
-      'sessionlifetime' => 7200, //masodpercben megadva
-      'notificationTime' => 600 //masodpercben megadva
-    )
-  );
+      'default' => array(
+        'site_root' => $siteRoot, //apache document root
+        'site_subdir' => $projectFolder, //projektet tartalmazo mappa
+        'default_page' => 'homepage', //alapertelmezett oldal
+        'sessionlifetime' => 7200, //masodpercben megadva
+        'notificationTime' => 600 //masodpercben megadva
+      )
+    );
 
     $writeFilePath = '../application/config/default.php';
     $writeCode = '$config = ' . var_export($expArr, true) . ';';
     file_put_contents($writeFilePath, $writeCode, FILE_APPEND);
-}
 
-function writeDb()
-{
+    $dbconfig = array(
+      'database' => array(
+        'host' => $host,
+        'db' => $db,
+        'port' => $port,
+        'username' => $username,
+        'password' => $password,
+        'charset' => 'utf8'
+      )
+    );
+
+    $writeFilePath = '../application/config/database.php';
+    $writeCode = '$config = ' . var_export($dbconfig, true) . ';';
+    file_put_contents($writeFilePath, $writeCode, FILE_APPEND);
 }
