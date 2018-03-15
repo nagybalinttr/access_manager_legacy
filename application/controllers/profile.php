@@ -27,7 +27,7 @@ class Profile_Controller extends Core
         }
     }
 
-    public function info()
+    protected function info()
     {
         $TemplateData = array(
           'title' => 'Profil'
@@ -48,7 +48,7 @@ class Profile_Controller extends Core
         $this->load->view('profile', $TemplateData, $data);
     }
 
-    public function personaldata()
+    protected function personaldata()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -118,7 +118,7 @@ class Profile_Controller extends Core
         }
     }
 
-    public function newpassword()
+    protected function newpassword()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');

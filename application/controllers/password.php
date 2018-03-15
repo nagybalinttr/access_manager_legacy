@@ -46,7 +46,7 @@ class Password_Controller extends Core
         }
     }
 
-    private function add($cid = null)
+    protected function add($cid = null)
     {
         try {
             if ($cid) {
@@ -90,7 +90,7 @@ class Password_Controller extends Core
         }
     }
 
-    private function savenewpassword($cid = null)
+    protected function savenewpassword($cid = null)
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -137,7 +137,7 @@ class Password_Controller extends Core
         }
     }
 
-    private function modify($id = null)
+    protected function modify($id = null)
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -178,7 +178,7 @@ class Password_Controller extends Core
         }
     }
 
-    private function savemodifygroup()
+    protected function savemodifygroup()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -222,7 +222,7 @@ class Password_Controller extends Core
         }
     }
 
-    private function delete($id = null)
+    protected function delete($id = null)
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');

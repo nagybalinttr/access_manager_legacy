@@ -33,14 +33,14 @@ class Api_Controller extends Core
         }
     }
 
-    private function sessionrenew()
+    protected function sessionrenew()
     {
         $SessObj = $this->load->helper('session');
         $SessObj->set_userdata('session_start', time());
         echo 'success';
     }
 
-    private function sessiondata()
+    protected function sessiondata()
     {
         $SessObj = $this->load->helper('session');
         $start = $SessObj->get_userdata('session_start');
@@ -50,7 +50,7 @@ class Api_Controller extends Core
         echo json_encode(array('endtime' => $end, 'notificationTime' => $notificationTime));
     }
 
-    private function sessionend()
+    protected function sessionend()
     {
         $SessObj = $this->load->helper('session');
         $start = $SessObj->get_userdata('session_start');
@@ -59,7 +59,7 @@ class Api_Controller extends Core
         echo $end;
     }
 
-    private function pwdata()
+    protected function pwdata()
     {
         echo json_encode($this->load->config('password'));
     }

@@ -17,9 +17,6 @@ if (empty($page)) {
     $page = $config['default']['default_page'];
 }
 
-//TODO handling missing load page param
-
-//controller file path and loading if isset this file
 $target = SITE_ROOT . 'controllers/'.$page.'.php';
 
 if (file_exists($target)) {
@@ -28,12 +25,12 @@ if (file_exists($target)) {
     if (class_exists($class)) {
         $controller = new $class;
     } else {
-        die('class does not exists!');
-        //TODO make error page
+        require(SITE_ROOT . 'controllers/error.php');
+        $controller = new Error_Controller();
     }
 } else {
-    die('page does not exist!');
-    //TODO make error page
+  require(SITE_ROOT . 'controllers/error.php');
+  $controller = new Error_Controller();
 }
 
 $controller->index($vars);
