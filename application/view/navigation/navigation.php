@@ -15,7 +15,6 @@ if (!defined('RESTRICTED')) {
           } else {
               echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage">Kezdőlap</a></li>' . "\n";
               echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#first">Képrenyő képek</a></li>' . "\n";
-              echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#second">Rólam</a></li>' . "\n";
           }
         ?>
     </ul>
@@ -51,7 +50,6 @@ if (!defined('RESTRICTED')) {
             echo '<li><button href="#" class="btn btn-dark login-button" data-toggle="modal" data-target="#registration">Regisztrálok</button></li>' . "\n";
             echo '<li class="'. ($page == "homepage" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage">Kezdőlap</a></li>' . "\n";
             echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#first">Képernyő képek</a></li>' . "\n";
-            echo '<li class="'. ($page == "#" ? "active" : null) .'"><a class="btn btn-dark login-button" href="?page=homepage#second">Rólam</a></li>' . "\n";
         }
       ?>
   </ul>
