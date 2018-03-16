@@ -9,7 +9,6 @@ class Core extends Loader
     public function __construct()
     {
         $this->load = new Loader;
-        //TODO load default config and helpers and etc.
         $this->global = new Global_Helper;
     }
 }

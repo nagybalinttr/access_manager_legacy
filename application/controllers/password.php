@@ -60,9 +60,9 @@ class Password_Controller extends Core
                 $TemplateData = array(
                     'title' => 'Kategóriák',
                     'js' => array(
-                      'assets/js/dinamicform.js?ver='.time(), //TODO
-                      'assets/js/passwordgenerator.js?ver='.time(), //TODO
-                      'assets/js/modifygroup.js?ver='.time() //TODO
+                      'assets/js/dinamicform.js?ver=201801012233',
+                      'assets/js/passwordgenerator.js?ver=201801012233',
+                      'assets/js/modifygroup.js?ver=201801012233',
                     )
                 );
 
@@ -157,7 +157,7 @@ class Password_Controller extends Core
                 */
                 $TemplateData = array(
                     'title' => 'Hozzáférés módosítás',
-                    'js' => array('assets/js/modifygroup.js?ver='.time()) //TODO remove timestamp
+                    'js' => array('assets/js/modifygroup.js?ver=201801012233')
                 );
 
                 $data = array('DataPack' => $dataPack);

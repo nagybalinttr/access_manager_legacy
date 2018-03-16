@@ -31,7 +31,7 @@ class Categories_Controller extends Core
             'js' => array(
               'assets/js/clipboard.min.js',
               'assets/js/viewpasswords.js',
-              'assets/js/copytoclipboard.js?ver='.time(), //TODO
+              'assets/js/copytoclipboard.js?ver=201801011122',
               'assets/js/categoriescollapse.js'
             )
         );

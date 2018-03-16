@@ -83,12 +83,16 @@ $targets = isset($data['targets']) ? $data['targets'] : '-';
                               }
                               $j++;
                           } else {
-                              echo 'Ures hozzaferes' . "\n"; //TODO
+                              echo '<div class="empty-data">' . " \n ";
+                                echo 'Még nem hoztál létre hozzáférést ebben a kategóriában' . "\n";
+                              echo '</div>' . "\n";
                           }
                       }
                       echo '</div>' . "\n";
                   } else {
-                      echo 'Ures kategoria' . "\n"; //TODO
+                      echo '<div class="empty-data">' . " \n ";
+                        echo 'Még nem hoztál létre hozzáférést ebben a kategóriában' . "\n";
+                      echo '</div>' . "\n";
                   }
                   echo '</div>' . "\n";
               }

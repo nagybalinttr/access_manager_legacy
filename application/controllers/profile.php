@@ -82,7 +82,7 @@ class Profile_Controller extends Core
                     $data['email'] = htmlentities($c_email);
                     $email_is_valid = true;
                 } else {
-                    throw new Exception("A megadott emailcím nem megfelelő", 313); //TODO
+                    throw new Exception("A megadott emailcím nem megfelelő", 313);
                 }
             } else {
                 $email_is_valid = true;
@@ -100,10 +100,10 @@ class Profile_Controller extends Core
                     $SessObj->set_flashdata('notification', $data);
                     $UrlObj->redirect('?page=profile');
                 } else {
-                    throw new Exception("Hiba az adatok mentése közben", 312); //TODO
+                    throw new Exception("Hiba az adatok mentése közben", 312);
                 }
             } else {
-                throw new Exception("Nem modosított semmilyen adatot.", 311); //TODO
+                throw new Exception("Nem modosított semmilyen adatot.", 311);
             }
         } catch (Exception $e) {
             $data = array(

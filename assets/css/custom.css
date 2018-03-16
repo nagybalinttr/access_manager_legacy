@@ -325,8 +325,7 @@ nav.navbar-mobile i {
   #imgShow .relative-container .img-container img {
     width: 580px;
   }
-  #imgShow .relative-container .img-container .next,
-  #imgShow .relative-container .img-container .prew {
+  #imgShow .relative-container .img-container .next, #imgShow .relative-container .img-container .prew {
     top: 150px;
   }
 }
@@ -336,17 +335,26 @@ nav.navbar-mobile i {
     width: 280px;
     height: 500px;
   }
-
   #imgShow .relative-container .img-container img {
     width: 280px;
   }
-  #imgShow .relative-container .img-container .next,
-  #imgShow .relative-container .img-container .prew {
+  #imgShow .relative-container .img-container .next, #imgShow .relative-container .img-container .prew {
     top: 45px;
   }
 }
 
 /* pages */
+
+main .empty-data {
+  text-align: center;
+  font-size: 30px;
+  text-decoration: underline;
+  font-weight: bold;
+  background: white;
+  color: #193441;
+  border-radius: 5px;
+  padding: 10px 0;
+}
 
 main.home {
   padding-top: 50px;

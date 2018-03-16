@@ -28,7 +28,6 @@ class Homepage_Controller extends Core
         );
 
         $data = array(
-          'string' => 'valami',
           'url' => $this->load->helper('url'),
           'session' => $this->load->helper('session')
         );
