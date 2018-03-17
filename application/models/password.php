@@ -40,26 +40,11 @@ class Password_Model extends Core
 
             if ($passwords) {
                 foreach ($passwords as $password) {
-                    $values = array();
-
-                    $decryptFields = $CryptObj->Decrypt($password['fields']);
-                    $fieldsName = array_reverse(json_decode(trim($decryptFields), true));
-
-                    $decryptValues = $CryptObj->Decrypt($password['value']);
-                    $fieldsValue = json_decode(trim($decryptValues), true);
-
-                    for ($j = 0; $j < count($fieldsName); $j++) {
-                        $values[] = array(
-                            'name' => html_entity_decode($fieldsName[$j], ENT_QUOTES),
-                            'type' => html_entity_decode($fieldsValue[$j]['type'], ENT_QUOTES),
-                            'value' => html_entity_decode($fieldsValue[$j]['value'], ENT_QUOTES)
-                        );
-                    }
-
+                    $values = self::decrypt($password);
                     $decoded[] = array(
                         'id' => $password['id'],
                         'title' => html_entity_decode($password['title'], ENT_QUOTES),
-                        'values' => array_reverse($values),
+                        'values' => $values,
                         'comment' => html_entity_decode($password['comment'], ENT_QUOTES)
                     );
                 }
