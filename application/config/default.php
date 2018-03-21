@@ -15,7 +15,7 @@ $config = array (
 );
 */
 $config = array (
-  'default' =>
+  'default' => 
   array (
     'site_root' => '/Applications/AMPPS/www/',
     'site_subdir' => 'szakdolgozat',
