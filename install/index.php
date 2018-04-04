@@ -30,6 +30,7 @@
     } else {
       echo '<h2 class="text-center">A projekt telepítve van!</h2>';
       echo '<br>';
+      echo '<h3 class="text-center">Felhasználó név: sirius <br />Jelszó: Start123</h3>';
       echo '
       <div class="row">
         <div class="col-xs-12" style="margin: 0 auto;">

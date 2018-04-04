@@ -33,7 +33,7 @@ setcookie('errors', null, -1, '/');
   <h5>Adatbázis elérés</h5>
   <div class="form-group <?php echo $error['host'] === false ? 'has-danger' : null; ?>">
     <label class="form-control-label" for="host">Host</label>
-    <input type="text" name="host" class="form-control" <?php echo $error['host'] === false ? 'form-control-danger' : null; ?> id="host" aria-describedby="host" placeholder="Írja be a MySQL szerver elérését">
+    <input type="text" name="host" class="form-control" <?php echo $error['host'] === false ? 'form-control-danger' : null; ?> id="host" aria-describedby="host" placeholder="Írja be a MySQL szerver elérését" value="localhost">
     <small id="host" class="<?php echo $error['host'] === false ? 'form-control-feedback' : 'form-text text-muted'; ?>">Adja meg az adatbázis hostját, ezáltalában "localhost" vagy "127.0.0.1"</small>
   </div>
 

@@ -14,13 +14,3 @@ $config = array (
   ),
 );
 */
-$config = array (
-  'default' => 
-  array (
-    'site_root' => '/Applications/AMPPS/www/',
-    'site_subdir' => 'szakdolgozat',
-    'default_page' => 'homepage',
-    'sessionlifetime' => 7200,
-    'notificationTime' => 600,
-  ),
-);
