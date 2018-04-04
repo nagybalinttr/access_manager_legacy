@@ -24,8 +24,8 @@ class Search_Controller extends Core
             'js' => array(
               'assets/js/clipboard.min.js',
               'assets/js/viewpasswords.js',
-              'assets/js/copytoclipboard.js?ver='.time(), //TODO
-              'assets/js/categoriescollapse.js'
+              'assets/js/copytoclipboard.js?ver=201801012233',
+              'assets/js/categoriescollapse.js',
             )
             //'css' => array('asd.css', 'asd2.css')
         );

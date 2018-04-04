@@ -27,7 +27,7 @@ class Profile_Controller extends Core
         }
     }
 
-    public function info()
+    protected function info()
     {
         $TemplateData = array(
           'title' => 'Profil'
@@ -48,7 +48,7 @@ class Profile_Controller extends Core
         $this->load->view('profile', $TemplateData, $data);
     }
 
-    public function personaldata()
+    protected function personaldata()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -82,7 +82,7 @@ class Profile_Controller extends Core
                     $data['email'] = htmlentities($c_email);
                     $email_is_valid = true;
                 } else {
-                    throw new Exception("A megadott emailcím nem megfelelő", 313); //TODO
+                    throw new Exception("A megadott emailcím nem megfelelő", 313);
                 }
             } else {
                 $email_is_valid = true;
@@ -100,10 +100,10 @@ class Profile_Controller extends Core
                     $SessObj->set_flashdata('notification', $data);
                     $UrlObj->redirect('?page=profile');
                 } else {
-                    throw new Exception("Hiba az adatok mentése közben", 312); //TODO
+                    throw new Exception("Hiba az adatok mentése közben", 312);
                 }
             } else {
-                throw new Exception("Nem modosított semmilyen adatot.", 311); //TODO
+                throw new Exception("Nem modosított semmilyen adatot.", 311);
             }
         } catch (Exception $e) {
             $data = array(
@@ -118,7 +118,7 @@ class Profile_Controller extends Core
         }
     }
 
-    public function newpassword()
+    protected function newpassword()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');

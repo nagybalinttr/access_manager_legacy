@@ -24,14 +24,14 @@ class Categories_Controller extends Core
         }
     }
 
-    private function listCategories($page = 0)
+    protected function listCategories($page = 0)
     {
         $TemplateData = array(
             'title' => 'Kategóriák',
             'js' => array(
               'assets/js/clipboard.min.js',
               'assets/js/viewpasswords.js',
-              'assets/js/copytoclipboard.js?ver='.time(), //TODO
+              'assets/js/copytoclipboard.js?ver=201801011122',
               'assets/js/categoriescollapse.js'
             )
         );
@@ -80,7 +80,7 @@ class Categories_Controller extends Core
         }
     }
 
-    private function newcategories()
+    protected function newcategories()
     {
         $TemplateData = array(
             'title' => 'Új kategória létrehozás'
@@ -91,7 +91,7 @@ class Categories_Controller extends Core
         $this->load->view('categories/newcategory', $TemplateData, $data);
     }
 
-    private function savecategory()
+    protected function savecategory()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -139,7 +139,7 @@ class Categories_Controller extends Core
         }
     }
 
-    private function deletecategory()
+    protected function deletecategory()
     {
         $UrlObj = $this->load->helper('url');
         try {
@@ -189,7 +189,7 @@ class Categories_Controller extends Core
         }
     }
 
-    private function modifycategory()
+    protected function modifycategory()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');
@@ -236,7 +236,7 @@ class Categories_Controller extends Core
         }
     }
 
-    private function savemodifycategory()
+    protected function savemodifycategory()
     {
         $UrlObj = $this->load->helper('url');
         $SessObj = $this->load->helper('session');

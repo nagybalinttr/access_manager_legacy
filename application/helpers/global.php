@@ -39,7 +39,7 @@ class Global_Helper extends Loader
         $LoggedIn = $SessObj->get_userdata('loggedin');
         $SessionStart = $SessObj->get_userdata('session_start');
         $config = $this->load->config('default');
-        if ($LoggedIn && ($SessionStart + $config['sessionlifetime']) > time()) { //TODO read config file session lifetime
+        if ($LoggedIn && ($SessionStart + $config['sessionlifetime']) > time()) {
             return true;
         } else {
             $SessObj->unset_userdata();

@@ -155,9 +155,9 @@ if ($notification && $notification['file']) {
                       $j++;
                   }
               } else {
-                  echo '<div>' . "\n";
-                  echo 'Üres kategória';
-                  echo '</div>' . "\n";
+                echo '<div class="empty-data">' . " \n ";
+                  echo 'Még nem hoztál létre hozzáférést ebben a kategóriában' . "\n";
+                echo '</div>' . "\n";
               }
               echo '</div>' . "\n";
               echo '</div>' . "\n";

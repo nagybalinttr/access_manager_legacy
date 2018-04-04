@@ -49,7 +49,7 @@ class Template extends Loader
         echo '<!-- styles -->' . "\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $UrlObj->base_url('assets/css/bootstrap.min.css') . '"  />' . "\n";
 
-        echo '<link rel="stylesheet" type="text/css" href="' . $UrlObj->base_url('assets/css/custom.css?ver='.time()) . '"  />' . "\n\n"; //TODO remove timestamp
+        echo '<link rel="stylesheet" type="text/css" href="' . $UrlObj->base_url('assets/css/custom.css?ver=201801011122').'"  />' . "\n\n";
 
         echo '<link rel="stylesheet" type="text/css" href="' . $UrlObj->base_url('assets/css/font-awesome.css') . '"  />' . "\n\n";
         echo '<link rel="stylesheet" type="text/css" href="' . $UrlObj->base_url('assets/css/font-awesome.min.css') . '"  />' . "\n\n";
@@ -66,10 +66,9 @@ class Template extends Loader
         echo '<script src="' . $UrlObj->base_url('assets/js/jquery-3.2.1.min.js') . '"></script>' . "\n";
         echo '<script src="' . $UrlObj->base_url('assets/js/jquery.cookie.min.js') . '"></script>' . "\n";
         echo '<script src="' . $UrlObj->base_url('assets/js/bootstrap.min.js') . '"></script>' . "\n";
-        //echo '<script src="' . $UrlObj->base_url('assets/js/tether.min.js') . '"></script>' . "\n";
         echo '<script src="' . $UrlObj->base_url('assets/js/bootstrap-toggle.min.js') . '"></script>' . "\n";
-        echo '<script src="' . $UrlObj->base_url('assets/js/clock.js?ver='.time()) . '"></script>' . "\n"; //TODO
-        echo '<script src="' . $UrlObj->base_url('assets/js/menu.js?ver='.time()) . '"></script>' . "\n"; //TODO
+        echo '<script src="' . $UrlObj->base_url('assets/js/clock.js?ver=201801011122') . '"></script>' . "\n";
+        echo '<script src="' . $UrlObj->base_url('assets/js/menu.js?ver=201801011122') . '"></script>' . "\n";
         if ($js) {
             foreach ($js as $key => $value) {
                 echo '<script src="' . $UrlObj->base_url($value) . '"></script>' . "\n";
