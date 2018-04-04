@@ -5,7 +5,8 @@ if (!defined('RESTRICTED')) {
 include_once(SITE_ROOT . 'core/core.php');
 $request = $_SERVER['QUERY_STRING'];
 $params = explode('&', $request);
-$page = explode('=', array_shift($params))[1];
+$page = $params != "" ? explode('=', array_shift($params)) : null;
+$page = isset($page[1]) ? $page[1] : null;
 $vars = array();
 
 foreach ($params as $p) {

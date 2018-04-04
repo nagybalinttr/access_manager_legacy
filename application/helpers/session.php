@@ -10,7 +10,7 @@ class Session_Helper
 {
     public function __construct()
     {
-        session_start();
+        if(session_id()=='') session_start();
     }
 
     public function set_flashdata($name = null, $value = null)
@@ -70,7 +70,7 @@ class Session_Helper
 
     public function unset_userdata($name = null)
     {
-        if ($_SESSION['userdata'] && $name) {
+        if (isset($_SESSION['userdata']) && $_SESSION['userdata'] && $name) {
             unset($_SESSION['userdata'][$name]);
             return true;
         } else {

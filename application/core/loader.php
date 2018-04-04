@@ -62,7 +62,7 @@ class Loader
         if ($fileName) {
             $path = SITE_ROOT.'view/modals/'.strtolower($fileName).'.php';
             if (file_exists($path)) {
-                session_start();
+                self::sessionStatusChecker();
                 $_SESSION['template']['modal'][] = $path;
                 return null;
             } else {
@@ -75,7 +75,7 @@ class Loader
     public function append_js($fileName = null)
     {
         if ($fileName) {
-            session_start();
+            self::sessionStatusChecker();
             $_SESSION['template']['js'][] = 'assets/js/'.$fileName;
             return null;
         }
@@ -122,4 +122,9 @@ class Loader
         unset($_SESSION['template']);
         $temp->close();
     }
+	
+	private function sessionStatusChecker()
+	{
+		if(session_id()=='') session_start();
+	}
 }
