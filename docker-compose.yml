@@ -34,6 +34,7 @@ services:
     build:
       context: ./backend
       dockerfile: Dockerfile
+      target: development
     container_name: password_manager_backend
     environment:
       - NODE_ENV=development
@@ -69,6 +70,8 @@ services:
     build:
       context: ./frontend
       dockerfile: Dockerfile
+      target: development
+    command: ["npm", "run", "dev", "--", "--host", "--port", "5173"]
     container_name: password_manager_frontend
     environment:
       - NODE_ENV=development

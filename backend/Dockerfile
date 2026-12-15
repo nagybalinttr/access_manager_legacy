@@ -1,7 +1,7 @@
 FROM node:18-alpine AS base
 
 # Install dependencies for building native modules
-RUN apk add --no-cache libc6-compat
+RUN apk add --no-cache libc6-compat openssl
 
 # Set the working directory
 WORKDIR /app
